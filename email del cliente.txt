@@ -1,0 +1,27 @@
+Hola Sergie, ¿cómo estás?
+
+Te escribo por el proyecto que hablamos. Necesitamos un cotizador de seguros de vehículos para que nuestros productores puedan cotizarle a sus clientes y, si el cliente acepta, emitir la póliza ahí mismo.
+
+Te paso lo que tenemos claro:
+
+- Queremos cotizar autos, motos, camionetas y camiones.
+- Los que van a usar el sistema son los productores. Cada cotización tiene que quedar registrada con el productor que la hizo.
+- Los clientes pueden ser personas o empresas, con DNI o CUIT.
+- Del vehículo necesitamos año, marca, modelo, versión, patente y para qué se usa (particular, comercial, taxi, carga, etc.). No aceptamos vehículos anteriores a 2010.
+- La suma asegurada debería salir sola según el vehículo, pero el productor tiene que poder ajustarla un poco.
+- El cliente elige un plan de cobertura.
+- El precio cambia según la zona donde vive el cliente: no es lo mismo CABA que el interior. También influyen otras cosas que después vemos.
+- Las cotizaciones tienen que vencer en algún momento, y una cotización vencida no se puede emitir.
+- Una cotización se convierte en póliza sin que nadie la apruebe.
+
+Te adjunto el documento que armamos con el equipo. Tiene las entidades, algunas reglas y cómo pensamos dividir el desarrollo en etapas.
+
+Por el lado técnico, sistemas pidió Angular para el frontend y Java con Spring Boot para el backend, con base PostgreSQL.
+
+Sé que hay cosas que todavía no están definidas, así que preguntame todo lo que necesites antes de arrancar.
+
+Gracias!
+
+Hernan Rampoldi
+Analista Funcional – Área Comercial
+Seguros Argentinos S.A.

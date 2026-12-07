@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(./mvnw test *)",
+      "Bash(./mvnw compile *)",
+      "Bash(./mvnw -q compile *)",
+      "Bash(./mvnw -q test *)",
+      "Bash(mvnw.cmd test *)",
+      "Bash(mvnw.cmd compile *)",
+      "Bash(mvnw.cmd -q compile *)",
+      "Bash(ng test *)",
+      "Bash(ng build *)",
+      "Bash(npx ng test *)",
+      "Bash(npx ng build *)",
+      "Bash(npx tsc --noEmit *)",
+      "Bash(python .claude/scripts/correr_todos_los_tests.py*)",
+      "Bash(python .claude/skills/verificar-entorno/scripts/verificar_entorno.py*)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "Bash(git reset --hard *)",
+      "Bash(rm *)",
+      "PowerShell(Remove-Item *)",
+      "PowerShell(git push *)",
+      "PowerShell(git reset --hard *)",
+      "Bash(npm install *)",
+      "Bash(npm i *)",
+      "Bash(npm ci *)",
+      "Bash(ng add *)",
+      "Bash(npx ng add *)",
+      "Bash(npx @angular/cli *)",
+      "Bash(./mvnw dependency:*)",
+      "Edit(/.sdd/relevamiento/**)",
+      "Edit(/.sdd/manual-funcional/**)",
+      "Edit(/.sdd/spec/**)"
+    ],
+    "deny": [
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(!**/.env.example)",
+      "Edit(**/.env)",
+      "Edit(**/.env.*)",
+      "Edit(!**/.env.example)",
+      "Bash(cat *.env)",
+      "Bash(cat *.env.*)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/verificar_codigo.py\"",
+            "timeout": 300
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"${CLAUDE_PROJECT_DIR}/.claude/skills/verificar-entorno/scripts/verificar_entorno.py\" --hook",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/recordar_registros.py\"",
+            "timeout": 30
+          },
+          {
+            "type": "command",
+            "command": "python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/correr_tests_unitarios.py\"",
+            "timeout": 900
+          }
+        ]
+      }
+    ]
+  }
+}

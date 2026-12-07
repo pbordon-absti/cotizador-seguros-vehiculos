@@ -1,0 +1,66 @@
+# Pendientes — Cotizador de seguros de vehículos
+
+Lista única de preguntas. Es la **fuente de verdad**: los demás documentos solo las referencian por código (PEN-xx).
+
+**Resumen (30/11/2026):** 0 abiertas · 36 cerradas (36 en total). 27 se cerraron con el material de referencia adoptado; 9 con decisiones del equipo **a confirmar con el cliente** (marcadas ◆).
+
+## Cómo se usa
+
+| Estado | Significa |
+|---|---|
+| Abierto | Sin respuesta |
+| Respondido | Hay respuesta, falta bajarla a los documentos |
+| Cerrado | Ya está en el relevamiento y en el manual |
+
+Una pregunta nueva se agrega al final con el siguiente código libre (PEN-37 en adelante). Los códigos no se reutilizan ni se renumeran. Cuando se responde: anotar la respuesta, registrarla primero en el relevamiento, bajarla al manual y a la SPEC, y pasar a *Cerrado*.
+
+**Historia de este cierre:** el 30/11/2026 se adoptó el relevamiento y el manual de referencia (`fuentes/referencia/`) como documentos base. Nuestros borradores anteriores y la lista original de 30 preguntas están archivados en `fuentes/borrador-propio/`.
+
+Sin cerrar con el cliente (◆): si decide distinto, se cambia en el relevamiento 2.1, y de ahí al manual y a la SPEC.
+
+---
+
+| ID | Tema | Estado | Resolución (dónde está) |
+|---|---|---|---|
+| PEN-01 | Documento adjunto del email que no se recibió | Cerrado | Se adopta el relevamiento y manual de referencia como base (decisión del 30/11/2026). Si llega el adjunto, se contrasta y se abre un PEN nuevo por cada diferencia |
+| PEN-02 | Usos por tipo de vehículo | Cerrado | Relevamiento 3.1; manual 5.2 (tabla) y V5 |
+| PEN-03 | Rango de la suma asegurada | Cerrado | 80 % a 120 % del sugerido: manual S3, S5 |
+| PEN-04 | Marcas, modelos, versiones y valor 0 km | Cerrado | Relevamiento 4.4 (24 modelos, 48 versiones) |
+| PEN-05 | Localidades y zona | Cerrado | Relevamiento 4.3 |
+| PEN-06 | Tasa de cada plan | Cerrado | Manual 7.2 |
+| PEN-07 | Valores de los factores | Cerrado | Manual 7.3 a 7.6 |
+| PEN-08 | Descripción de cada plan | Cerrado | Manual 5.2 (Bloque 3) |
+| PEN-09 | Datos de clientes y productores | Cerrado | Relevamiento 4.1, 4.2 |
+| PEN-10 | Orden de factores e impuesto | Cerrado | Manual 7.1 |
+| PEN-11 | Depreciación del 5 % anual | Cerrado | Manual S2: valor 0 km × (1 − 5 % × antigüedad), piso 30 % |
+| PEN-12 | Cómo se cuentan edad y antigüedad | Cerrado | Manual 7.5, 7.6 |
+| PEN-13 | Qué se muestra al cotizar | Cerrado | Manual 5.3, 7.1 (desglose completo) |
+| PEN-14 ◆ | Último día de la cotización | Cerrado | Relevamiento #36; manual Q3: vale hasta el final del día 15 |
+| PEN-15 ◆ | Estado en el listado | Cerrado | Relevamiento #37; manual 5.5: el listado muestra el estado real |
+| PEN-16 | Cuándo vence una póliza | Cerrado | Manual 8.2 |
+| PEN-17 ◆ | Fin de póliza que empieza un 29/02 | Cerrado | Relevamiento #38; manual E5: 28/02 si el año siguiente no es bisiesto (valida bisiesto) |
+| PEN-18 | Elección de la fecha de inicio | Cerrado | Manual 5.3, E4 |
+| PEN-19 | Edad a la fecha de cotizar | Cerrado | Manual C5, 7.6 |
+| PEN-20 | Número y año de cotización y póliza | Cerrado | Manual Q7, E9 |
+| PEN-21 | Mensajes al usuario | Cerrado | Manual 9. El año fuera de rango no tiene mensaje: la lista solo ofrece años válidos |
+| PEN-22 | Cómo entra el productor | Cerrado | Manual 5.1 |
+| PEN-23 | Búsqueda del cliente | Cerrado | Manual 5.2 (Bloque 1) |
+| PEN-24 | Listados y detalles | Cerrado | Manual 5.3 a 5.5 |
+| PEN-25 | Marcas según el año | Cerrado | Relevamiento 4.4; manual V4 |
+| PEN-26 | Zonas de precio | Cerrado | Relevamiento 3.3 (7 zonas) |
+| PEN-27 | Emisión desde el detalle | Cerrado | Relevamiento #28; manual 5.3 |
+| PEN-28 | Cuatro factores | Cerrado | Relevamiento #6 |
+| PEN-29 | Estados de la cotización | Cerrado | Manual 8.1 |
+| PEN-30 | Sigla RC | Cerrado | Responsabilidad civil: manual 5.2 |
+| PEN-31 ◆ | Redondeo | Cerrado | Relevamiento #39; manual S4, 7.1: solo 2 decimales, sin redondeo a miles |
+| PEN-32 ◆ | Cliente que cumple 18 años | Cerrado | Relevamiento #40; manual C5 |
+| PEN-33 ◆ | Listado de pólizas | Cerrado | Relevamiento #41: no hay; manual 5.3 |
+| PEN-34 ◆ | Sesión y bloqueo | Cerrado | Relevamiento #42; manual 5.1: 8 horas, sin bloqueo |
+| PEN-35 ◆ | Paginación | Cerrado | Relevamiento #43; manual 5.5: paginado, 20 por página, máximo 100, solo cotizaciones |
+| PEN-36 ◆ | Versiones de tecnología | Cerrado | Relevamiento #43; SPEC `backend.md` 1: Java 21, Spring Boot 4, Angular 20, PostgreSQL 16 |
+
+---
+
+## Condición para pasar a historias y código
+
+Cero abiertas ✔ · Manual y SPEC aprobados por el negocio ☐ · Decisiones ◆ confirmadas por el cliente ☐

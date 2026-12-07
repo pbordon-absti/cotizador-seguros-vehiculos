@@ -1,0 +1,20 @@
+# Secretos: solo se versiona la plantilla
+.env
+.env.*
+!.env.example
+
+# Compilados y dependencias
+node_modules/
+target/
+dist/
+.angular/
+__pycache__/
+*.pyc
+
+# Local de Claude Code
+.claude/settings.local.json
+.claude/.ultima_corrida_tests
+.claude/.fallos_tests
+
+# Capturas de la prueba exploratoria
+e2e-capturas/

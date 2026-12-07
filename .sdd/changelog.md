@@ -1,0 +1,107 @@
+# Changelog — Cotizador de seguros de vehículos
+
+Responde **qué cambió, cuándo y en qué archivos**. Las razones y quién decidió están en `decisiones.md` (se cita el código DEC-nnn).
+
+Formato: más reciente arriba. Una entrada por tarea terminada. Se actualiza **siempre** junto con el cambio.
+
+Control: toda entrada responde a una instrucción del usuario, que tiene control absoluto sobre el proyecto.
+
+---
+
+## 2026-12-07 — Ejecución por etapas (material del profesor)
+- Nuevo `spec/etapas.md` (9 etapas + cierre con E2E-01…06) y `.sdd/problemas.md`. (DEC-034)
+- Comando `/implementar-etapa` reemplaza a `/implementar-historia`; `CLAUDE.md` actualizado (etapas, commit por etapa, nunca push, JDK 21 a 25, puertos). (DEC-035)
+- Agentes: nuevo `qa-e2e`; `tester` en sonnet; `revisor-spec` con Bash; colores. Hook Stop `correr_tests_unitarios.py`; scripts `detener_puertos.py`; `verificar-entorno` ampliado y disparado por `/implementar-etapa`. (DEC-035, DEC-036)
+- `.gitignore` y `.gitattributes`; repositorio git local con commit inicial. (DEC-033)
+- No aplicado: ampliar `permissions.allow` (docker compose, curl, git add/commit, npm run) y el MCP de Angular en `frontend-dev`; el sistema de permisos los rechazó y quedan a decisión del usuario.
+
+## 2026-12-07 — Skill verificar-entorno
+- Nueva skill `.claude/skills/verificar-entorno/` (SKILL.md + `scripts/verificar_entorno.py`); hook `UserPromptSubmit` en `settings.json` y paso 0 en `/implementar-historia`; permiso `allow` para el script. Probado a mano: Java 21, Node 20, Docker OK; proyecto y servicios aún sin crear (AVISO). (DEC-032)
+
+## 2026-12-03 — Ajustes por feedback del profesor
+- Nuevo `.claude/scripts/correr_todos_los_tests.py`; `permissions.allow` lo habilita; el comando `/implementar-historia` y el agente `tester` lo usan. (DEC-031)
+- Nuevo comando `.claude/commands/verificar-criterios.md`. (DEC-031)
+- Comando y agentes: encargos compactos a subagentes y SPEC solo la cambia el usuario; regla `sdd.md` igual; `.env.example` editable en reglas de backend y frontend. (DEC-031)
+- `.sdd/marco/img/` borrada (7 imágenes sin uso) por pedido del usuario.
+- No aplicado todavía: agente e2e con Playwright MCP (pendiente de decisión); crear el repo en GitHub (falta login de la cuenta).
+
+## 2026-12-03 — DEC-026 y DEC-027 aprobadas
+- El usuario leyó y aprobó las 19 historias (sin orden ni etapas) y los criterios nuevos de la SPEC. Pasan a *Vigente*. Ya no quedan decisiones en *Propuesta*. Sin cambios en otros archivos. (DEC-026, DEC-027)
+
+## 2026-12-03 — DEC-030 aprobada
+- El usuario leyó y aprobó la redacción de hooks, reglas, comando y agentes. DEC-030 pasa a *Vigente*. Sin cambios en archivos de `.claude/`. (DEC-030)
+
+## 2026-12-02 — Configuración de Claude Code
+- `CLAUDE.md` reescrito como mapa corto con `@AGENTS.md`. (DEC-029)
+- `.claude/settings.json`: permisos (deny/ask/allow) y hooks PostToolUse y Stop. (DEC-029)
+- `.claude/hooks/`: `verificar_codigo.py` (compila Java / typecheck TS al editar) y `recordar_registros.py` (exige actualizar changelog/decisiones). (DEC-030)
+- `.claude/rules/`: `backend.md`, `frontend.md`, `base-de-datos.md`, `sdd.md`, cada una con `paths:`. (DEC-030)
+- `.claude/commands/implementar-historia.md` y agentes `backend-dev`, `frontend-dev`, `tester`, `revisor-spec` (este con `memory: project`). (DEC-030)
+- `.claude/skills/angular-developer/` copiada de angular/skills (45 archivos, revisada). (DEC-029)
+- Nota: abrir Claude Code dentro de `marco_de_trabajo` para que se carguen; los hooks aún no se probaron porque no existe código.
+
+## 2026-11-30 — `.claude` dentro de `marco_de_trabajo`
+- Por pedido del usuario, la carpeta `.claude` (skill `cotizador-spec`) se mueve de `Equipo IA/` a `Equipo IA/marco_de_trabajo/.claude`. Las rutas relativas de `CLAUDE.md`, `.sdd/README.md` y `spec/README.md` siguen siendo válidas. (DEC-028)
+
+## 2026-11-30 — Historias de usuario (borrador 1.0)
+- Se escriben 19 historias en `historias/` (HU-01 a HU-19), una por archivo, en el formato ticket del usuario: 12 de backend (ingreso, cliente, catálogo, valuación, cálculo, guardado, detalle y listado de cotizaciones, emisión, detalle de póliza, datos iniciales, seguridad) y 7 de frontend (ingreso, Mis cotizaciones, los tres bloques de Nueva cotización, detalle de cotización con emisión, detalle de póliza). `historias/README.md` con el índice y la matriz regla → historias. (DEC-026)
+- Cobertura verificada por script: las 40 reglas del manual tienen historia y los 184 criterios de la SPEC pertenecen cada uno a una sola historia. Sin orden de entrega ni etapas.
+- SPEC: `criterios-de-aceptacion.md` suma CA-DAT-01 a 07 (nueva sección 12 de datos iniciales; la cobertura pasa a la 13) y CA-FE-26 y 27; total 184 criterios. (DEC-027)
+- Pregunta abierta P-1 en HU-13: dónde guarda el navegador el token de sesión (no definido en la SPEC).
+- `CLAUDE.md`, `.sdd/README.md` y `backend.md` (referencia a la sección 13) actualizados.
+
+## 2026-11-30 — DEC-023 y DEC-024 aprobadas
+- El usuario aprueba las dependencias entre campos del formulario (D-24) y los ids fijos y datos de contacto ficticios de los datos iniciales (D-25, D-26). Pasan a *Vigente*; ya no hay decisiones en *Propuesta*. `spec/README.md` ajustado. Sin otros cambios.
+
+## 2026-11-30 — SPEC 2.0: partida por responsabilidad y con criterios de aceptación
+- Por pedido del usuario (recomendación recibida), `spec/spec.md` se parte en `spec/README.md`, `modelo-de-datos.md`, `datos-iniciales.md`, `api.md`, `backend.md`, `frontend.md` y `criterios-de-aceptacion.md`. El archivo anterior queda archivado en `fuentes/borrador-propio/spec-1.1-un-solo-archivo.md`. (DEC-022)
+- Nuevo `datos-iniciales.md`: las tablas completas (12 marcas, 24 modelos, 48 versiones con ids fijos, 10 ubicaciones, 6 clientes, 2 productores, planes, tramos y parámetros). (DEC-024 propuesta)
+- Nuevo `criterios-de-aceptacion.md`: 175 criterios con datos y fechas fijos (sesión, cliente, catálogo, valuación, cálculo, validaciones, guardado y listado paginado, emisión, póliza, seguridad y logs, pantallas) y matriz regla → criterios (las 40 reglas del manual cubiertas). Se corrigió el caso 5 de la SPEC anterior para no usar el redondeo a miles. (DEC-025)
+- `api.md`: se agregan los contratos del catálogo y el formato de importes en mensajes. `frontend.md`: tabla de dependencias entre campos. (DEC-023 propuesta)
+- Skill `cotizador-spec` reescrita para la nueva estructura; plantilla `marco/plantillas/04-spec.md`, `marco/marco-de-trabajo.md` (sección 9), `marco/INSTALAR.md`, `marco/README.md`, `manual-funcional.md` ("Siguiente paso"), `pendientes.md` y `.sdd/README.md` actualizados.
+
+## 2026-11-30 — Corrección de D-22: `.properties`
+- El usuario aclara que en Java se usa `.properties`. SPEC 13 pasa de `application.yml` a `application.properties`, `application-local.properties` y `application-test.properties`. `decisiones.md` (DEC-016) ajustado. Sin otros cambios.
+
+## 2026-11-30 — DEC-016 aprobada (decisiones técnicas)
+- El usuario aprueba D-01 a D-13, D-15 a D-21 tal como estaban (D-13: algoritmo "estándar" del CUIT) y D-22 con ajustes: zona horaria Argentina, variables de entorno (config de Spring en Java y `.env` en Angular), perfiles `local` y `test`, endpoint de salud y nunca datos sensibles en logs.
+- SPEC 1.1: sección 13 reescrita; viñeta de logs en la sección 11; D-22 en la sección 15; nueva prueba `logsContainNoSensitiveData()`.
+- `decisiones.md`: DEC-016 pasa a *Vigente*; ya no hay decisiones en *Propuesta*.
+
+## 2026-11-30 — DEC-021 aprobada
+- El usuario aprueba DEC-021: la paginación usa `page` y `size`; un `size` mayor a 100 responde 400 `PARAMETRO_INVALIDO` (no se recorta). Ya estaba así en la SPEC 4.2; solo cambia el estado a *Vigente*.
+
+## 2026-11-30 — Ajustes de decisiones: bisiesto, sin redondeo a miles, paginación y versiones
+- Aprobadas por el usuario: DEC-010 (bisiesto), DEC-019 (sin redondeo a miles; reemplaza a DEC-011) y DEC-020 (paginación y versiones; reemplaza a DEC-015). DEC-021 propuesta.
+- Relevamiento 1.2: #38, #39, #43 y sección 3.4. Manual 1.2: S4, E5, 5.5, 7.1 y tabla de cambios. SPEC 1.1: versiones (Spring Boot 4, Angular 20), sumas con 2 decimales, API paginada de `GET /cotizaciones`, caso de prueba 5 recalculado (sugerido 1.966.500,00; mínimo 1.573.200,00; máximo 2.359.800,00), pruebas de paginación y de año bisiesto, D-23.
+- `pendientes.md` (PEN-17, 31, 35, 36), skill `cotizador-spec`, READMEs, `decisiones.md`.
+
+## 2026-11-30 — Revisión de decisiones (parcial)
+- El usuario aprueba DEC-008, DEC-009, DEC-012, DEC-013 ("por ahora") y DEC-014: pasan a *Vigente* en `decisiones.md`. Sin cambios en el relevamiento, el manual ni la SPEC (ya decían eso).
+- DEC-010, DEC-011 y DEC-015 quedan en revisión: el usuario dio instrucciones que cambian o piden aclarar lo escrito; no se modifica nada hasta que las responda.
+
+## 2026-11-30 — Registro de decisiones y changelog
+- Se crean `decisiones.md` y `changelog.md`. Se registran las decisiones DEC-001 a DEC-018.
+- Se agrega `AGENTS.md` y se actualiza `CLAUDE.md` con la regla: el usuario decide, Claude pregunta y mantiene ambos registros. (DEC-018)
+
+## 2026-11-30 — SPEC 1.0 y skill
+- `spec/spec.md` reescrita como versión 1.0: SQL del modelo, contratos de la API, catálogo de errores, 6 casos de cálculo verificados, vencimiento, numeración, emisión, seguridad, frontend, trazabilidad regla → prueba, decisiones D-01 a D-22. (DEC-016)
+- Nueva skill `.claude/skills/cotizador-spec/SKILL.md`. (DEC-017)
+- Actualizados `spec/README.md`, `.sdd/README.md`, `CLAUDE.md`.
+
+## 2026-11-30 — Adopción del material de referencia y cierre de pendientes
+- `relevamiento/relevamiento.md` y `manual-funcional/manual-funcional.md` pasan a ser los de la referencia, versión 1.1. (DEC-007)
+- Relevamiento: nueva sección 2.1 con decisiones #36 a #43. Manual: precisiones en 5.1, 5.3, 5.5, C5, S4, Q3, E5, 7.1 y sección de cambios. (DEC-008 a DEC-015)
+- `pendientes.md` reescrito: 0 abiertas, 36 cerradas; 9 marcadas ◆ a confirmar con el cliente.
+- Archivados en `fuentes/borrador-propio/`: relevamiento, manual y pendientes anteriores.
+
+## 2026-11-30 — SPEC borrador 0.1
+- Se copian sin modificar el relevamiento y el manual de referencia a `fuentes/referencia/`.
+- Primera `spec/spec.md` (borrador 0.1) y 6 pendientes nuevos (PEN-31 a PEN-36).
+
+## Hasta 2026-11-29 — Armado inicial (historial reconstruido, sin fechas exactas)
+- Estructura `.sdd/` y `CLAUDE.md`. (DEC-001, DEC-002)
+- Relevamiento funcional en lenguaje claro y manual funcional borrador 0.1 sobre las fuentes originales (email del cliente y Q&A v2). (DEC-003)
+- Marco de trabajo reutilizable con plantillas, incluida la historia en formato ticket; sin menciones a imágenes. (DEC-004, DEC-005)
+- `pendientes.md` como lista única (30 preguntas). (DEC-006)
+- Borrador de email al cliente con las preguntas (no enviado).
