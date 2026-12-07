@@ -2,7 +2,7 @@
 
 Lista única de preguntas. Es la **fuente de verdad**: los demás documentos solo las referencian por código (PEN-xx).
 
-**Resumen (07/12/2026):** 3 abiertas (PEN-37 a PEN-39, endpoints de Allianz) · 36 cerradas (39 en total). 27 se cerraron con el material de referencia adoptado; 9 con decisiones del equipo **a confirmar con el cliente** (marcadas ◆).
+**Resumen (07/12/2026):** 2 abiertas (PEN-39 y PEN-40, semilla de Allianz) · 38 cerradas (40 en total). 27 se cerraron con el material de referencia adoptado; 9 con decisiones del equipo **a confirmar con el cliente** (marcadas ◆).
 
 ## Cómo se usa
 
@@ -58,12 +58,13 @@ Sin cerrar con el cliente (◆): si decide distinto, se cambia en el relevamient
 | PEN-34 ◆ | Sesión y bloqueo | Cerrado | Relevamiento #42; manual 5.1: 8 horas, sin bloqueo |
 | PEN-35 ◆ | Paginación | Cerrado | Relevamiento #43; manual 5.5: paginado, 20 por página, máximo 100, solo cotizaciones |
 | PEN-36 ◆ | Versiones de tecnología | Cerrado | Relevamiento #43; SPEC `backend.md` 1: Java 21, Spring Boot 4, Angular 20, PostgreSQL 16 |
-| PEN-37 | Endpoints de Allianz como fuente de datos iniciales: el usuario decidió (07/12/2026, declara tener autorización de Allianz) usarlos **una vez** para cargar el catálogo; no se llaman en ejecución. ¿Se mantiene la estructura marca → modelo → versión (Base/Full) con ids fijos y los criterios CA-CAT/CA-DAT/CA-VAL, o la carga los reemplaza? | Abierto | — |
-| PEN-38 | Los endpoints devuelven por vehículo `codVehAllianz`, `anioModelo`, `descModeloVehiculo` y `impSumaAsegurada` (valor ya calculado por año), mientras que la SPEC calcula la suma con valor 0 km y reglas S1–S6 y define Full = Base × 1,15. ¿Cómo se mapea? (¿se usa `impSumaAsegurada` como valor de referencia o se mantiene el cálculo propio? ¿qué pasa con Base/Full?) | Abierto | — |
-| PEN-39 | Parámetros de la carga: ¿qué años de modelo (`anioModelo`), qué `codTipoCobertura` (el ejemplo usa `055`), qué marcas y cuántos modelos? ¿La carga queda como script reproducible o como migración Flyway? | Abierto | — |
+| PEN-37 | Endpoints de Allianz como fuente de datos iniciales: el usuario decidió (07/12/2026, declara tener autorización de Allianz) usarlos **una vez** para cargar el catálogo; no se llaman en ejecución. ¿Se mantiene la estructura marca → modelo → versión (Base/Full) con ids fijos y los criterios CA-CAT/CA-DAT/CA-VAL, o la carga los reemplaza? | Cerrado | Decisión del usuario 07/12/2026 (DEC-038): se mantienen los criterios y la estructura de la SPEC; Allianz solo alimenta la semilla inicial |
+| PEN-38 | Los endpoints devuelven por vehículo `codVehAllianz`, `anioModelo`, `descModeloVehiculo` y `impSumaAsegurada` (valor ya calculado por año), mientras que la SPEC calcula la suma con valor 0 km y reglas S1–S6 y define Full = Base × 1,15. ¿Cómo se mapea? (¿se usa `impSumaAsegurada` como valor de referencia o se mantiene el cálculo propio? ¿qué pasa con Base/Full?) | Cerrado | Decisión del usuario 07/12/2026 (DEC-038): rige la regla del profesor (S1–S6, Base/Full); `impSumaAsegurada` de Allianz no entra en el cálculo |
+| PEN-39 | Parámetros de la carga: ¿qué años de modelo (`anioModelo`), qué `codTipoCobertura` (el ejemplo usa `055`), qué marcas y cuántos modelos? ¿La carga queda como script reproducible o como migración Flyway? | Abierto | Respondido en parte (DEC-038): años 2010 a 2026, todas las marcas y modelos, script reproducible en `semilla/allianz/`. Falta confirmar `codTipoCobertura` (el script usa `055` del ejemplo) y el header de la clave |
+| PEN-40 | La semilla de Allianz traerá miles de modelos 2010–2026, pero la SPEC fija 12 marcas, 24 modelos y 48 versiones (Base/Full) con ids fijos que usan los criterios CA-CAT/CA-DAT/CA-VAL. ¿Cómo convive? (por ejemplo: la semilla completa se carga como catálogo adicional y el conjunto fijo se mantiene para los tests, o se reemplaza el conjunto fijo) | Abierto | — |
 
 ---
 
 ## Condición para pasar a historias y código
 
-Cero abiertas ☐ (3 abiertas: PEN-37 a 39) · Manual y SPEC aprobados por el negocio ☐ · Decisiones ◆ confirmadas por el cliente ☐
+Cero abiertas ☐ (2 abiertas: PEN-39 y PEN-40) · Manual y SPEC aprobados por el negocio ☐ · Decisiones ◆ confirmadas por el cliente ☐

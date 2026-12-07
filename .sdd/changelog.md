@@ -8,6 +8,9 @@ Control: toda entrada responde a una instrucción del usuario, que tiene control
 
 ---
 
+## 2026-12-07 — Script de semilla de Allianz
+- Nuevo `semilla/allianz/` (script reproducible y reanudable, README); `.gitignore` excluye `semilla/allianz/raw/`. Probé los endpoints: responden 401 sin clave, así que no se descargó nada. PEN-37 y PEN-38 cerradas; PEN-39 respondida en parte; nuevo PEN-40 (convivencia con el catálogo fijo de la SPEC). (DEC-038)
+
 ## 2026-12-07 — Endpoints de Allianz como fuente de datos iniciales
 - Por indicación del usuario se registra su uso único para cargar el catálogo y se abren PEN-37 a PEN-39 (estructura, mapeo de suma asegurada y parámetros de la carga). No se modificó la SPEC, el manual ni los criterios hasta tener las respuestas. (DEC-037)
 
