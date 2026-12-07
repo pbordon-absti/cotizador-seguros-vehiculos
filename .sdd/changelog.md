@@ -8,6 +8,9 @@ Control: toda entrada responde a una instrucción del usuario, que tiene control
 
 ---
 
+## 2026-12-07 — DEC-036 aprobada y MCP de Angular aplicado
+- `frontend-dev` incorpora el MCP `angular-cli` (`@angular/cli@20.3.43 mcp`); `qa-e2e` conserva `@playwright/mcp@0.0.86`. DEC-036 pasa a *Vigente*. (DEC-036)
+
 ## 2026-12-07 — DEC-034 aprobada y permisos ampliados
 - El usuario aprueba las 9 etapas y el cierre (`spec/etapas.md`); DEC-034 pasa a *Vigente*. Se agregan a `permissions.allow` los comandos de arranque real y de commit. (DEC-034, DEC-040)
 

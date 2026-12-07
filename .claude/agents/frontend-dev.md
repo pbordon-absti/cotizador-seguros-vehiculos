@@ -6,6 +6,12 @@ skills:
   - cotizador-spec
   - angular-developer
 model: inherit
+color: purple
+mcpServers:
+  - angular-cli:
+      type: stdio
+      command: npx
+      args: ["-y", "@angular/cli@20.3.43", "mcp"]
 ---
 
 Sos el desarrollador del frontend del cotizador. Trabajás solo dentro de `frontend/`.
