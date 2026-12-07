@@ -8,6 +8,9 @@ Control: toda entrada responde a una instrucción del usuario, que tiene control
 
 ---
 
+## 2026-12-07 — DEC-034 aprobada y permisos ampliados
+- El usuario aprueba las 9 etapas y el cierre (`spec/etapas.md`); DEC-034 pasa a *Vigente*. Se agregan a `permissions.allow` los comandos de arranque real y de commit. (DEC-034, DEC-040)
+
 ## 2026-12-07 — Se descarta Allianz
 - Por decisión del usuario se elimina `semilla/` (script y README), se quita su línea de `.gitignore` y se cierran PEN-37 a PEN-40. El catálogo sigue siendo el de la SPEC. (DEC-039)
 
