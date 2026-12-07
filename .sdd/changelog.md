@@ -8,6 +8,9 @@ Control: toda entrada responde a una instrucción del usuario, que tiene control
 
 ---
 
+## 2026-12-07 — Se descarta Allianz
+- Por decisión del usuario se elimina `semilla/` (script y README), se quita su línea de `.gitignore` y se cierran PEN-37 a PEN-40. El catálogo sigue siendo el de la SPEC. (DEC-039)
+
 ## 2026-12-07 — Script de semilla de Allianz
 - Nuevo `semilla/allianz/` (script reproducible y reanudable, README); `.gitignore` excluye `semilla/allianz/raw/`. Probé los endpoints: responden 401 sin clave, así que no se descargó nada. PEN-37 y PEN-38 cerradas; PEN-39 respondida en parte; nuevo PEN-40 (convivencia con el catálogo fijo de la SPEC). (DEC-038)
 

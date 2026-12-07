@@ -18,6 +18,3 @@ __pycache__/
 
 # Capturas de la prueba exploratoria
 e2e-capturas/
-
-# Respuestas crudas de la descarga de Allianz (se regeneran con el script)
-semilla/allianz/raw/
