@@ -8,6 +8,9 @@ Control: toda entrada responde a una instrucción del usuario, que tiene control
 
 ---
 
+## 2026-12-07 — Endpoints de Allianz como fuente de datos iniciales
+- Por indicación del usuario se registra su uso único para cargar el catálogo y se abren PEN-37 a PEN-39 (estructura, mapeo de suma asegurada y parámetros de la carga). No se modificó la SPEC, el manual ni los criterios hasta tener las respuestas. (DEC-037)
+
 ## 2026-12-07 — Ejecución por etapas (material del profesor)
 - Nuevo `spec/etapas.md` (9 etapas + cierre con E2E-01…06) y `.sdd/problemas.md`. (DEC-034)
 - Comando `/implementar-etapa` reemplaza a `/implementar-historia`; `CLAUDE.md` actualizado (etapas, commit por etapa, nunca push, JDK 21 a 25, puertos). (DEC-035)
