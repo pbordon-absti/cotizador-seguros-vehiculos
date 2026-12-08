@@ -4,7 +4,7 @@ import ar.com.segurosargentinos.cotizador.catalogo.domain.PlanTarifa;
 import ar.com.segurosargentinos.cotizador.catalogo.domain.VersionDetalle;
 import ar.com.segurosargentinos.cotizador.catalogo.service.CatalogoService;
 import ar.com.segurosargentinos.cotizador.cliente.service.ClienteService;
-import ar.com.segurosargentinos.cotizador.cliente.service.ClienteService.ClienteConEdad;
+import ar.com.segurosargentinos.cotizador.cliente.domain.ClienteConEdad;
 import ar.com.segurosargentinos.cotizador.common.ApiException;
 import ar.com.segurosargentinos.cotizador.common.ParametroRepository;
 import ar.com.segurosargentinos.cotizador.cotizacion.domain.PedidoCotizacion;

@@ -2,7 +2,7 @@
 
 **Reglas del manual que cubre:** Manual 5.5
 **Tipo:** Frontend
-**Estado:** borrador
+**Estado:** implementada (etapa 8)
 **Ejemplo / referencia de prueba:** CA-FE-22
 
 ## Objetivo

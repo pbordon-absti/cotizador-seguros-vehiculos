@@ -137,6 +137,65 @@
 
   <fieldset id="bloque-plan" [disabled]="!cliente()">
     <legend>3. Plan y suma asegurada</legend>
-    <p>Disponible en una etapa próxima.</p>
+    <form [formGroup]="datosPlan" novalidate>
+      <p id="titulo-plan">Plan</p>
+      @for (p of planes(); track p.codigo) {
+        <label class="plan">
+          <input type="radio" name="plan" formControlName="plan" [value]="p.codigo" />
+          <strong>{{ p.nombre }}</strong>
+          <span>{{ p.descripcion }}</span>
+        </label>
+      }
+
+      @if (valuacion(); as v) {
+        <p id="rango">Mínimo: {{ v.minima | pesos: 0 }} · Máximo: {{ v.maxima | pesos: 0 }}</p>
+      }
+      <label for="suma">Suma asegurada</label>
+      <input id="suma" name="suma" type="number" formControlName="suma" required />
+      @if (errorSuma(); as mensaje) {
+        <small class="campo-error" role="alert">{{ mensaje }}</small>
+      }
+    </form>
+    @if (errorBloque3(); as mensaje) {
+      <p role="alert" class="error">{{ mensaje }}</p>
+    }
+    <button type="button" id="cotizar" [disabled]="!puedeCotizar()" (click)="cotizar()">
+      Cotizar
+    </button>
   </fieldset>
+
+  @if (errorCotizar(); as mensaje) {
+    <p id="error-cotizar" role="alert" class="error">{{ mensaje }}</p>
+  }
+
+  @if (resultado(); as r) {
+    <section id="resultado" aria-labelledby="titulo-resultado">
+      <h3 id="titulo-resultado">Resultado</h3>
+      <table>
+        <thead>
+          <tr><th>Concepto</th><th>Factor</th><th>Importe</th></tr>
+        </thead>
+        <tbody>
+          @for (l of r.desglose; track $index) {
+            <tr>
+              <td>{{ l.concepto }}</td>
+              <td>{{ factor(l.factor) }}</td>
+              <td>{{ l.importe | pesos }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+      <dl>
+        <dt>Prima mensual</dt>
+        <dd>{{ r.primaMensual | pesos }}</dd>
+        <dt>Impuestos</dt>
+        <dd>{{ r.impuestos | pesos }}</dd>
+        <dt>Total mensual</dt>
+        <dd>{{ r.totalMensual | pesos }}</dd>
+      </dl>
+      <button type="button" id="guardar" [disabled]="guardando()" (click)="guardar()">
+        Guardar cotización
+      </button>
+    </section>
+  }
 </main>

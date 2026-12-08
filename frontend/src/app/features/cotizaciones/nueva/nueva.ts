@@ -1,19 +1,28 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { DatePipe } from '@angular/common';
-import { Component, inject, signal } from '@angular/core';
-import { Observable, Subscription } from 'rxjs';
+import { Component, computed, inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
+import { merge, Observable, Subscription } from 'rxjs';
 import {
   CatalogoService,
   ItemCatalogo,
+  Plan,
   TipoVehiculo,
   Uso,
 } from '../../../core/api/catalogo.service';
+import {
+  CotizacionService,
+  PedidoCotizacion,
+  ResultadoCalculo,
+} from '../../../core/api/cotizacion.service';
+import { Valuacion, ValuacionService } from '../../../core/api/valuacion.service';
+import { formatearNumero, formatearPesos, PesosPipe } from '../../../shared/importes';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Cliente, ClienteService, TipoDocumento } from '../../../core/api/cliente.service';
 
 @Component({
   selector: 'app-nueva',
-  imports: [ReactiveFormsModule, DatePipe],
+  imports: [ReactiveFormsModule, DatePipe, PesosPipe],
   templateUrl: './nueva.html',
   styleUrl: './nueva.css',
 })
@@ -81,6 +90,149 @@ export class Nueva {
       this.vaciar(['version']);
       this.cargarVersiones();
     });
+    this.inicializarBloque3();
+  }
+
+  // Bloque 3: plan y suma (S3, S5). Cotizar y Guardar (Q1, Manual 7.1).
+  private readonly valuaciones = inject(ValuacionService);
+  private readonly cotizaciones = inject(CotizacionService);
+  private readonly router = inject(Router);
+  protected readonly datosPlan = inject(FormBuilder).group({
+    plan: ['', Validators.required],
+    suma: [null as number | null, Validators.required],
+  });
+  protected readonly planes = signal<Plan[]>([]);
+  protected readonly valuacion = signal<Valuacion | null>(null);
+  protected readonly resultado = signal<ResultadoCalculo | null>(null);
+  protected readonly errorBloque3 = signal<string | null>(null);
+  protected readonly errorCotizar = signal<string | null>(null);
+  protected readonly cotizando = signal(false);
+  protected readonly guardando = signal(false);
+  // Avisa a los computed que algún formulario cambió (los controles no son signals).
+  private readonly cambios = signal(0);
+  private calculo: Subscription | undefined;
+
+  /** S5: mensaje solo si hay valor y está fuera del rango (el servidor lo repite). */
+  protected readonly errorSuma = computed(() => {
+    this.cambios();
+    const v = this.valuacion();
+    const suma = this.datosPlan.controls.suma.value;
+    if (!v || suma === null || (suma >= v.minima && suma <= v.maxima)) return null;
+    return `La suma asegurada debe estar entre ${formatearPesos(v.minima, 0)} y ${formatearPesos(v.maxima, 0)}`;
+  });
+
+  protected readonly puedeCotizar = computed(() => {
+    this.cambios();
+    return (
+      !!this.cliente() &&
+      this.vehiculo.valid &&
+      this.datosPlan.valid &&
+      !!this.valuacion() &&
+      !this.errorSuma() &&
+      !this.cotizando()
+    );
+  });
+
+  private inicializarBloque3(): void {
+    this.catalogo.planes().subscribe({
+      next: (p) => this.planes.set(p),
+      error: (e: HttpErrorResponse) => this.errorBloque3.set(this.mensajeDe(e)),
+    });
+    this.vehiculo.controls.version.valueChanges.subscribe(() => this.cargarValuacion());
+    // Q1: cualquier cambio, en cualquier bloque, borra el resultado.
+    merge(this.form.valueChanges, this.vehiculo.valueChanges, this.datosPlan.valueChanges).subscribe(
+      () => {
+        this.invalidar();
+        this.cambios.update((n) => n + 1);
+      },
+    );
+  }
+
+  private mensajeDe(e: HttpErrorResponse): string {
+    // Mensaje de la API, sin reescribirlo.
+    return e.error?.mensaje ?? Nueva.MSJ_SIN_RESPUESTA;
+  }
+
+  private invalidar(): void {
+    this.calculo?.unsubscribe();
+    this.cotizando.set(false);
+    this.resultado.set(null);
+    this.errorCotizar.set(null);
+  }
+
+  /** V4: cambiar la versión recarga el rango y la suma sugerida. */
+  private reiniciarValuacion(): void {
+    this.cargas['valuacion']?.unsubscribe();
+    this.valuacion.set(null);
+    this.errorBloque3.set(null);
+    this.datosPlan.controls.suma.setValue(null);
+  }
+
+  private cargarValuacion(): void {
+    this.reiniciarValuacion();
+    const { version, anio } = this.vehiculo.getRawValue();
+    if (!version || !anio) return;
+    this.cargas['valuacion'] = this.valuaciones.obtener(Number(version), Number(anio)).subscribe({
+      next: (v) => {
+        this.valuacion.set(v);
+        this.datosPlan.controls.suma.setValue(v.sugerida);
+      },
+      error: (e: HttpErrorResponse) => this.errorBloque3.set(this.mensajeDe(e)),
+    });
+  }
+
+  private pedido(): PedidoCotizacion {
+    const c = this.cliente()!;
+    const v = this.vehiculo.getRawValue();
+    const p = this.datosPlan.getRawValue();
+    return {
+      tipoDocumento: c.tipoDocumento,
+      numeroDocumento: c.numeroDocumento,
+      tipoVehiculo: v.tipo as TipoVehiculo,
+      anioFabricacion: Number(v.anio),
+      versionId: Number(v.version),
+      tipoUso: v.uso,
+      patente: v.patente,
+      plan: p.plan ?? '',
+      sumaAsegurada: p.suma ?? 0,
+    };
+  }
+
+  protected cotizar(): void {
+    if (!this.puedeCotizar()) return;
+    this.errorCotizar.set(null);
+    this.cotizando.set(true);
+    this.calculo = this.cotizaciones.calcular(this.pedido()).subscribe({
+      next: (r) => {
+        this.cotizando.set(false);
+        this.resultado.set(r);
+      },
+      error: (e: HttpErrorResponse) => {
+        this.cotizando.set(false);
+        this.errorCotizar.set(this.mensajeDe(e));
+      },
+    });
+  }
+
+  protected guardar(): void {
+    if (!this.resultado() || this.guardando()) return;
+    this.errorCotizar.set(null);
+    this.guardando.set(true);
+    this.cotizaciones.guardar(this.pedido()).subscribe({
+      next: (g) =>
+        // Q1: el detalle muestra "Cotización [número] guardada" (Manual 9).
+        this.router.navigate(['/cotizaciones', g.id], {
+          state: { mensaje: `Cotización ${g.numero} guardada` },
+        }),
+      error: (e: HttpErrorResponse) => {
+        this.guardando.set(false);
+        this.errorCotizar.set(this.mensajeDe(e));
+      },
+    });
+  }
+
+  protected factor(valor: number | null): string {
+    return valor === null ? '' : formatearNumero(valor, 2);
   }
 
   protected mayusculas(): void {
@@ -106,6 +258,8 @@ export class Nueva {
       this.cargas[clave]?.unsubscribe();
       (lista as { set(v: never[]): void }).set([]);
     }
+    // V4: sin versión no hay rango ni suma.
+    if (campos.includes('version')) this.reiniciarValuacion();
   }
 
   private cargarMarcas(): void {
@@ -150,6 +304,7 @@ export class Nueva {
     }
     // C1: al buscar de nuevo se limpian datos y error previos.
     this.cliente.set(null);
+    this.invalidar();
     this.error.set(null);
     this.buscando.set(true);
     const { tipoDocumento, numero } = this.form.getRawValue();

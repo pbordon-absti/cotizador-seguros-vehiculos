@@ -8,6 +8,16 @@ Control: toda entrada responde a una instrucción del usuario, que tiene control
 
 ---
 
+## 2026-12-08 — Etapa 8: cotizaciones (`quotes`, HU-06, 07, 08, 14, 17)
+- **Backend:** `POST /api/cotizaciones` (recalcula, numera `COT-AAAA-NNNNNN` con UPSERT en la misma transacción y guarda con todos los valores usados), `GET /api/cotizaciones/{id}` (valores guardados, aplica vencimiento, `poliza` nulo o `{id,numero}`) y `GET /api/cotizaciones?page=&size=` (paginado, vence todas las del productor antes de listar). Módulos `numeracion` y `cotizacion` (repository, service, DTO). `ClienteConEdad` pasa a `cliente/domain` (DEC-065).
+- **Frontend:** Bloque 3 de `nueva` (plan, suma con rango, Cotizar, Guardar cotización), `/cotizaciones` con tabla y paginador (hasta 100), pantalla mínima `/cotizaciones/:id` (DEC-062), servicios `valuacion` y `cotizacion`, formato de pesos en `shared/importes.ts`.
+- **Tests (backend 185 y frontend 32, todos en verde):** CA-COT-01…25, CA-SEG-06 y CA-EMI-24 (DEC-063) con el nombre exacto de la SPEC; CA-VAL-11…36 corren sobre `calcular` y sobre `guardar`; CA-FE-10…16 y 22…24. CA-SEG-03 ampliado con el flujo de cotizaciones. CA-PRE-04 verifica además el listado vacío.
+- **Problema encontrado y corregido:** a TRACE, Spring web/security imprimían el documento y el nombre del cliente (fuga desde la etapa 4); se bajaron a INFO (DEC-061, PEN-55).
+- **Arranque real verificado:** backend y frontend arriba; `curl` a guardar, listar (`size=2`), detalle, `size=101` (400), id inexistente (404), `PUT` (404 `RUTA_NO_ENCONTRADA`) y sin token (401) coincide con `api.md`. Se detuvieron con `detener_puertos.py`. Quedó una cotización de prueba (COT-2026-000001) en la base local.
+- **Revisión (`revisor-spec`):** sin bloqueantes; todos los criterios de la etapa tienen test. Para decidir: PEN-55, PEN-56, PEN-57. La SPEC no se modificó.
+- Archivos: `backend/src/main/java/.../{numeracion,cotizacion,cliente}/`, `backend/src/main/resources/application.properties`, `backend/src/test/java/.../{cotizacion,auth}/`, `backend/src/test/resources/application-test.properties`, `frontend/src/app/{features/cotizaciones,core/api,shared}/`, `.sdd/historias/HU-06, 07, 08, 14, 17`, `.sdd/decisiones.md`, `.sdd/pendientes.md`.
+- Decisiones: DEC-062 y DEC-063 (vigentes); DEC-061, DEC-064 y DEC-065 (propuestas). Preguntas: PEN-55, PEN-56, PEN-57.
+
 ## 2026-12-08 — Etapa 7 (ajuste): suma asegurada con máximo 2 decimales (PEN-53)
 - **Backend:** `CalculoService` rechaza `sumaAsegurada` con más de 2 decimales (400 `PARAMETRO_INVALIDO`, `campo` "sumaAsegurada") y ya no la redondea antes de validar el rango ni de calcular (DEC-060).
 - **Tests backend (128 en verde en total; frontend en verde):** `rejectsInsuredSumWithMoreThanTwoDecimals_DEC060` y `acceptsInsuredSumWithTwoDecimals_DEC060` en `CalculoApiTest` (sin código CA: la SPEC no define aún el criterio). La SPEC no se modificó; falta bajar la regla a `api.md` y a los criterios CA-VAL (PEN-53, *Respondido*).

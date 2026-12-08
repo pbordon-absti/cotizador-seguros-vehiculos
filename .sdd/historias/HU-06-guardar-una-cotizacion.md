@@ -2,7 +2,7 @@
 
 **Reglas del manual que cubre:** Q1, Q2, Q4, Q6, Q7
 **Tipo:** Backend
-**Estado:** borrador
+**Estado:** implementada (etapa 8)
 **Ejemplo / referencia de prueba:** CA-COT-01 (B1 guardada: COT-2026-000001, vence 2026-12-04)
 
 ## Objetivo

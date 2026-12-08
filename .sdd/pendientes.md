@@ -76,6 +76,9 @@ Sin cerrar con el cliente (◆): si decide distinto, se cambia en el relevamient
 | PEN-52 | `api.md` 3 dice que `campo` es el nombre del campo del pedido, pero no fija el de `DOCUMENTO_INVALIDO` en `calcular`/`guardar` (en `GET /clientes` es "numero"). Se usa "numeroDocumento" (DEC-059). ¿Se deja así y se escribe en la SPEC? | Abierto | — |
 | PEN-53 | `CalculoService` redondea `sumaAsegurada` a 2 decimales antes de validar el rango y de calcular (una suma como 8639999.995 pasaría el mínimo). La SPEC no dice qué hacer con sumas de más de 2 decimales. ¿Se rechazan (400 `PARAMETRO_INVALIDO`) o se aceptan y se calcula con el valor sin redondear? | Respondido | Se rechazan (usuario, 08/12/2026): 400 `PARAMETRO_INVALIDO`, `campo` "sumaAsegurada" (DEC-060). Falta bajarlo a `api.md` y a un criterio CA-VAL (la SPEC la cambia el usuario) |
 | PEN-54 | El `factorEdad` de la empresa (1,00, Manual 7.6) está fijo en `CalculoService`, no en una tabla ni en `parametro`. ¿Se acepta como regla fija o pasa a `parametro`? | Abierto | — |
+| PEN-55 | Logs: se bajaron a INFO los loggers de Spring web/security (DEC-061). ¿Se acepta el riesgo residual de Tomcat/Coyote a TRACE (la query con el documento), o se pide `org.apache.coyote=INFO` y un test con servidor real (`RANDOM_PORT`)? | Abierto | — |
+| PEN-56 | Mis cotizaciones: ¿el estado se muestra con etiqueta en español (Calculada/Vencida/Emitida, como "Activa" en la póliza) o con el código? ¿Qué tamaños de página se ofrecen (hoy 20, 50, 100)? (DEC-064) | Abierto | — |
+| PEN-57 | `api.md` y los criterios no reflejan aún DEC-060 (máx. 2 decimales de `sumaAsegurada`); CA-VAL-17 (versión 11, año 2010) solo entra en rango con una suma menor a 10.800.000: el test usa 6.600.000 y la SPEC dice solo "200". ¿Se ajusta la SPEC? | Abierto | — |
 
 ---
 

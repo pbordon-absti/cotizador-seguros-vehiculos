@@ -3,6 +3,7 @@ import { authGuard } from './core/auth/auth.guard';
 import { Login } from './features/login/login';
 import { Cotizaciones } from './features/cotizaciones/cotizaciones';
 import { Nueva } from './features/cotizaciones/nueva/nueva';
+import { Detalle } from './features/cotizaciones/detalle/detalle';
 
 export const routes: Routes = [
   { path: 'login', component: Login },
@@ -13,6 +14,7 @@ export const routes: Routes = [
     children: [
       { path: 'cotizaciones', component: Cotizaciones },
       { path: 'cotizaciones/nueva', component: Nueva },
+      { path: 'cotizaciones/:id', component: Detalle },
       { path: '', pathMatch: 'full', redirectTo: 'cotizaciones' },
     ],
   },

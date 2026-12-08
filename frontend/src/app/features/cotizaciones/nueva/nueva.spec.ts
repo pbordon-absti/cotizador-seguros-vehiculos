@@ -1,7 +1,10 @@
 import { TestBed } from '@angular/core/testing';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideRouter, Router } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
 import { Nueva } from './nueva';
+import { Detalle } from '../detalle/detalle';
 import { authInterceptor } from '../../../core/auth/auth.interceptor';
 import { environment } from '../../../../environments/environment';
 
@@ -242,5 +245,229 @@ describe('Nueva cotización, Bloque 2 (Vehículo)', () => {
     expect(textos).toEqual([
       'Particular', 'Comercial', 'Transporte de carga', 'Transporte de pasajeros', 'Agrícola',
     ]);
+  });
+});
+
+describe('Nueva cotización, Bloque 3 (Plan, suma, cotizar y guardar)', () => {
+  const api = `${environment.apiUrl}/api`;
+  const cat = `${api}/catalogo`;
+
+  const PLANES = [
+    { codigo: 'RC', nombre: 'RC — Responsabilidad civil', descripcion: 'Daños a terceros' },
+    { codigo: 'TERCEROS_COMPLETO', nombre: 'Terceros completo', descripcion: 'Terceros más robo e incendio' },
+  ];
+
+  /** Resultado del CA-PRE-01 (B1), con la forma de api.md. */
+  const CALCULO = {
+    cliente: {},
+    vehiculo: {},
+    plan: { codigo: 'TERCEROS_COMPLETO', nombre: 'Terceros completo', tasaMensual: 0.0025 },
+    suma: { asegurada: 10800000, sugerida: 10800000, minima: 8640000, maxima: 12960000 },
+    desglose: [
+      { concepto: 'Base del plan', factor: null, importe: 27000.0 },
+      { concepto: 'Factor geográfico', factor: 1.2, importe: 32400.0 },
+      { concepto: 'Factor de uso', factor: 1.0, importe: 32400.0 },
+      { concepto: 'Factor de antigüedad', factor: 1.1, importe: 35640.0 },
+      { concepto: 'Factor de edad', factor: 1.3, importe: 46332.0 },
+    ],
+    primaMensual: 46332.0,
+    porcentajeImpuesto: 0.21,
+    impuestos: 9729.72,
+    totalMensual: 56061.72,
+  };
+
+  beforeEach(() => {
+    sessionStorage.clear();
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([
+          { path: 'cotizaciones/nueva', component: Nueva },
+          { path: 'cotizaciones/:id', component: Detalle },
+        ]),
+        provideHttpClient(withInterceptors([authInterceptor])),
+        provideHttpClientTesting(),
+      ],
+    });
+  });
+
+  async function abrir() {
+    const harness = await RouterTestingHarness.create('/cotizaciones/nueva');
+    const http = TestBed.inject(HttpTestingController);
+    http.expectOne(`${cat}/planes`).flush(PLANES);
+    const el = harness.routeNativeElement as HTMLElement;
+    const num = el.querySelector('input[name="numero"]') as HTMLInputElement;
+    num.value = '30123456';
+    num.dispatchEvent(new Event('input'));
+    (el.querySelector('form') as HTMLFormElement).dispatchEvent(new Event('submit'));
+    http.expectOne((r) => r.url === `${api}/clientes`).flush({
+      id: 1, tipoDocumento: 'DNI', numeroDocumento: '30123456',
+      nombre: 'Lucía', apellido: 'Fernández', razonSocial: null,
+      fechaNacimiento: '2004-03-15', edad: 22,
+      email: 'l@test.com', telefono: '1', domicilio: 'C 1', codigoPostal: '1000',
+      localidad: 'CABA', provincia: 'CABA', zona: 'ZONA_1',
+    });
+    harness.detectChanges();
+    return { harness, http, el };
+  }
+
+  type Ctx = Awaited<ReturnType<typeof abrir>>;
+
+  function poner(ctx: Ctx, id: string, valor: string) {
+    const c = ctx.el.querySelector(`#${id}`) as HTMLSelectElement | HTMLInputElement;
+    c.value = valor;
+    c.dispatchEvent(new Event(c.tagName === 'SELECT' ? 'change' : 'input'));
+    ctx.harness.detectChanges();
+  }
+
+  /** Elige AUTO, 2018, Volkswagen, Gol, Base y responde la valuación del CA-FE-10. */
+  async function conVersion() {
+    const ctx = await abrir();
+    const { http } = ctx;
+    poner(ctx, 'tipo', 'AUTO');
+    http.expectOne((r) => r.url === `${cat}/usos`).flush([{ codigo: 'PARTICULAR', nombre: 'Particular' }]);
+    poner(ctx, 'anio', '2018');
+    http.expectOne((r) => r.url === `${cat}/marcas`).flush([{ id: 2, nombre: 'Volkswagen' }]);
+    ctx.harness.detectChanges();
+    poner(ctx, 'marca', '2');
+    http.expectOne((r) => r.url === `${cat}/modelos`).flush([{ id: 3, nombre: 'Gol' }]);
+    ctx.harness.detectChanges();
+    poner(ctx, 'modelo', '3');
+    http.expectOne((r) => r.url === `${cat}/versiones`).flush([{ id: 31, nombre: 'Base' }]);
+    ctx.harness.detectChanges();
+    poner(ctx, 'version', '31');
+    http
+      .expectOne((r) => r.url === `${api}/valuacion` && r.params.get('versionId') === '31' && r.params.get('anio') === '2018')
+      .flush({ valor0km: 18000000, antiguedad: 8, sugerida: 10800000, minima: 8640000, maxima: 12960000 });
+    ctx.harness.detectChanges();
+    return ctx;
+  }
+
+  function elegirPlan(ctx: Ctx, codigo: string) {
+    const radios = Array.from(ctx.el.querySelectorAll('input[type="radio"]')) as HTMLInputElement[];
+    const nombre = PLANES.find((p) => p.codigo === codigo)!.nombre;
+    radios.find((r) => r.closest('label')?.textContent?.includes(nombre))!.click();
+    ctx.harness.detectChanges();
+  }
+
+  /** Todo completo y válido, con la patente opcional. */
+  async function completo(conPatente = true) {
+    const ctx = await conVersion();
+    poner(ctx, 'uso', 'PARTICULAR');
+    if (conPatente) poner(ctx, 'patente', 'abc123');
+    elegirPlan(ctx, 'TERCEROS_COMPLETO');
+    return ctx;
+  }
+
+  const boton = (ctx: Ctx, id: string) => ctx.el.querySelector(`#${id}`) as HTMLButtonElement | null;
+  const texto = (ctx: Ctx) => ctx.el.textContent ?? '';
+
+  async function cotizado(respuesta: object = CALCULO) {
+    const ctx = await completo();
+    boton(ctx, 'cotizar')!.click();
+    ctx.http.expectOne((r) => r.method === 'POST' && r.url === `${api}/cotizaciones/calcular`).flush(respuesta);
+    ctx.harness.detectChanges();
+    return ctx;
+  }
+
+  it('FE: loadsSuggestedSumAndRange_S3', async () => {
+    const ctx = await conVersion();
+    const rango = ctx.el.querySelector('#rango')?.textContent ?? '';
+    expect(rango).toContain('$ 8.640.000');
+    expect(rango).toContain('$ 12.960.000');
+    expect((ctx.el.querySelector('#suma') as HTMLInputElement).value).toBe('10800000');
+    expect(ctx.el.querySelectorAll('input[type="radio"]').length).toBe(2);
+    expect(texto(ctx)).toContain('Daños a terceros');
+  });
+
+  it('FE: rejectsSumOutsideRange_S5', async () => {
+    const ctx = await completo();
+    expect(boton(ctx, 'cotizar')!.disabled).toBe(false);
+    poner(ctx, 'suma', '8639999');
+    expect(texto(ctx)).toContain('La suma asegurada debe estar entre $ 8.640.000 y $ 12.960.000');
+    expect(boton(ctx, 'cotizar')!.disabled).toBe(true);
+  });
+
+  it('FE: quoteButtonNeedsAllFields', async () => {
+    const ctx = await completo(false);
+    expect(boton(ctx, 'cotizar')!.disabled).toBe(true);
+    poner(ctx, 'patente', 'ABC123');
+    expect(boton(ctx, 'cotizar')!.disabled).toBe(false);
+  });
+
+  it('FE: showsBreakdownAfterQuote', async () => {
+    const ctx = await completo();
+    boton(ctx, 'cotizar')!.click();
+    const req = ctx.http.expectOne((r) => r.method === 'POST' && r.url === `${api}/cotizaciones/calcular`);
+    expect(req.request.body).toEqual({
+      tipoDocumento: 'DNI', numeroDocumento: '30123456',
+      tipoVehiculo: 'AUTO', anioFabricacion: 2018, versionId: 31,
+      tipoUso: 'PARTICULAR', patente: 'ABC123',
+      plan: 'TERCEROS_COMPLETO', sumaAsegurada: 10800000,
+    });
+    req.flush(CALCULO);
+    ctx.harness.detectChanges();
+    const t = texto(ctx);
+    for (const s of ['Base del plan', 'Factor geográfico', '1,20', '$ 32.400,00', '$ 46.332,00', '$ 9.729,72', '$ 56.061,72']) {
+      expect(t).toContain(s);
+    }
+    expect(boton(ctx, 'guardar')).not.toBeNull();
+  });
+
+  it('FE: changeClearsResult', async () => {
+    const ctx = await cotizado();
+    expect(ctx.el.querySelector('#resultado')).not.toBeNull();
+    elegirPlan(ctx, 'RC');
+    expect(ctx.el.querySelector('#resultado')).toBeNull();
+    expect(boton(ctx, 'guardar')).toBeNull();
+  });
+
+  it('FE: neverComputesPrice', async () => {
+    const ctx = await cotizado({
+      ...CALCULO,
+      desglose: [{ concepto: 'Base del plan', factor: null, importe: 1.0 }],
+      primaMensual: 1.0,
+      impuestos: 0.21,
+      totalMensual: 1.21,
+    });
+    const t = texto(ctx);
+    expect(t).toContain('$ 1,00');
+    expect(t).not.toContain('46.332');
+    expect(t).not.toContain('56.061');
+  });
+
+  it('FE: savesAndGoesToDetail', async () => {
+    const ctx = await cotizado();
+    boton(ctx, 'guardar')!.click();
+    ctx.harness.detectChanges();
+    expect(boton(ctx, 'guardar')!.disabled).toBe(true);
+    const req = ctx.http.expectOne((r) => r.method === 'POST' && r.url === `${api}/cotizaciones`);
+    req.flush({ ...CALCULO, id: 7, numero: 'COT-2026-000001', estado: 'CALCULATED', creadaEn: '2026-11-30T10:00:00-03:00', venceEl: '2026-12-15' }, { status: 201, statusText: 'Created' });
+    await ctx.harness.fixture.whenStable();
+    expect(TestBed.inject(Router).url).toBe('/cotizaciones/7');
+    ctx.http.expectOne(`${api}/cotizaciones/7`).flush({ ...CALCULO, id: 7, numero: 'COT-2026-000001', estado: 'CALCULATED', poliza: null });
+    ctx.harness.detectChanges();
+    expect(ctx.harness.routeNativeElement?.textContent).toContain('Cotización COT-2026-000001 guardada');
+  });
+
+  it('FE: showsQuoteErrorAsReceived', async () => {
+    const ctx = await completo();
+    boton(ctx, 'cotizar')!.click();
+    ctx.http.expectOne((r) => r.url === `${api}/cotizaciones/calcular`).flush(
+      { codigo: 'SUMA_FUERA_DE_RANGO', mensaje: 'Mensaje de la API', campo: 'sumaAsegurada' },
+      { status: 422, statusText: 'Unprocessable Entity' },
+    );
+    ctx.harness.detectChanges();
+    expect(ctx.el.querySelector('#error-cotizar')?.textContent).toContain('Mensaje de la API');
+    expect(boton(ctx, 'guardar')).toBeNull();
+  });
+
+  it('FE: showsNoServerMessageOnQuote', async () => {
+    const ctx = await completo();
+    boton(ctx, 'cotizar')!.click();
+    ctx.http.expectOne((r) => r.url === `${api}/cotizaciones/calcular`).error(new ProgressEvent('error'));
+    ctx.harness.detectChanges();
+    expect(ctx.el.querySelector('#error-cotizar')?.textContent).toContain(
+      'No pudimos comunicarnos con el servidor. Verificá tu conexión e intentá nuevamente en unos instantes.',
+    );
   });
 });

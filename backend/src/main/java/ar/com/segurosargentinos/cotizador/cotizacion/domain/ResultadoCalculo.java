@@ -2,7 +2,7 @@ package ar.com.segurosargentinos.cotizador.cotizacion.domain;
 
 import ar.com.segurosargentinos.cotizador.catalogo.domain.PlanTarifa;
 import ar.com.segurosargentinos.cotizador.catalogo.domain.VersionDetalle;
-import ar.com.segurosargentinos.cotizador.cliente.service.ClienteService.ClienteConEdad;
+import ar.com.segurosargentinos.cotizador.cliente.domain.ClienteConEdad;
 import ar.com.segurosargentinos.cotizador.pricing.Prima;
 import ar.com.segurosargentinos.cotizador.pricing.Valuacion;
 import java.math.BigDecimal;

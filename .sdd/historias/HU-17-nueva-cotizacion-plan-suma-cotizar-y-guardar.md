@@ -2,7 +2,7 @@
 
 **Reglas del manual que cubre:** S3, S5, P1, Q1, Manual 5.2, 7.1
 **Tipo:** Frontend
-**Estado:** borrador
+**Estado:** implementada (etapa 8)
 **Ejemplo / referencia de prueba:** CA-FE-13 (B1: prima $ 46.332,00; total $ 56.061,72)
 
 ## Objetivo

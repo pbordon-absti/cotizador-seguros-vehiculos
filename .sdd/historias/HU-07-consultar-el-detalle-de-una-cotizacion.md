@@ -2,7 +2,7 @@
 
 **Reglas del manual que cubre:** Q3, Q5, V7, Manual 5.3, 8.1
 **Tipo:** Backend
-**Estado:** borrador
+**Estado:** implementada (etapa 8)
 **Ejemplo / referencia de prueba:** CA-COT-24 (detalle de COT-2026-000001)
 
 ## Objetivo

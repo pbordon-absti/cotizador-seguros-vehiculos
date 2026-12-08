@@ -1,6 +1,7 @@
 package ar.com.segurosargentinos.cotizador.cliente.service;
 
 import ar.com.segurosargentinos.cotizador.cliente.domain.Cliente;
+import ar.com.segurosargentinos.cotizador.cliente.domain.ClienteConEdad;
 import ar.com.segurosargentinos.cotizador.cliente.repository.ClienteRepository;
 import ar.com.segurosargentinos.cotizador.common.ApiException;
 import java.time.Clock;
@@ -23,9 +24,6 @@ public class ClienteService {
     public ClienteService(ClienteRepository clientes, Clock clock) {
         this.clientes = clientes;
         this.clock = clock;
-    }
-
-    public record ClienteConEdad(Cliente cliente, Integer edad) {
     }
 
     public ClienteConEdad buscar(String tipoDocumento, String numero) {

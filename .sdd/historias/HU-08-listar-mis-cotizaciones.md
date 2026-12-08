@@ -2,7 +2,7 @@
 
 **Reglas del manual que cubre:** Q5, Manual 5.5, 8.1
 **Tipo:** Backend
-**Estado:** borrador
+**Estado:** implementada (etapa 8)
 **Ejemplo / referencia de prueba:** CA-COT-16 (Ana con 25 cotizaciones: 20 en la página 0)
 
 ## Objetivo
