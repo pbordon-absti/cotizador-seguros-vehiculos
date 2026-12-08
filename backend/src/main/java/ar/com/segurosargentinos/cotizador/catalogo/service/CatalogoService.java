@@ -52,6 +52,11 @@ public class CatalogoService {
         return repo.versiones(id);
     }
 
+    public java.util.Optional<ar.com.segurosargentinos.cotizador.catalogo.domain.VersionValuable> versionValuable(
+            long versionId) {
+        return repo.versionValuable(versionId);
+    }
+
     public List<Uso> usos(String tipo) {
         return repo.usosPermitidos(validarTipo(tipo)).stream()
             .sorted(Comparator.comparingInt(u -> ORDEN_USOS.indexOf(u.codigo()))).toList();

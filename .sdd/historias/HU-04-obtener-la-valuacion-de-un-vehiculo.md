@@ -2,7 +2,7 @@
 
 **Reglas del manual que cubre:** S1, S2, S3, S4, S6, V2
 **Tipo:** Backend
-**Estado:** borrador
+**Estado:** implementada (etapa 6)
 **Ejemplo / referencia de prueba:** CA-VAL-01 (Gol Base 2018: sugerida 10.800.000)
 
 ## Objetivo

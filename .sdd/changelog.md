@@ -8,6 +8,14 @@ Control: toda entrada responde a una instrucción del usuario, que tiene control
 
 ---
 
+## 2026-12-08 — Etapa 6: valuación (`valuation`, HU-04)
+- **Backend:** `GET /api/valuacion?versionId=&anio=` → `{valor0km, antiguedad, sugerida, minima, maxima}` (2 decimales, sin redondeo a miles). `pricing/Valuador` (función pura) y `Valuacion`; `cotizacion/ValuacionService` y `ValuacionController` (DEC-054); `CatalogoService/Repository.versionValuable`, `VersionValuable`; `ParametroRepository.getDecimal`. Parámetros `DEPRECIACION_ANUAL`, `PISO_VALUACION`, `SUMA_MIN_PCT`, `SUMA_MAX_PCT` y `ANIO_MINIMO` desde la tabla `parametro`; año actual del `Clock`. Errores: 400 `PARAMETRO_INVALIDO`, 404 `VERSION_NO_ENCONTRADA`, 422 `SIN_VALUACION`, 401.
+- **Tests backend (83 en verde en total; frontend sin cambios, en verde):** `ValuacionApiTest` con CA-VAL-01…10 con el nombre exacto de la SPEC y dos extra (`rejectsInvalidYearAndVersionParams`, `rejectsValuationWithoutToken`); `ValuadorTest` (6 unitarios).
+- **Problema encontrado y corregido en el test:** la fixture F-4 no se puede crear como dice la SPEC (esquema); se usa un modelo temporal (DEC-056, PEN-50). La SPEC no se modificó.
+- **Arranque real verificado:** backend arriba; `curl` a `/api/valuacion` (Gol Base 2018, Etios 2010 con piso, Blitz Full 2025, versión inexistente, modelo no disponible, año fuera de rango, `versionId` no numérico y sin token) coincide con `api.md`. Se detuvo con `detener_puertos.py`. HU-04 pasa a *implementada (etapa 6)*.
+- Archivos: `backend/src/main/java/.../{pricing,cotizacion,catalogo,common}/`, `backend/src/test/java/.../{pricing,cotizacion}/`, `.sdd/historias/HU-04-*.md`, `.sdd/decisiones.md`, `.sdd/pendientes.md`.
+- Decisiones: DEC-054 (vigente), DEC-055 y DEC-056 (propuestas). Preguntas: PEN-49, PEN-50.
+
 ## 2026-12-08 — Etapa 5: catálogo de vehículos y planes (`vehicle-catalog-and-plans`, HU-03, HU-16)
 - **Backend:** `GET /api/catalogo/{marcas,modelos,versiones,usos,planes}` (módulo `catalogo`: `Opcion`, `Uso`, `PlanCobertura`, `CatalogoRepository`, `CatalogoService`, `CatalogoController`). Solo lectura; no expone valor 0 km, factores ni tasas. Validación de `tipo`, `anio` (de `parametro.ANIO_MINIMO`, D-21, al año actual del `Clock`), `marcaId` y `modeloId` con 400 `PARAMETRO_INVALIDO`; 404 `MODELO_NO_ENCONTRADO`. Orden fijo de usos y planes en el servicio (DEC-053).
 - **Tests backend (65 en verde en total):** `CatalogoApiTest` con CA-CAT-01…16 y dos extra sin código CA (`requiresAuthentication_D11`, `rejectsMissingParams_V1`).

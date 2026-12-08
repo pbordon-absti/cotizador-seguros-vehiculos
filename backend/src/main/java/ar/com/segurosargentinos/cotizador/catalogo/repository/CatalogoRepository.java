@@ -48,6 +48,17 @@ public class CatalogoRepository {
             .query((rs, i) -> new Opcion(rs.getLong("id"), rs.getString("nombre"))).list();
     }
 
+    public java.util.Optional<ar.com.segurosargentinos.cotizador.catalogo.domain.VersionValuable> versionValuable(
+            long versionId) {
+        return jdbc.sql("""
+                SELECT v.valor_0km, mo.disponible_desde FROM version v
+                JOIN modelo mo ON mo.id = v.modelo_id WHERE v.id = :id
+                """)
+            .param("id", versionId)
+            .query((rs, i) -> new ar.com.segurosargentinos.cotizador.catalogo.domain.VersionValuable(
+                rs.getBigDecimal("valor_0km"), rs.getInt("disponible_desde"))).optional();
+    }
+
     public List<Uso> usosPermitidos(String tipo) {
         return jdbc.sql("""
                 SELECT u.codigo, u.nombre FROM tipo_uso u

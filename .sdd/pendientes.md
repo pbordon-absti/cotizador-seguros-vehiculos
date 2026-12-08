@@ -70,6 +70,8 @@ Sin cerrar con el cliente (◆): si decide distinto, se cambia en el relevamient
 | PEN-46 | Texto que muestra el login cuando no hay respuesta del servidor: hoy "No se pudo conectar con el servidor", que no está en el manual sección 9. ¿Se aprueba ese texto u otro? (DEC-049 e) | Cerrado | Se aprueba un texto más elaborado (DEC-050) |
 | PEN-47 | Errores no previstos (500, 415 por Content-Type, parámetros mal formados): hoy salen con el formato por defecto de Spring, no con `{codigo, mensaje, campo}`. ¿Se agrega un manejador general con un código y mensaje genéricos? (observación de `revisor-spec`, etapa 3) | Abierto | — |
 | PEN-48 | La lista de años del Bloque 2 usa 2010 fijo en el frontend (CA-FE-06 y `frontend.md` 1 lo permiten), pero el backend lo lee de `parametro.ANIO_MINIMO` (D-21), así que el valor está duplicado. ¿Se acepta la duplicación o se expone el mínimo por API? (observación de `revisor-spec`, etapa 5; cambiarlo toca la SPEC) | Abierto | — |
+| PEN-49 | `api.md` no fija el texto del 400 de CA-VAL-10 (modelo no disponible ese año). Se usó "El modelo no estaba disponible en ese año" (DEC-055). ¿Se acepta o se fija otro en la SPEC? (etapa 6) | Abierto | — |
+| PEN-50 | La fixture F-4 de `criterios-de-aceptacion.md` ("versión 9001 del modelo 3, con `valor_0km` nulo") es imposible con el esquema: el modelo 3 ya tiene Base y Full y `version.nombre` solo admite esos dos valores con `UNIQUE (modelo_id, nombre)`. El test usa un modelo temporal (DEC-056). ¿Se corrige F-4 en la SPEC (por ejemplo "una versión sin valor 0 km en un modelo de prueba")? Afecta también a CA-VAL-29 (etapa 7) | Abierto | — |
 
 ---
 
