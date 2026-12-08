@@ -15,10 +15,11 @@ WIN = os.name == "nt"
 def pids_en_puerto(puerto):
     pids = set()
     if WIN:
-        out = subprocess.run(["netstat", "-ano", "-p", "TCP"], capture_output=True, text=True).stdout
+        # Sin "-p TCP": esa opción lista solo IPv4 y no ve procesos en [::1] (por ejemplo ng serve).
+        out = subprocess.run(["netstat", "-ano"], capture_output=True, text=True).stdout
         for linea in out.splitlines():
             partes = linea.split()
-            if len(partes) >= 5 and partes[3] == "LISTENING" and partes[1].endswith(":%d" % puerto):
+            if len(partes) >= 5 and partes[0] == "TCP" and partes[3] == "LISTENING" and partes[1].endswith(":%d" % puerto):
                 pids.add(partes[4])
     else:
         out = subprocess.run(["lsof", "-t", "-i", "tcp:%d" % puerto, "-sTCP:LISTEN"], capture_output=True, text=True).stdout

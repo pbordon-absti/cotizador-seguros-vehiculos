@@ -32,7 +32,7 @@ def main():
     front = os.path.join(RAIZ, "frontend")
     if que in ("todo", "backend"):
         if os.path.isfile(os.path.join(back, "pom.xml")):
-            w = "mvnw.cmd" if WIN else "./mvnw"
+            w = ".\\mvnw.cmd" if WIN else "./mvnw"  # ".\" porque NoDefaultCurrentDirectoryInExePath=1 impide resolverlo sin ruta
             cmd = ["cmd", "/c", w, "test"] if WIN else [w, "test"]
             resultados["backend"] = correr("backend", cmd, back)
         else:

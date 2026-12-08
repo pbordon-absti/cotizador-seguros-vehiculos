@@ -39,7 +39,7 @@ def main():
 
     if norm.endswith(".java") and "/backend/" in norm:
         backend = os.path.join(root, "backend")
-        wrapper = "mvnw.cmd" if win else "./mvnw"
+        wrapper = ".\\mvnw.cmd" if win else "./mvnw"  # ".\" porque NoDefaultCurrentDirectoryInExePath=1 impide resolverlo sin ruta
         if not os.path.isfile(os.path.join(backend, "pom.xml")):
             return 0
         cmd = ["cmd", "/c", wrapper, "-q", "compile"] if win else [wrapper, "-q", "compile"]

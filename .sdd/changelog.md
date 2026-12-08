@@ -8,6 +8,9 @@ Control: toda entrada responde a una instrucción del usuario, que tiene control
 
 ---
 
+## 2026-12-07 — Cierre de PEN-41/PEN-42 y DEC-043 aprobada
+- Scripts corregidos para Windows: `.claude/scripts/correr_todos_los_tests.py` y `.claude/hooks/verificar_codigo.py` usan `\mvnw.cmd`; `.claude/scripts/detener_puertos.py` usa `netstat -ano` (ve IPv6). `frontend/.env.example` con comentarios; `environment.ts` queda versionado. DEC-043 pasa a *Vigente*. `pendientes.md` y `problemas.md` actualizados. (DEC-043, DEC-045)
+
 ## 2026-12-07 — Etapa 1: proyecto base (`project-setup`)
 - Se crean `backend/` (Spring Boot 4.2.0, Java 21, Maven wrapper, Spring JDBC, Flyway con `V1__baseline.sql`, `/actuator/health`, `Clock` inyectable, seguridad mínima, perfiles `local` y `test`, tests `contextLoads_E1_1`, `healthEndpointReportsUp_E1_3` y `ArchitectureTest`), `frontend/` (Angular 20.3, Karma/Jasmine con Chrome headless, `scripts/generar-env.mjs`, estructura `core/shared/features`, test `renders the app title_E1_4`), `docker-compose.yml` (PostgreSQL 16), `.env.example` y los README de cada parte. Verificado: E1-1 a E1-4 (tests, `docker compose up`, health 200 `UP`, `ng build` y `ng test`). Quedan abiertos PEN-41 y PEN-42. (DEC-042, DEC-043, DEC-044)
 - `.sdd/problemas.md`: se anotan 5 problemas de la etapa.

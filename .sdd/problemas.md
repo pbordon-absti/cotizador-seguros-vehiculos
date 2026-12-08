@@ -17,7 +17,7 @@ Corregir (la SPEC decía lo correcto y no se cumplió) o rehacer (la definición
 |---|---|---|---|---|
 | — | — | (sin registros todavía) | — | — |
 | 07/12/2026 | 1 | `docker-compose.yml` no parseaba: el mensaje de `${DB_PASSWORD:?...}` llevaba `: ` sin comillas | Ejecución (agente) | Comillas en `docker-compose.yml` (primer intento) |
-| 07/12/2026 | 1 | `mvnw.cmd` no se resuelve desde los scripts y hooks (`NoDefaultCurrentDirectoryInExePath=1`) | Configuración del entorno / scripts de `.claude/` | Pendiente de aprobación (PEN-41) |
-| 07/12/2026 | 1 | `detener_puertos.py` no detecta procesos que escuchan en IPv6 (`ng serve`) | Script de `.claude/` | Pendiente de aprobación (PEN-41); el proceso se cerró a mano |
+| 07/12/2026 | 1 | `mvnw.cmd` no se resuelve desde los scripts y hooks (`NoDefaultCurrentDirectoryInExePath=1`) | Configuración del entorno / scripts de `.claude/` | Scripts corregidos (DEC-045) |
+| 07/12/2026 | 1 | `detener_puertos.py` no detecta procesos que escuchan en IPv6 (`ng serve`) | Script de `.claude/` | Script corregido (DEC-045); el proceso se había cerrado a mano |
 | 07/12/2026 | 1 | `frontend-dev` lanzó `npm install` antes de recibir el aviso de pedir permiso (quedó completo) | Ejecución; la regla se dio durante la sesión | DEC-044 |
-| 07/12/2026 | 1 | `frontend-dev` informó haber creado `frontend/.env.example` y no existe; el script usa el valor por defecto | Ejecución (informe inexacto) | Pendiente de decisión (PEN-42) |
+| 07/12/2026 | 1 | El revisor marcó que `frontend/.env.example` no existía; sí existía (el `Glob` no lista archivos con punto) | Revisión (falso positivo) | Se reescribió con comentarios (DEC-045) |
