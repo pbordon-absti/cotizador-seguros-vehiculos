@@ -2,7 +2,7 @@
 
 **Estado:** Vigente (DEC-034, aprobada el 07/12/2026). El agrupamiento es una propuesta de Claude basada en las dependencias entre historias; no es un orden pedido por el cliente. Si el cliente define otro, este archivo se reemplaza.
 
-El sistema se construye **etapa por etapa**, con `/implementar-etapa <n>` (una etapa por sesión; `/clear` entre etapas). Una etapa está terminada cuando **pasan todos sus criterios como tests**, la app arranca de verdad y el revisor no encuentra desvíos. Cada etapa termina en un commit: `feat(stage-<n>): <nombre en inglés>`.
+El sistema se construye **etapa por etapa**, con `/implementar-etapa <n>` (una etapa por sesión; `/clear` entre etapas). Una etapa está terminada cuando **pasan todos sus criterios como tests**, la app arranca de verdad y el revisor no encuentra desvíos. Cada etapa termina en un commit `feat(stage-<n>): <nombre en inglés>` que hace el usuario (Claude propone el mensaje, no commitea).
 
 | Etapa | Nombre del commit | Historias | Criterios (`criterios-de-aceptacion.md`) |
 |---|---|---|---|

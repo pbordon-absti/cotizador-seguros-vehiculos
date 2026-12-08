@@ -1,5 +1,5 @@
 ---
-description: Implementa una etapa del proyecto (o el cierre) siguiendo la SPEC, con plan confirmado, verificación automática y commit
+description: Implementa una etapa del proyecto (o el cierre) siguiendo la SPEC, con plan confirmado, verificación automática y mensaje de commit propuesto
 argument-hint: "[1-9 | cierre]"
 disable-model-invocation: true
 ---
@@ -39,7 +39,7 @@ Delegá en `backend-dev` y `frontend-dev`. Tests primero, con el nombre que fija
 ## 5. Cerrar
 - Actualizá el Estado de las historias de la etapa.
 - Registrá en `.sdd/decisiones.md` (si hubo decisiones) y `.sdd/changelog.md`.
-- Commit de la etapa: `git add` de los archivos de la etapa y `git commit -m "feat(stage-<n>): <nombre en inglés de etapas.md>"`. **Nunca `git push`** salvo que el usuario lo pida.
+- **No hagas `git add`, `git commit` ni `git push`: el commit lo hace el usuario.** Dejá el árbol de trabajo listo y proponé en el informe el mensaje: `feat(stage-<n>): <nombre en inglés de etapas.md>`.
 
 ## 6. Informe
 Criterio por criterio: cumple / falla / sin test, con el nombre del test. Listá además: problemas encontrados y dónde se corrigieron, preguntas pendientes, y recordale al usuario hacer `/clear` antes de la siguiente etapa.

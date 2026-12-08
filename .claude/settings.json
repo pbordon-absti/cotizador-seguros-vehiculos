@@ -19,8 +19,6 @@
       "Bash(python .claude/scripts/detener_puertos.py*)",
       "Bash(docker compose *)",
       "Bash(curl *)",
-      "Bash(git add *)",
-      "Bash(git commit *)",
       "Bash(npm run *)",
       "Bash(npm start*)",
       "Bash(npm test*)",

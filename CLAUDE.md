@@ -34,7 +34,7 @@ La construcción es **por etapas** (`.sdd/spec/etapas.md`): `/implementar-etapa 
 ## Cómo se trabaja
 
 - **El usuario decide.** Se pregunta antes de elegir; no se inventa (va a `.sdd/pendientes.md`). Si la SPEC y el manual se contradicen o falta información: detenerse y preguntar.
-- Un commit por etapa: `feat(stage-<n>): <nombre en inglés>`. **Nunca `git push`** sin que el usuario lo pida.
+- **Git lo maneja el usuario**: Claude no hace commit ni push. Un commit por etapa, que hace el usuario con el mensaje `feat(stage-<n>): <nombre en inglés>` que Claude le propone en el informe.
 - Nombres de tests en inglés (SPEC); textos de pantalla en español.
 - Cuando algo sale mal, se corrige donde nació (ejecución, SPEC, regla); ver `.sdd/problemas.md`.
 - Los detalles por carpeta están en `.claude/rules/` y se cargan solos al trabajar ahí.
