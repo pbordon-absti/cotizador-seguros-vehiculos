@@ -425,6 +425,7 @@ Una póliza con fecha de inicio futura se muestra como Activa desde su emisión.
 | Cotización o póliza de otro productor, o inexistente | Cotización no encontrada / Póliza no encontrada |
 | Cotización guardada | Cotización [número] guardada |
 | Póliza emitida | Póliza [número] emitida correctamente |
+| Sin respuesta del servidor, o respuesta sin mensaje | No pudimos comunicarnos con el servidor. Verificá tu conexión e intentá nuevamente en unos instantes. |
 
 ---
 

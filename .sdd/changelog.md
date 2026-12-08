@@ -8,6 +8,16 @@ Control: toda entrada responde a una instrucción del usuario, que tiene control
 
 ---
 
+## 2026-12-08 — Etapa 4: clientes (`customers`, HU-02, HU-15)
+- **Backend:** `GET /api/clientes?tipoDocumento=&numero=` (módulo `cliente`: dominio, repositorio con `JdbcClient`, `ClienteService` con validación D-13 y edad con `Clock`, `ClienteController`, `ClienteResponse` según `api.md` 2). Solo lectura (C6).
+- **Tests backend (47 en verde en total):** `ClienteApiTest` con CA-CLI-01…16 y tres extra sin código CA (`rejectsMissingParameter`, `rejectsUnknownDocumentType`, `rejectsClientSearchWithoutToken`).
+- **Frontend (13 tests en verde en total):** ruta `/cotizaciones/nueva` con el Bloque 1 (búsqueda, datos en solo lectura, bloques 2 y 3 deshabilitados sin cliente) y `ClienteService`. CA-FE-03, 04 y 05.
+- **Revisión (`revisor-spec`):** sin bloqueantes. Tres desvíos menores a decidir por el usuario: texto de error de red no definido en el manual 9, rótulos de pantalla que la SPEC no fija, y falta de test frontend para el 400 `DOCUMENTO_INVALIDO`.
+- **Decisiones del usuario (DEC-051):** se agrega al relevamiento (2.1 #44), al manual (9) y a `frontend.md` el texto de error cuando no hay respuesta del servidor; se aceptan los rótulos de la pantalla; se agrega el test `FE: showsInvalidDocumentMessageAsReceived` (14 tests frontend en verde).
+- **Arranque real verificado:** `/actuator/health` 200; `curl` a `/api/clientes` (DNI, CUIT con y sin guiones, DNI de 7 dígitos, inexistente, formatos inválidos, parámetro ausente, POST y sin token) coincide con `api.md`; `ng build` sin errores. HU-02 y HU-15 pasan a *implementada (etapa 4)*.
+- **Skill liviana `servicios` (DEC-052):** `levantar.py` (base + backend + frontend, carga el `.env` en memoria sin mostrarlo) y `detener.py` (por puerto; `--db` también apaga PostgreSQL). Archivos: `.claude/skills/servicios/{SKILL.md,scripts/levantar.py,scripts/detener.py}`.
+- Archivos: `backend/src/main/java/.../cliente/`, `backend/src/test/java/.../cliente/`, `frontend/src/app/{core/api,features/cotizaciones/nueva}`, `app.routes.ts`.
+
 ## 2026-12-08 — Etapa 3: respuestas a PEN-43 a PEN-46 (DEC-050)
 - `api.md` 4: nueva fila `RUTA_NO_ENCONTRADA` (404, "Recurso no encontrado") y nota sobre 401 sin token y 405 como 404. `criterios-de-aceptacion.md`: CA-SEG-07 aclara que va con token.
 - `/actuator/health` devuelve solo `{"status":"UP"}` (`application.properties`, `management.endpoint.health.probes.enabled=false`); `healthEndpointIsUpWithoutDetails` compara el cuerpo exacto.

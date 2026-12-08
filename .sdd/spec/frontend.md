@@ -26,7 +26,7 @@ Rutas **[D-19]** (todas salvo `/login` exigen sesión):
 - **Guardar cotización** solo visible tras cotizar y mientras nada cambie → `POST /cotizaciones` → va al detalle con "Cotización [número] guardada".
 - **Mis cotizaciones:** tabla con paginador (20 por página; el usuario puede cambiar el tamaño hasta 100); orden más reciente primero; al cambiar de página se vuelve a pedir `GET /cotizaciones?page=&size=`.
 - **Detalle:** Emitir póliza habilitado solo con `CALCULATED`; abre diálogo con fecha de inicio (por defecto hoy; mínimo hoy, máximo hoy + 30) → emite → va al detalle de póliza con "Póliza [número] emitida correctamente". Deshabilitar el botón mientras el pedido está en curso (defensa extra de E2).
-- Los mensajes de error se muestran **tal como llegan** de la API.
+- Los mensajes de error se muestran **tal como llegan** de la API. Si no hay respuesta del servidor o la respuesta no trae mensaje, se muestra el texto del Manual 9: "No pudimos comunicarnos con el servidor. Verificá tu conexión e intentá nuevamente en unos instantes." (DEC-051).
 - **Nunca se calcula en el frontend** (Manual 7.1); solo se formatea. Moneda: ARS con punto de miles y coma decimal.
 
 ## 2. Dependencias entre campos del Bloque 2 **[D-24]**

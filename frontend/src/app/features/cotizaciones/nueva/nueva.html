@@ -1,0 +1,64 @@
+<main class="nueva">
+  <h2>Nueva cotización</h2>
+
+  <section aria-labelledby="titulo-cliente">
+    <h3 id="titulo-cliente">1. Cliente</h3>
+    <form [formGroup]="form" (ngSubmit)="buscar()" novalidate>
+      <label for="tipoDocumento">Tipo de documento</label>
+      <select id="tipoDocumento" name="tipoDocumento" formControlName="tipoDocumento" required>
+        <option value="DNI">DNI</option>
+        <option value="CUIT">CUIT</option>
+      </select>
+
+      <label for="numero">Número de documento</label>
+      <input id="numero" name="numero" type="text" formControlName="numero" required />
+      @if (form.controls.numero.touched && form.controls.numero.hasError('required')) {
+        <small class="campo-error">Completá este campo</small>
+      }
+
+      <button type="submit" [disabled]="buscando()">Buscar</button>
+    </form>
+
+    @if (error(); as mensaje) {
+      <p role="alert" class="error">{{ mensaje }}</p>
+    }
+
+    @if (cliente(); as c) {
+      <dl id="datos-cliente">
+        @if (c.razonSocial) {
+          <dt>Razón social</dt>
+          <dd>{{ c.razonSocial }}</dd>
+        } @else {
+          <dt>Nombre</dt>
+          <dd>{{ c.nombre }}</dd>
+          <dt>Apellido</dt>
+          <dd>{{ c.apellido }}</dd>
+          <dt>Nacimiento</dt>
+          <dd>{{ c.fechaNacimiento | date: 'dd/MM/yyyy' }}</dd>
+          <dt>Edad</dt>
+          <dd>{{ c.edad }}</dd>
+        }
+        <dt>Email</dt>
+        <dd>{{ c.email }}</dd>
+        <dt>Teléfono</dt>
+        <dd>{{ c.telefono }}</dd>
+        <dt>Domicilio</dt>
+        <dd>{{ c.domicilio }}</dd>
+        <dt>Localidad</dt>
+        <dd>{{ c.localidad }}</dd>
+        <dt>Provincia</dt>
+        <dd>{{ c.provincia }}</dd>
+      </dl>
+    }
+  </section>
+
+  <fieldset id="bloque-vehiculo" [disabled]="!cliente()">
+    <legend>2. Vehículo</legend>
+    <p>Disponible en una etapa próxima.</p>
+  </fieldset>
+
+  <fieldset id="bloque-plan" [disabled]="!cliente()">
+    <legend>3. Plan y suma asegurada</legend>
+    <p>Disponible en una etapa próxima.</p>
+  </fieldset>
+</main>

@@ -78,6 +78,7 @@ Cierran puntos que el material no definía (antes eran las preguntas PEN-14, 15,
 | 41 | Consulta de pólizas | La póliza se consulta desde el detalle de su cotización. No hay listado de pólizas | PEN-33 |
 | 42 | Sesión del productor | La sesión dura **8 horas**; al vencer, el productor vuelve al ingreso. No hay bloqueo por intentos fallidos | PEN-34 |
 | 43 | Listado y versiones | "Mis cotizaciones" se **pagina siempre**: 20 por página por defecto, hasta 100; de la más reciente a la más antigua. Solo se pagina este listado. Versiones: Java 21, Spring Boot 4, Angular 20, PostgreSQL 16 | PEN-35, 36 |
+| 44 | Sin respuesta del servidor | Cuando la pantalla no recibe respuesta del sistema (o la respuesta no trae mensaje), muestra: "No pudimos comunicarnos con el servidor. Verificá tu conexión e intentá nuevamente en unos instantes." | PEN-46 |
 
 ---
 

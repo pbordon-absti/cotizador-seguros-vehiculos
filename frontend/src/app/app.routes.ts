@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { authGuard } from './core/auth/auth.guard';
 import { Login } from './features/login/login';
 import { Cotizaciones } from './features/cotizaciones/cotizaciones';
+import { Nueva } from './features/cotizaciones/nueva/nueva';
 
 export const routes: Routes = [
   { path: 'login', component: Login },
@@ -11,6 +12,7 @@ export const routes: Routes = [
     canActivateChild: [authGuard],
     children: [
       { path: 'cotizaciones', component: Cotizaciones },
+      { path: 'cotizaciones/nueva', component: Nueva },
       { path: '', pathMatch: 'full', redirectTo: 'cotizaciones' },
     ],
   },

@@ -2,7 +2,7 @@
 
 **Reglas del manual que cubre:** C1, C2, C3, C4, C6, C7
 **Tipo:** Backend
-**Estado:** borrador
+**Estado:** implementada (etapa 4)
 **Ejemplo / referencia de prueba:** CA-CLI-01 (DNI 30123456, Lucía Fernández)
 
 ## Objetivo

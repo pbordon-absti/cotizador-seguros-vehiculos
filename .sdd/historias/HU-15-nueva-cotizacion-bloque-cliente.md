@@ -2,7 +2,7 @@
 
 **Reglas del manual que cubre:** C1, C2, C6, Manual 5.2
 **Tipo:** Frontend
-**Estado:** borrador
+**Estado:** implementada (etapa 4)
 **Ejemplo / referencia de prueba:** CA-FE-03 (DNI 99999999 no existe)
 
 ## Objetivo
