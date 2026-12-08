@@ -1,0 +1,9 @@
+Poné acá las capturas de pantalla de tu proyecto (PNG o JPG).
+
+Recomendado: 1080 px de ancho o más. El motor las escala al marco (teléfono o navegador) sin deformarlas.
+
+Los nombres son los que pongas en "captura" dentro del proyecto:
+
+  "captura": "capturas/01-ingreso.png"
+
+Si falta una, la placa se genera igual con un recuadro "Falta la captura".

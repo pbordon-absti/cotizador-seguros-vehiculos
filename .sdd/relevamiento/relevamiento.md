@@ -6,7 +6,7 @@
 | Sistema | Cotizador de seguros de vehículos con emisión de póliza |
 | Restricción tecnológica del cliente | Frontend Angular · Backend Java (Spring Boot) · PostgreSQL · API REST/JSON |
 | Fecha del relevamiento | 19/11/2026 |
-| Versión | 1.2 — 30/11/2026 (adoptado como base del proyecto; decisiones 36 a 43, ajustadas el mismo día) |
+| Versión | 1.3 — 08/12/2026 (decisiones 46 y 47: PDF y planes comparativos; antes 1.2 — 30/11/2026, base del proyecto) |
 | Fuentes | Documento funcional inicial del negocio + sesión de preguntas y respuestas + material de referencia (`../fuentes/referencia/`) |
 | Siguiente paso | `../manual-funcional/manual-funcional.md` |
 
@@ -30,7 +30,7 @@ Lo central del sistema es **el cotizador**. Usuarios, clientes y catálogos de v
 | --- | --- | --- |
 | 1 | Tipos de vehículo | AUTO, MOTO, CAMIONETA y CAMION en el mismo cotizador; las condiciones cambian según el tipo |
 | 2 | Datos iniciales | Productores, clientes, catálogos de vehículos, valuaciones, ubicaciones y planes vienen precargados |
-| 3 | Fuera de alcance | Pagos, PDF, envío de emails, anulación de pólizas, alta y edición de usuarios y clientes |
+| 3 | Fuera de alcance | Pagos, envío de emails, anulación de pólizas, alta y edición de usuarios y clientes (el PDF entró después: #46) |
 | 4 | Pólizas | Solo creación (emisión) y consulta |
 | 5 | Cálculo | Reglas inventadas para el ejercicio, explicadas paso a paso |
 | 6 | Factores de precio | Ubicación, tipo de uso, antigüedad del vehículo y edad del conductor |
@@ -80,6 +80,8 @@ Cierran puntos que el material no definía (antes eran las preguntas PEN-14, 15,
 | 43 | Listado y versiones | "Mis cotizaciones" se **pagina siempre**: 20 por página por defecto, hasta 100; de la más reciente a la más antigua. Solo se pagina este listado. Versiones: Java 21, Spring Boot 4, Angular 20, PostgreSQL 16 | PEN-35, 36 |
 | 44 | Sin respuesta del servidor | Cuando la pantalla no recibe respuesta del sistema (o la respuesta no trae mensaje), muestra: "No pudimos comunicarnos con el servidor. Verificá tu conexión e intentá nuevamente en unos instantes." | PEN-46 |
 | 45 | Listado sin cotizaciones | Cuando el productor no tiene cotizaciones, "Mis cotizaciones" muestra el mensaje "Todavía no tenés cotizaciones" y no muestra el paginador | PEN-60 |
+| 46 | PDF | Se puede descargar en PDF la cotización (en cualquier estado) y la póliza, con los mismos datos que su detalle en pantalla. El PDF lo genera el sistema; no se envía por email | PEN-61 |
+| 47 | Planes comparativos | Al cotizar, los tres planes se ven lado a lado, con las coberturas que incluye cada uno y su precio mensual calculado para el mismo cliente, vehículo y suma. Se sigue eligiendo **un solo** plan y comparar no guarda nada. Sin franquicias, adicionales, descuentos ni plan "recomendado" | PEN-61 |
 
 ---
 
@@ -245,11 +247,10 @@ Los modelos con "Disponible desde" posterior a 2010 sirven para mostrar que el c
 ## 5. Fuera de alcance
 
 - Pagos y medios de pago
-- Generación de PDF de la cotización o de la póliza
 - Envío de emails
 - Anulación, endosos o renovación de pólizas
 - Alta, edición o baja de productores, clientes y catálogos
-- Comparación de planes o coberturas en una misma cotización
+- Cotizar o guardar más de un plan en la misma cotización (los planes se comparan en pantalla, pero se elige uno solo: #47)
 - Coberturas adicionales, franquicias, asistencia mecánica, vehículo sustituto y accidentes personales
 - Roles distintos de productor (supervisor, administrador)
 

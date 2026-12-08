@@ -1,0 +1,250 @@
+{
+  "salida": "salida/cotizador-en-vivo.mp4",
+  "voz": "es-AR-ElenaNeural",
+  "velocidadVoz": "-4%",
+  "tonoVoz": "+0Hz",
+  "musica": "music.wav",
+  "volumenMusica": 0.3,
+  "pausaSegundos": 1.2,
+  "pausaFraseSegundos": 0.45,
+  "marca": { "nombre": "Seguros Argentinos", "bajada": "COTIZADOR DE VEHÍCULOS" },
+  "colores": {
+    "fondoPlaca": "#eef2f7",
+    "fondoA": "#0a2540",
+    "fondoB": "#0d3b6e",
+    "fondoC": "#0b5cad",
+    "acento": "#4da3ff",
+    "acentoClaro": "#a8d1ff",
+    "acentoTexto": "#dbeafe"
+  },
+  "antes": [{ "cmd": "python", "args": ["reiniciar-cotizador.py"] }],
+  "pronunciaciones": {
+    "DNI": "de ene i",
+    "COT-": "cotización "
+  },
+  "escenas": [
+    {
+      "tipo": "portada",
+      "kicker": "Uso en vivo",
+      "titulo": "Cotizá y emití una póliza en minutos",
+      "bajada": "Recorrido real del cotizador de seguros de vehículos, paso a paso.",
+      "narracion": "Hola. En este video te muestro, en vivo, cómo se usa el cotizador de seguros de vehículos. Vamos a ingresar, cotizar un auto, guardar la cotización y emitir la póliza. Todo en pocos minutos."
+    },
+    {
+      "tipo": "sesion",
+      "url": "http://localhost:4200",
+      "inicio": "/login",
+      "velocidad": 1.1,
+      "precalentar": [
+        { "ir": "/login" },
+        { "escribir": "#email", "texto": "ana.torres@aseguradora.test", "demora": 5 },
+        { "escribir": "#password", "texto": "Demo2026!", "demora": 5 },
+        { "clic": "button:has-text('Ingresar')" },
+        { "esperar": 1500 },
+        { "ir": "/cotizaciones/nueva" },
+        { "ir": "/cotizaciones/1" },
+        { "ir": "/polizas/1" },
+        { "ir": "/cotizaciones" }
+      ],
+      "capitulos": [
+        {
+          "kicker": "Paso 1",
+          "titulo": "Ingresá con tu usuario",
+          "pasos": [
+            {
+              "dice": "Para empezar, entramos con el correo y la contraseña del productor.",
+              "haz": [
+                { "escribir": "#email", "texto": "ana.torres@aseguradora.test", "demora": 70 },
+                { "escribir": "#password", "texto": "Demo2026!", "demora": 90 }
+              ]
+            },
+            {
+              "dice": "Tocamos Ingresar, y llegamos a Mis cotizaciones.",
+              "haz": [
+                { "clic": "button:has-text('Ingresar')" },
+                { "esperarTexto": "Mis cotizaciones" }
+              ]
+            }
+          ]
+        },
+        {
+          "kicker": "Paso 2",
+          "titulo": "Mis cotizaciones",
+          "pasos": [
+            {
+              "dice": "Acá aparecen todas las cotizaciones del productor, de la más reciente a la más antigua. Como todavía no hay ninguna, la pantalla nos lo avisa.",
+              "haz": [{ "resaltar": "p.vacio", "ms": 2200 }]
+            },
+            {
+              "dice": "Para empezar una nueva, tocamos Nueva cotización.",
+              "haz": [
+                { "clic": "a[href='/cotizaciones/nueva']" },
+                { "esperarVisible": "#numero" }
+              ]
+            }
+          ]
+        },
+        {
+          "kicker": "Paso 3 · Bloque 1",
+          "titulo": "El cliente",
+          "pasos": [
+            {
+              "dice": "Primero, el cliente. Elegimos el tipo de documento y escribimos el número.",
+              "lee": "Primero, el cliente. Elegimos el tipo de documento y escribimos el número.",
+              "haz": [
+                { "mover": "#tipoDocumento" },
+                { "escribir": "#numero", "texto": "30123456", "demora": 110 }
+              ]
+            },
+            {
+              "dice": "Al buscar, el sistema trae sus datos: nombre, fecha de nacimiento, edad y provincia. Todo en solo lectura.",
+              "haz": [
+                { "clic": "button:has-text('Buscar')" },
+                { "esperarVisible": "#datos-cliente" },
+                { "resaltar": "#datos-cliente", "ms": 2600 }
+              ]
+            }
+          ]
+        },
+        {
+          "kicker": "Paso 3 · Bloque 2",
+          "titulo": "El vehículo",
+          "pasos": [
+            {
+              "dice": "Ahora el vehículo. Elegimos el tipo, el año, la marca y el modelo. Cada opción filtra la siguiente.",
+              "haz": [
+                { "elegir": "#tipo", "etiqueta": "Auto" },
+                { "elegir": "#anio", "etiqueta": "2018" },
+                { "elegir": "#marca", "etiqueta": "Volkswagen" },
+                { "elegir": "#modelo", "etiqueta": "Gol" }
+              ]
+            },
+            {
+              "dice": "Después, la versión, el uso del auto y la patente.",
+              "haz": [
+                { "elegir": "#version", "etiqueta": "Base" },
+                { "elegir": "#uso", "etiqueta": "Particular" },
+                { "escribir": "#patente", "texto": "abc123", "demora": 120 }
+              ]
+            }
+          ]
+        },
+        {
+          "kicker": "Paso 3 · Bloque 3",
+          "titulo": "Plan y suma asegurada",
+          "pasos": [
+            {
+              "dice": "En el tercer bloque elegimos el plan. Por ejemplo, Terceros completo.",
+              "haz": [{ "clic": "label.plan:has-text('Terceros completo')" }]
+            },
+            {
+              "dice": "El sistema calcula la suma asegurada sugerida y nos muestra el rango permitido, de ocho millones seiscientos cuarenta mil a doce millones novecientos sesenta mil pesos.",
+              "haz": [
+                { "esperarVisible": "#rango" },
+                { "resaltar": "#rango", "ms": 2200 },
+                { "resaltar": "#suma", "ms": 1500 }
+              ]
+            }
+          ]
+        },
+        {
+          "kicker": "Paso 4",
+          "titulo": "El precio",
+          "pasos": [
+            {
+              "dice": "Con todo completo, tocamos Cotizar.",
+              "haz": [
+                { "clic": "#cotizar" },
+                { "esperarVisible": "#resultado" }
+              ]
+            },
+            {
+              "dice": "Y acá está el resultado: el desglose con cada factor que influyó en el precio.",
+              "haz": [
+                { "scroll": "#resultado" },
+                { "resaltar": "#resultado table", "ms": 3000 }
+              ]
+            },
+            {
+              "dice": "La prima mensual es de $ 46.332,00. Con impuestos, el total mensual es de $ 56.061,72.",
+              "lee": "La prima mensual es de cuarenta y seis mil trescientos treinta y dos pesos. Con impuestos, el total mensual es de cincuenta y seis mil sesenta y un pesos con setenta y dos centavos.",
+              "haz": [{ "resaltar": "#resultado", "ms": 3600 }]
+            }
+          ]
+        },
+        {
+          "kicker": "Paso 5",
+          "titulo": "Guardar la cotización",
+          "pasos": [
+            {
+              "dice": "Si el cliente está de acuerdo, guardamos la cotización.",
+              "haz": [
+                { "clic": "#guardar" },
+                { "esperarTexto": "guardada" }
+              ]
+            },
+            {
+              "dice": "El sistema le asigna un número y nos avisa que quedó guardada. La cotización vale quince días.",
+              "haz": [{ "resaltar": "[role='status']", "ms": 2400 }],
+              "orden": "acciones-primero"
+            }
+          ]
+        },
+        {
+          "kicker": "Paso 6",
+          "titulo": "Emitir la póliza",
+          "pasos": [
+            {
+              "dice": "Desde el detalle de la cotización, tocamos Emitir póliza.",
+              "haz": [
+                { "clic": "#emitir" },
+                { "esperarVisible": "#fecha-inicio" }
+              ]
+            },
+            {
+              "dice": "Elegimos la fecha de inicio. Por defecto es hoy, y puede ser hasta dentro de treinta días.",
+              "haz": [{ "resaltar": "#fecha-inicio", "ms": 2500 }]
+            },
+            {
+              "dice": "Confirmamos, y la póliza queda emitida.",
+              "haz": [
+                { "clic": "#confirmar-emision" },
+                { "esperarTexto": "emitida correctamente" }
+              ]
+            }
+          ]
+        },
+        {
+          "kicker": "Paso 7",
+          "titulo": "La póliza",
+          "pasos": [
+            {
+              "dice": "Acá está la póliza, con su número, el estado Activa, y la vigencia de un año.",
+              "haz": [{ "esperar": 2500 }],
+              "orden": "acciones-primero"
+            },
+            {
+              "dice": "También vemos la cotización de origen, el cliente, el vehículo, el plan y los importes.",
+              "haz": [{ "scroll": 400 }, { "esperar": 1500 }]
+            },
+            {
+              "dice": "Si volvemos a Mis cotizaciones, la cotización ya figura como emitida.",
+              "haz": [
+                { "ir": "/cotizaciones" },
+                { "esperarTexto": "Emitida" },
+                { "resaltar": "tbody tr", "ms": 2500 }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "portada",
+      "kicker": "Listo",
+      "titulo": "De la consulta a la póliza, en un solo lugar",
+      "bajada": "Cliente, vehículo, plan, precio y emisión: todo en el mismo flujo.",
+      "narracion": "Y eso es todo. Del primer dato del cliente a la póliza emitida, en un solo flujo y en pocos minutos. Gracias por mirar."
+    }
+  ]
+}

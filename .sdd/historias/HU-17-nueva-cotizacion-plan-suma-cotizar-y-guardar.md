@@ -13,7 +13,7 @@ Construir el Bloque 3 y los botones: elegir el plan y la suma asegurada dentro d
 - `GET /catalogo/planes` (HU-03), `GET /valuacion` (HU-04), `POST /cotizaciones/calcular` (HU-05), `POST /cotizaciones` (HU-06)
 
 ## Mapeo de datos (origen -> destino)
-- Plan elegido -> `plan`
+- Plan elegido -> `plan` (el selector comparativo es de HU-21)
 - `valuacion.minima`, `maxima` -> límites mostrados; `valuacion.sugerida` -> valor inicial de la suma
 - Suma -> `sumaAsegurada`
 - Respuesta de `calcular` (`desglose`, `primaMensual`, `impuestos`, `totalMensual`) -> pantalla de resultado, sin recalcular nada

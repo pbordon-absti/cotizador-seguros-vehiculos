@@ -53,6 +53,20 @@ Parte de la SPEC (índice en `README.md`). Es **exactamente** lo que cargan las 
 | TERCEROS_COMPLETO | Terceros completo | RC + robo e incendio totales y parciales + destrucción total + granizo + cristales | 0,0025 |
 | TODO_RIESGO | Todo riesgo | Terceros completo + daños parciales al propio vehículo | 0,0045 |
 
+### 4.1. Coberturas (`cobertura`) y su inclusión por plan (`plan_cobertura`)
+
+| orden | codigo | nombre | descripcion | RC | TERCEROS_COMPLETO | TODO_RIESGO |
+|---|---|---|---|---|---|---|
+| 1 | RESPONSABILIDAD_CIVIL | Responsabilidad civil | Daños físicos o materiales causados a terceros. | ✓ | ✓ | ✓ |
+| 2 | ROBO_HURTO | Robo o hurto, total y parcial | Robo o hurto del vehículo o de sus partes. | | ✓ | ✓ |
+| 3 | INCENDIO | Incendio, total y parcial | Daños por incendio del vehículo. | | ✓ | ✓ |
+| 4 | DESTRUCCION_TOTAL | Destrucción total | Si el vehículo queda destruido, se paga la suma asegurada. | | ✓ | ✓ |
+| 5 | GRANIZO | Granizo | Daños causados por granizo. | | ✓ | ✓ |
+| 6 | CRISTALES | Cristales | Roturas de los cristales del vehículo. | | ✓ | ✓ |
+| 7 | DANOS_PARCIALES_PROPIO | Daños parciales al propio vehículo | Daños parciales del propio vehículo por accidente. | | | ✓ |
+
+Una celda con ✓ es una fila de `plan_cobertura`. Coincide con las descripciones de los planes de la tabla anterior y con la regla P5 del manual.
+
 ## 5. Tramos de antigüedad (`tramo_antiguedad`) y de edad (`tramo_edad`)
 
 | tabla | desde | hasta | factor |

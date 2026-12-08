@@ -1,0 +1,40 @@
+{
+  "salida": "salida/demo.mp4",
+  "voz": "es-AR-ElenaNeural",
+  "musica": "music.wav",
+  "volumenMusica": 0.16,
+  "pausaSegundos": 1.4,
+  "marca": {
+    "nombre": "Mi marca",
+    "bajada": "PRODUCTOS · SERVICIOS"
+  },
+  "colores": {
+    "fondoPlaca": "#eef2f7",
+    "fondoA": "#08213f",
+    "fondoB": "#0b2c5a",
+    "fondoC": "#16407a",
+    "acento": "#b08d3f",
+    "acentoClaro": "#d8c08a",
+    "acentoTexto": "#f1dfb8"
+  },
+  "escenas": [
+    {
+      "kicker": "Cómo funciona",
+      "titulo": "El recorrido completo",
+      "bajada": "Una sola aplicación, todos los pasos en orden.",
+      "captura": "capturas/01-inicio.png",
+      "dispositivo": "phone",
+      "app": "app.mimarca.com",
+      "narracion": "Este es el recorrido completo de la aplicación. En pocos minutos vas a ver dónde está cada cosa y quién hace qué."
+    },
+    {
+      "kicker": "Paso 1",
+      "titulo": "Abrí la aplicación",
+      "bajada": "Ingresá con tu usuario y contraseña.",
+      "captura": "capturas/02-ingreso.png",
+      "dispositivo": "desktop",
+      "app": "app.mimarca.com/ingresar",
+      "narracion": "Para empezar, abrí la aplicación en el navegador e ingresá con tu usuario y tu contraseña. La primera vez te va a pedir que cambies la clave."
+    }
+  ]
+}

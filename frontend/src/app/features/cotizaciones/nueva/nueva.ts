@@ -17,7 +17,9 @@ import {
 } from '../../../core/api/catalogo.service';
 import {
   CotizacionService,
+  PedidoComparacion,
   PedidoCotizacion,
+  PrecioPlan,
   ResultadoCalculo,
 } from '../../../core/api/cotizacion.service';
 import { Valuacion, ValuacionService } from '../../../core/api/valuacion.service';
@@ -158,6 +160,7 @@ export class Nueva {
       () => {
         this.invalidar();
         this.cambios.update((n) => n + 1);
+        this.actualizarComparacion();
       },
     );
   }
@@ -165,6 +168,67 @@ export class Nueva {
   private mensajeDe(e: HttpErrorResponse): string {
     // Mensaje de la API, sin reescribirlo.
     return e.error?.mensaje ?? Nueva.MSJ_SIN_RESPUESTA;
+  }
+
+  /** P4, P5: una fila por cobertura y una celda por plan, en el orden que manda la API. */
+  protected readonly filas = computed(() => {
+    const planes = this.planes();
+    const base = planes[0]?.coberturas ?? [];
+    return base.map((c) => ({
+      codigo: c.codigo,
+      nombre: c.nombre,
+      descripcion: c.descripcion,
+      celdas: planes.map(
+        (p) => (p.coberturas ?? []).find((x) => x.codigo === c.codigo)?.incluida ?? false,
+      ),
+    }));
+  });
+
+  /** P6: total mensual por plan, tal como lo devuelve comparar. Nunca se calcula acá. */
+  protected readonly precios = signal<Record<string, PrecioPlan> | null>(null);
+  private hayErrorComparar = false;
+  private comparacion: Subscription | undefined;
+  private clavePedida: string | null = null;
+
+  /** Borra solo el error que vino de comparar, no el de la valuación. */
+  private limpiarErrorComparar(): void {
+    if (!this.hayErrorComparar) return;
+    this.hayErrorComparar = false;
+    this.errorBloque3.set(null);
+  }
+
+  /** P6: pide los precios solo con cliente, vehículo y suma completos y válidos. */
+  private actualizarComparacion(): void {
+    const v = this.valuacion();
+    const suma = this.datosPlan.controls.suma.value;
+    const completo =
+      !!this.cliente() && this.vehiculo.valid && !!v && suma !== null && !this.errorSuma();
+    if (!completo) {
+      this.comparacion?.unsubscribe();
+      this.clavePedida = null;
+      this.precios.set(null);
+      return;
+    }
+    const pedido = this.pedidoSinPlan();
+    const clave = JSON.stringify(pedido);
+    if (clave === this.clavePedida) return; // elegir plan no cambia los precios
+    this.comparacion?.unsubscribe();
+    this.clavePedida = clave;
+    this.precios.set(null);
+    this.limpiarErrorComparar();
+    this.comparacion = this.cotizaciones.comparar(pedido).subscribe({
+      next: (r) => {
+        this.limpiarErrorComparar();
+        const mapa: Record<string, PrecioPlan> = {};
+        for (const p of r.planes) mapa[p.plan.codigo] = p;
+        this.precios.set(mapa);
+      },
+      error: (e: HttpErrorResponse) => {
+        this.clavePedida = null;
+        this.hayErrorComparar = true;
+        this.errorBloque3.set(this.mensajeDe(e));
+      },
+    });
   }
 
   private invalidar(): void {
@@ -195,7 +259,7 @@ export class Nueva {
     });
   }
 
-  private pedido(): PedidoCotizacion {
+  private pedidoSinPlan(): PedidoComparacion {
     const c = this.cliente()!;
     const v = this.vehiculo.getRawValue();
     const p = this.datosPlan.getRawValue();
@@ -207,9 +271,12 @@ export class Nueva {
       versionId: Number(v.version),
       tipoUso: v.uso,
       patente: v.patente,
-      plan: p.plan ?? '',
       sumaAsegurada: p.suma ?? 0,
     };
+  }
+
+  private pedido(): PedidoCotizacion {
+    return { ...this.pedidoSinPlan(), plan: this.datosPlan.getRawValue().plan ?? '' };
   }
 
   protected cotizar(): void {
@@ -319,6 +386,7 @@ export class Nueva {
     // C1: al buscar de nuevo se limpian datos y error previos.
     this.cliente.set(null);
     this.invalidar();
+    this.actualizarComparacion();
     this.error.set(null);
     this.buscando.set(true);
     const { tipoDocumento, numero } = this.form.getRawValue();
@@ -326,6 +394,7 @@ export class Nueva {
       next: (c) => {
         this.buscando.set(false);
         this.cliente.set(c);
+        this.actualizarComparacion();
       },
       error: (e: HttpErrorResponse) => {
         this.buscando.set(false);

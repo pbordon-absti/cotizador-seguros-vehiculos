@@ -36,6 +36,12 @@ public class CotizacionController {
         return CalculoResponse.de(calculo.calcular(pedido.aPedido()));
     }
 
+    /** P6: compara los tres planes; no guarda nada. */
+    @PostMapping("/comparar")
+    public ComparacionResponse comparar(@RequestBody CalculoRequest pedido) {
+        return ComparacionResponse.de(calculo.comparar(pedido.aPedido()));
+    }
+
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public CotizacionGuardadaResponse guardar(@AuthenticationPrincipal Jwt jwt, @RequestBody CalculoRequest pedido) {

@@ -9,6 +9,8 @@ import ar.com.segurosargentinos.cotizador.common.ApiException;
 import ar.com.segurosargentinos.cotizador.common.ParametroRepository;
 import ar.com.segurosargentinos.cotizador.cotizacion.domain.PedidoCotizacion;
 import ar.com.segurosargentinos.cotizador.cotizacion.domain.ResultadoCalculo;
+import ar.com.segurosargentinos.cotizador.cotizacion.domain.ResultadoComparacion;
+import java.util.List;
 import ar.com.segurosargentinos.cotizador.pricing.CalculadoraPrima;
 import ar.com.segurosargentinos.cotizador.pricing.Prima;
 import ar.com.segurosargentinos.cotizador.pricing.Valuacion;
@@ -45,7 +47,33 @@ public class CalculoService {
         this.clock = clock;
     }
 
+    /** Lo leido y validado en comun por calcular y comparar (D-12 sin plan para comparar, D-25). */
+    private record Base(ClienteConEdad cliente, VersionDetalle version, int anio, String uso, String patente,
+                        PlanTarifa plan, BigDecimal suma, Valuacion valuacion, BigDecimal factorGeo,
+                        BigDecimal factorUso, BigDecimal factorAntiguedad, BigDecimal factorEdad,
+                        BigDecimal impuestoPct) {
+    }
+
     public ResultadoCalculo calcular(PedidoCotizacion p) {
+        Base b = leerYValidar(p, true);
+        Prima prima = CalculadoraPrima.calcular(b.suma(), b.plan().tasaMensual(), b.factorGeo(), b.factorUso(),
+            b.factorAntiguedad(), b.factorEdad(), b.impuestoPct());
+        return new ResultadoCalculo(b.cliente(), b.version(), b.anio(), b.uso(), b.patente(), b.plan(), b.suma(),
+            b.valuacion(), prima, b.impuestoPct());
+    }
+
+    /** P6, D-25: lee y valida una sola vez y calcula los tres planes, en orden. No escribe nada. */
+    public ResultadoComparacion comparar(PedidoCotizacion p) {
+        Base b = leerYValidar(p, false);
+        List<ResultadoComparacion.PlanPrima> planes = catalogo.planesTarifa().stream()
+            .map(plan -> new ResultadoComparacion.PlanPrima(plan, CalculadoraPrima.calcular(b.suma(),
+                plan.tasaMensual(), b.factorGeo(), b.factorUso(), b.factorAntiguedad(), b.factorEdad(),
+                b.impuestoPct())))
+            .toList();
+        return new ResultadoComparacion(b.suma(), b.valuacion(), planes);
+    }
+
+    private Base leerYValidar(PedidoCotizacion p, boolean conPlan) {
         // 1. Obligatorios
         obligatorio(p.tipoDocumento(), "tipoDocumento");
         obligatorio(p.numeroDocumento(), "numeroDocumento");
@@ -54,7 +82,9 @@ public class CalculoService {
         obligatorio(p.versionId(), "versionId");
         obligatorio(p.tipoUso(), "tipoUso");
         obligatorio(p.patente(), "patente");
-        obligatorio(p.plan(), "plan");
+        if (conPlan) {
+            obligatorio(p.plan(), "plan");
+        }
         obligatorio(p.sumaAsegurada(), "sumaAsegurada");
 
         // 2 y 3. Formato de documento (C3, C4) y cliente existente (C1)
@@ -110,9 +140,9 @@ public class CalculoService {
         int antiguedad = anioActual - anio; // V2: anio de fabricacion
         Valuacion valuacion = valuacionService.valuar(version.valor0km(), antiguedad);
 
-        // 9. Plan existente (P1)
-        PlanTarifa plan = catalogo.plan(p.plan().trim()).orElseThrow(() ->
-            invalido("El plan no existe", "plan"));
+        // 9. Plan existente (P1); comparar no lo valida (D-25)
+        PlanTarifa plan = conPlan ? catalogo.plan(p.plan().trim()).orElseThrow(() ->
+            invalido("El plan no existe", "plan")) : null;
 
         // 10. Suma dentro de [minima, maxima] inclusive (S5)
         // DEC-060: maximo 2 decimales; con mas se rechaza (no se redondea antes de validar ni de calcular)
@@ -132,10 +162,8 @@ public class CalculoService {
         BigDecimal factorEdad = cliente.edad() == null ? new BigDecimal("1.00")
             : CalculadoraPrima.factorPorTramo(catalogo.tramosEdad(), cliente.edad());
         BigDecimal impuestoPct = parametros.getDecimal("IMPUESTO_PCT");
-        Prima prima = CalculadoraPrima.calcular(suma, plan.tasaMensual(), factorGeo, factorUso,
+        return new Base(cliente, version, anio, uso, patente, plan, suma, valuacion, factorGeo, factorUso,
             factorAntiguedad, factorEdad, impuestoPct);
-        return new ResultadoCalculo(cliente, version, anio, uso, patente, plan, suma, valuacion, prima,
-            impuestoPct);
     }
 
     private ClienteConEdad buscarCliente(PedidoCotizacion p) {

@@ -257,6 +257,37 @@ describe('Nueva cotización, Bloque 3 (Plan, suma, cotizar y guardar)', () => {
     { codigo: 'TERCEROS_COMPLETO', nombre: 'Terceros completo', descripcion: 'Terceros más robo e incendio' },
   ];
 
+  /** Matriz de CA-CAT-17. */
+  const COBERTURAS = [
+    ['RESPONSABILIDAD_CIVIL', 'Responsabilidad civil'],
+    ['ROBO_HURTO', 'Robo o hurto, total y parcial'],
+    ['INCENDIO', 'Incendio'],
+    ['DESTRUCCION_TOTAL', 'Destrucción total'],
+    ['GRANIZO', 'Granizo'],
+    ['CRISTALES', 'Cristales'],
+    ['DANOS_PARCIALES_PROPIO', 'Daños parciales'],
+  ];
+  const matriz = (incluidas: number) =>
+    COBERTURAS.map(([codigo, nombre], i) => ({ codigo, nombre, descripcion: nombre, incluida: i < incluidas }));
+  const PLANES_MATRIZ = [
+    { codigo: 'RC', nombre: 'RC — Responsabilidad civil', descripcion: 'Daños a terceros', coberturas: matriz(1) },
+    { codigo: 'TERCEROS_COMPLETO', nombre: 'Terceros completo', descripcion: 'Terceros más robo e incendio', coberturas: matriz(6) },
+    { codigo: 'TODO_RIESGO', nombre: 'Todo riesgo', descripcion: 'Cobertura total', coberturas: matriz(7) },
+  ];
+
+  /** Resultado del CA-PRE-14 (B1), con la forma de api.md. */
+  const COMPARACION = {
+    suma: { asegurada: 10800000, sugerida: 10800000, minima: 8640000, maxima: 12960000 },
+    planes: [
+      { plan: { codigo: 'RC', nombre: 'RC — Responsabilidad civil' }, primaMensual: 18532.8, impuestos: 3891.89, totalMensual: 22424.69 },
+      { plan: { codigo: 'TERCEROS_COMPLETO', nombre: 'Terceros completo' }, primaMensual: 46332.0, impuestos: 9729.72, totalMensual: 56061.72 },
+      { plan: { codigo: 'TODO_RIESGO', nombre: 'Todo riesgo' }, primaMensual: 83397.6, impuestos: 17513.5, totalMensual: 100911.1 },
+    ],
+  };
+
+  const esComparar = (r: { method: string; url: string }) =>
+    r.method === 'POST' && r.url === `${api}/cotizaciones/comparar`;
+
   /** Resultado del CA-PRE-01 (B1), con la forma de api.md. */
   const CALCULO = {
     cliente: {},
@@ -290,10 +321,10 @@ describe('Nueva cotización, Bloque 3 (Plan, suma, cotizar y guardar)', () => {
     });
   });
 
-  async function abrir() {
+  async function abrir(planes: object[] = PLANES) {
     const harness = await RouterTestingHarness.create('/cotizaciones/nueva');
     const http = TestBed.inject(HttpTestingController);
-    http.expectOne(`${cat}/planes`).flush(PLANES);
+    http.expectOne(`${cat}/planes`).flush(planes);
     const el = harness.routeNativeElement as HTMLElement;
     const num = el.querySelector('input[name="numero"]') as HTMLInputElement;
     num.value = '30123456';
@@ -320,8 +351,8 @@ describe('Nueva cotización, Bloque 3 (Plan, suma, cotizar y guardar)', () => {
   }
 
   /** Elige AUTO, 2018, Volkswagen, Gol, Base y responde la valuación del CA-FE-10. */
-  async function conVersion() {
-    const ctx = await abrir();
+  async function conVersion(planes: object[] = PLANES) {
+    const ctx = await abrir(planes);
     const { http } = ctx;
     poner(ctx, 'tipo', 'AUTO');
     http.expectOne((r) => r.url === `${cat}/usos`).flush([{ codigo: 'PARTICULAR', nombre: 'Particular' }]);
@@ -344,14 +375,14 @@ describe('Nueva cotización, Bloque 3 (Plan, suma, cotizar y guardar)', () => {
 
   function elegirPlan(ctx: Ctx, codigo: string) {
     const radios = Array.from(ctx.el.querySelectorAll('input[type="radio"]')) as HTMLInputElement[];
-    const nombre = PLANES.find((p) => p.codigo === codigo)!.nombre;
+    const nombre = [...PLANES, ...PLANES_MATRIZ].find((p) => p.codigo === codigo)!.nombre;
     radios.find((r) => r.closest('label')?.textContent?.includes(nombre))!.click();
     ctx.harness.detectChanges();
   }
 
   /** Todo completo y válido, con la patente opcional. */
-  async function completo(conPatente = true) {
-    const ctx = await conVersion();
+  async function completo(conPatente = true, planes: object[] = PLANES) {
+    const ctx = await conVersion(planes);
     poner(ctx, 'uso', 'PARTICULAR');
     if (conPatente) poner(ctx, 'patente', 'abc123');
     elegirPlan(ctx, 'TERCEROS_COMPLETO');
@@ -459,6 +490,82 @@ describe('Nueva cotización, Bloque 3 (Plan, suma, cotizar y guardar)', () => {
     ctx.harness.detectChanges();
     expect(ctx.el.querySelector('#error-cotizar')?.textContent).toContain('Mensaje de la API');
     expect(boton(ctx, 'guardar')).toBeNull();
+  });
+
+  it('FE: showsPlanComparisonTable_P4', async () => {
+    const ctx = await abrir(PLANES_MATRIZ);
+    const cols = Array.from(ctx.el.querySelectorAll('thead th[scope="col"]:not(.sr-only)')).map((c) => c.textContent ?? '');
+    expect(cols.length).toBe(3);
+    expect(cols[0]).toContain('RC');
+    expect(cols[1]).toContain('Terceros completo');
+    expect(cols[2]).toContain('Todo riesgo');
+    const filas = Array.from(ctx.el.querySelectorAll('tbody tr.cobertura'));
+    expect(filas.length).toBe(7);
+    const incluidas = [1, 6, 7];
+    filas.forEach((fila, i) => {
+      const marcas = Array.from(fila.querySelectorAll('td')).map((td) => td.textContent?.trim());
+      expect(marcas).toEqual(incluidas.map((n) => (i < n ? '✓' : '✗')));
+    });
+    expect(ctx.el.querySelector('tr.precios')).toBeNull();
+  });
+
+  it('FE: showsPricePerPlan_P6', async () => {
+    const ctx = await completo(true, PLANES_MATRIZ);
+    const req = ctx.http.expectOne(esComparar);
+    expect(req.request.body).toEqual({
+      tipoDocumento: 'DNI', numeroDocumento: '30123456',
+      tipoVehiculo: 'AUTO', anioFabricacion: 2018, versionId: 31,
+      tipoUso: 'PARTICULAR', patente: 'ABC123', sumaAsegurada: 10800000,
+    });
+    req.flush(COMPARACION);
+    ctx.harness.detectChanges();
+    const precios = Array.from(ctx.el.querySelectorAll('tr.precios td')).map((td) => td.textContent?.trim());
+    expect(precios).toEqual(['$ 22.424,69', '$ 56.061,72', '$ 100.911,10']);
+    const celdas = (sel: string) =>
+      Array.from(ctx.el.querySelectorAll(`${sel} td`)).map((td) => td.textContent?.trim());
+    expect(celdas('tr.prima')).toEqual(['$ 18.532,80', '$ 46.332,00', '$ 83.397,60']);
+    expect(celdas('tr.impuestos')).toEqual(['$ 3.891,89', '$ 9.729,72', '$ 17.513,50']);
+    expect(ctx.el.querySelector('tr.prima th')?.textContent).toContain('Prima mensual');
+    expect(ctx.el.querySelector('tr.impuestos th')?.textContent).toContain('Impuestos');
+  });
+
+  it('FE: noPricesUntilComplete_P6', async () => {
+    const ctx = await completo(false, PLANES_MATRIZ);
+    ctx.http.expectNone(esComparar);
+    expect(ctx.el.querySelectorAll('tbody tr.cobertura').length).toBe(7);
+    expect(ctx.el.querySelector('tr.precios')).toBeNull();
+  });
+
+  it('FE: repricesWhenSumChanges_P6', async () => {
+    const ctx = await completo(true, PLANES_MATRIZ);
+    ctx.http.expectOne(esComparar).flush(COMPARACION);
+    ctx.harness.detectChanges();
+    poner(ctx, 'suma', '9000000');
+    expect(ctx.el.querySelector('tr.precios')).toBeNull();
+    const req = ctx.http.expectOne(esComparar);
+    expect((req.request.body as { sumaAsegurada: number }).sumaAsegurada).toBe(9000000);
+    req.flush({
+      suma: { ...COMPARACION.suma, asegurada: 9000000 },
+      planes: COMPARACION.planes.map((p) => ({ ...p, totalMensual: 1000.5 })),
+    });
+    ctx.harness.detectChanges();
+    const precios = Array.from(ctx.el.querySelectorAll('tr.precios td')).map((td) => td.textContent?.trim());
+    expect(precios).toEqual(['$ 1.000,50', '$ 1.000,50', '$ 1.000,50']);
+  });
+
+  it('FE: selectsSinglePlan_P1', async () => {
+    const ctx = await completo(true, PLANES_MATRIZ);
+    ctx.http.expectOne(esComparar).flush(COMPARACION);
+    ctx.harness.detectChanges();
+    elegirPlan(ctx, 'TODO_RIESGO');
+    ctx.http.expectNone(esComparar);
+    const radios = Array.from(ctx.el.querySelectorAll('input[type="radio"]')) as HTMLInputElement[];
+    expect(radios.length).toBe(3);
+    expect(radios.filter((r) => r.checked).length).toBe(1);
+    expect(radios[2].checked).toBe(true);
+    boton(ctx, 'cotizar')!.click();
+    const req = ctx.http.expectOne((r) => r.method === 'POST' && r.url === `${api}/cotizaciones/calcular`);
+    expect((req.request.body as { plan: string }).plan).toBe('TODO_RIESGO');
   });
 
   it('FE: showsNoServerMessageOnQuote', async () => {

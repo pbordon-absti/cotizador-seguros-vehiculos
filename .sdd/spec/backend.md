@@ -64,8 +64,16 @@ Los códigos de error, el HTTP y el mensaje de cada regla están en `api.md` (se
 9. Plan existe (P1) →
 10. Suma dentro del rango (S5).
 
+**Orden de validación en `comparar` [D-25]:** el de `calcular` (D-12) **sin el paso 9** (plan): cada plan existe por construcción. El resto de los pasos y de los mensajes es el mismo, y la suma se valida una sola vez.
+
 **Documentos [D-13].** DNI: 7 u 8 dígitos (C3). CUIT: se aceptan 11 dígitos con o sin guiones; se normaliza a 11 dígitos; dígito verificador estándar: pesos `5,4,3,2,7,6,5,4,3,2` sobre los 10 primeros; `resto = suma mod 11`; `dv = 11 − resto`; si `dv = 11` ⇒ 0; si `dv = 10` ⇒ inválido; el dígito 11 debe ser igual a `dv`. Verificado con 30-71234567-1 y 30-70987654-2. DNI = persona, CUIT = empresa (C2).
 **Patente:** `^[A-Za-z]{3}[0-9]{3}$`, se guarda en mayúsculas (V6).
+
+## 3.1 Comparar planes y PDF
+
+- **Comparar [D-25].** `POST /cotizaciones/comparar` lee los datos una sola vez, valida con D-25 y calcula los tres planes con las funciones de `pricing` ya existentes (no hay una fórmula nueva). No escribe en la base.
+- **Coberturas [D-26].** El catálogo de planes devuelve, por plan, las 7 coberturas con `incluida`; la matriz está en las tablas `cobertura` y `plan_cobertura` (`modelo-de-datos.md`), no en el código.
+- **PDF [D-27].** Paquete `documento`: genera el PDF a partir del detalle ya leído (el mismo que devuelven `GET /cotizaciones/{id}` y `GET /polizas/{id}`, con vencimiento aplicado); no accede a datos. Librería: OpenPDF. Contenido: encabezado con el nombre de la empresa (solo texto), título (Cotización o Póliza) con su número y estado, los datos de la pantalla de detalle (5.3 o 5.4) y el desglose con importes en formato argentino. Solo lectura (`readOnly`): descargar no cambia nada (PD4). Acceso: mismas reglas que el detalle (404 si es ajeno o no existe).
 
 ## 4. Cálculos
 

@@ -88,6 +88,12 @@ public class CatalogoService {
         return repo.plan(codigo);
     }
 
+    /** Los tres planes con su tasa, en el orden RC, TERCEROS_COMPLETO, TODO_RIESGO (P6). */
+    public List<PlanTarifa> planesTarifa() {
+        return ORDEN_PLANES.stream().map(c -> repo.plan(c).orElseThrow(
+            () -> new IllegalStateException("Plan sin datos: " + c))).toList();
+    }
+
     public List<Tramo> tramosAntiguedad() {
         return repo.tramosAntiguedad();
     }

@@ -15,10 +15,18 @@ export interface Uso {
   nombre: string;
 }
 
+export interface CoberturaPlan {
+  codigo: string;
+  nombre: string;
+  descripcion: string;
+  incluida: boolean;
+}
+
 export interface Plan {
   codigo: string;
   nombre: string;
   descripcion: string;
+  coberturas: CoberturaPlan[];
 }
 
 @Injectable({ providedIn: 'root' })

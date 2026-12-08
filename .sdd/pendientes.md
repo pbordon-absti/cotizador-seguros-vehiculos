@@ -82,6 +82,8 @@ Sin cerrar con el cliente (◆): si decide distinto, se cambia en el relevamient
 | PEN-58 | CA-EMI-17 contradice E4: con reloj 2026-11-19 y `fechaInicio` 2026-12-31 (hoy + 42 días) la emisión debe dar 422, pero el criterio espera 201 y `fechaFin` 2027-12-31. ¿Se corrige el dato en la SPEC (reloj 2026-12-04, o `fechaInicio` 2026-12-19)? Hoy el test usa el reloj 2026-12-04 (DEC-067) | Cerrado | El usuario eligió reloj 2026-12-04; el criterio ya está corregido (DEC-067) |
 | PEN-59 | (Diferido por DEC-071, se usa `ng-aquila`) Brand Kit (`@allianz/ngx-brand-kit`, tema A1, DEC-070): falta la URL del registry Allianz Nexus (la token la carga el usuario fuera del repo) y confirmar que soporta Angular 20 (peer dependencies) | Abierto | — |
 | PEN-60 | Mis cotizaciones sin datos: ¿se agrega un mensaje de lista vacía (por ejemplo "Todavía no tenés cotizaciones") y se oculta o corrige el paginador "Página 1 de 0"? Hay que escribirlo antes en la SPEC y los criterios | Resuelto: mensaje "Todavía no tenés cotizaciones" y sin paginador (relevamiento #45, CA-FE-28) | — |
+| PEN-61 | Planes comparativos y PDF (DEC-078): aprobar la matriz de coberturas, el contenido de los PDF y el reparto en etapas 10 y 11 | Resuelto (08/12/2026: aprobado; DEC-079 deja las decisiones técnicas como propuesta) | — |
+| PEN-62 | `modelo-de-datos.md` línea 98 lista solo las migraciones V1 a V3, pero la línea 24 ya cita `V4__coberturas.sql` (creada en la etapa 10). ¿Se agrega V4 a esa lista? (la SPEC la cambia el usuario) | Resuelto (08/12/2026: el usuario pidió agregar V4; DEC-081) | — |
 
 ---
 

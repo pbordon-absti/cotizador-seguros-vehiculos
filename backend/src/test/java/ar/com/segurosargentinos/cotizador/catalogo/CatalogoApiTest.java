@@ -182,6 +182,38 @@ class CatalogoApiTest {
             .andExpect(jsonPath("$[0].factor").doesNotExist());
     }
 
+    private static final String[] COBERTURAS = {"RESPONSABILIDAD_CIVIL", "ROBO_HURTO", "INCENDIO",
+        "DESTRUCCION_TOTAL", "GRANIZO", "CRISTALES", "DANOS_PARCIALES_PROPIO"};
+
+    /** CA-CAT-17 */
+    @Test
+    void listsCoverageMatrix_P5() throws Exception {
+        int[] incluidas = {1, 6, 7};
+        ResultActions r = pedir("/api/catalogo/planes").andExpect(status().isOk());
+        for (int p = 0; p < 3; p++) {
+            r.andExpect(jsonPath("$[" + p + "].coberturas.length()").value(7));
+            for (int c = 0; c < 7; c++) {
+                String base = "$[" + p + "].coberturas[" + c + "]";
+                r.andExpect(jsonPath(base + ".codigo").value(COBERTURAS[c]))
+                    .andExpect(jsonPath(base + ".incluida").value(c < incluidas[p]));
+            }
+        }
+    }
+
+    /** CA-CAT-18 */
+    @Test
+    void coverageHasCodeNameAndDescription_P5() throws Exception {
+        ResultActions r = pedir("/api/catalogo/planes").andExpect(status().isOk());
+        for (int p = 0; p < 3; p++) {
+            for (int c = 0; c < 7; c++) {
+                String base = "$[" + p + "].coberturas[" + c + "]";
+                r.andExpect(jsonPath(base + ".codigo").isNotEmpty())
+                    .andExpect(jsonPath(base + ".nombre").isNotEmpty())
+                    .andExpect(jsonPath(base + ".descripcion").isNotEmpty());
+            }
+        }
+    }
+
     /** CA-CAT-15 */
     @Test
     void listsVersionsOfModel_V4() throws Exception {

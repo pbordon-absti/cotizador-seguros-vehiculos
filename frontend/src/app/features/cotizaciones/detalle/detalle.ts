@@ -32,6 +32,7 @@ const SIN_SERVIDOR =
     .poliza-enlace { margin: 0; font-weight: 500; }
     dialog form { display: grid; gap: var(--space-4); }
     dialog h3 { margin: 0; }
+    dialog .acciones { justify-content: center; }
   `,
 
   template: `

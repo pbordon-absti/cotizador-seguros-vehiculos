@@ -74,4 +74,4 @@ Todas aprobadas por el usuario (DEC-016, DEC-021, DEC-023, DEC-024).
 
 ## Fuera de alcance
 
-Pagos, PDF, emails, anulación, endosos y renovación, alta/edición de productores, clientes y catálogos, comparación de planes, coberturas adicionales y franquicias, roles distintos de productor (Relev. 5), listado de pólizas (#41), paginación de catálogos (#43), bloqueo por intentos fallidos (#42), patentes con formato Mercosur o de moto (Relev. 6).
+Pagos, emails, anulación, endosos y renovación, alta/edición de productores, clientes y catálogos, cotizar más de un plan a la vez, coberturas adicionales y franquicias, roles distintos de productor (Relev. 5), listado de pólizas (#41), paginación de catálogos (#43), bloqueo por intentos fallidos (#42), patentes con formato Mercosur o de moto (Relev. 6).

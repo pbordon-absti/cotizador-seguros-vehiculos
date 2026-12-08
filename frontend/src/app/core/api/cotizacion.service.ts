@@ -19,6 +19,21 @@ export interface PedidoCotizacion {
   sumaAsegurada: number;
 }
 
+/** Cuerpo de comparar: el de calcular sin `plan` (api.md 2). */
+export type PedidoComparacion = Omit<PedidoCotizacion, 'plan'>;
+
+export interface PrecioPlan {
+  plan: { codigo: string; nombre: string };
+  primaMensual: number;
+  impuestos: number;
+  totalMensual: number;
+}
+
+export interface ResultadoComparacion {
+  suma: { asegurada: number; sugerida: number; minima: number; maxima: number };
+  planes: PrecioPlan[];
+}
+
 export interface LineaDesglose {
   concepto: string;
   factor: number | null;
@@ -81,6 +96,10 @@ export class CotizacionService {
 
   calcular(pedido: PedidoCotizacion): Observable<ResultadoCalculo> {
     return this.http.post<ResultadoCalculo>(`${this.base}/calcular`, pedido);
+  }
+
+  comparar(pedido: PedidoComparacion): Observable<ResultadoComparacion> {
+    return this.http.post<ResultadoComparacion>(`${this.base}/comparar`, pedido);
   }
 
   guardar(pedido: PedidoCotizacion): Observable<Cotizacion> {

@@ -8,6 +8,40 @@ Control: toda entrada responde a una instrucción del usuario, que tiene control
 
 ---
 
+## 2026-12-08 — Aprobación de DEC-080 y V4 en la SPEC (DEC-080, DEC-081)
+- DEC-080 pasa a *Vigente* por aprobación del usuario. `spec/modelo-de-datos.md` suma `V4__coberturas.sql` a la lista de migraciones; PEN-62 resuelto.
+
+
+## 2026-12-08 — Etapa 10: comparación de planes (HU-20, HU-21; DEC-080)
+- **Backend:** migración `V4__coberturas.sql` (tablas `cobertura` y `plan_cobertura`, matriz de `datos-iniciales.md` 4.1); `GET /catalogo/planes` devuelve `coberturas[]` por plan; nuevo `POST /cotizaciones/comparar` (no guarda; mismas funciones que `calcular`). Archivos: `PlanCobertura`, `CatalogoRepository`, `CatalogoService`, `CalculoService` (validación común `leerYValidar`), `CotizacionController`, `ResultadoComparacion`, `ComparacionResponse`. Tests: `CatalogoApiTest` (CA-CAT-17 y 18) y `CompararApiTest` (CA-PRE-14 a 18). `./mvnw test`: 222 de 222.
+- **Frontend:** la lista de planes del bloque 3 pasa a una tabla comparativa con ✓/✗, precio mensual por plan y radio por plan; `catalogo.service.ts`, `cotizacion.service.ts` (`comparar`), `nueva.ts`, `nueva.html`, `nueva.css`, `nueva.spec.ts` (CA-FE-29 a 33). `ng test`: 44 de 44; `ng build` sin errores.
+- Arranque real: `curl` a `/catalogo/planes` y `/cotizaciones/comparar` coincide con `api.md` (totales 22.424,69 / 56.061,72 / 100.911,10; 422 fuera de rango; 401 sin token).
+- Correcciones tras la revisión (`revisor-spec`): la tabla muestra también prima mensual e impuestos por plan (`frontend.md`); el error de `comparar` se limpia al reintentar; accesibilidad de la tabla (`caption`, cabecera "Cobertura", sin `radiogroup` sobre la tabla). Tests 44 de 44. Nuevo PEN-62 (`modelo-de-datos.md` no lista V4).
+- Historias HU-20 y HU-21 pasan a "implementada (etapa 10)". Pendiente: commit del usuario `feat(stage-10): plan-comparison`.
+
+---
+
+## 2026-12-08 — Documentos: PDF y planes comparativos (DEC-078, DEC-079)
+- **Relevamiento v1.3:** #46 (PDF) y #47 (planes comparativos); se sacan ambos de "fuera de alcance".
+- **Manual v1.4:** bloque 3 con tabla comparativa; reglas P4, P5 (matriz de coberturas) y P6; nueva 6.7 con PD1 a PD4; botón Descargar PDF en 5.3 y 5.4.
+- **Historias:** nuevas HU-20 a HU-23 e índice con la cobertura de reglas; HU-17 apunta a HU-21.
+- **SPEC:** `api.md`, `backend.md` (3.1, D-25 a D-27), `modelo-de-datos.md`, `datos-iniciales.md` 4.1, `frontend.md`, `criterios-de-aceptacion.md` (CA-CAT-17 y 18, CA-PRE-14 a 18, CA-PDF-01 a 08, CA-FE-29 a 36 y matriz), `README.md` (fuera de alcance) y `etapas.md` (etapas 10 y 11).
+- Sin código. Pendiente: que el usuario confirme las decisiones técnicas de DEC-079 y pida `/implementar-etapa 10` y `/implementar-etapa 11`.
+
+## 2026-12-08 — Alcance: PDF y planes comparativos (DEC-078, PEN-61)
+- Solo decisiones y pendiente; no se tocó el relevamiento, el manual, la SPEC ni el código. Falta la aprobación de la propuesta (PEN-61).
+
+## 2026-12-08 — Diálogo de emisión centrado y cursor sobre el modal en el video (DEC-077)
+- **Frontend:** los botones del diálogo "Emitir póliza" quedan centrados (`dialog .acciones { justify-content: center; }` en `detalle/detalle.ts`). Solo estilo; `ng test` 39 de 39.
+- **Motor de video:** el cursor y la onda del clic usan popovers (capa superior del navegador) y se vuelven a mostrar al abrirse un diálogo, para que no queden detrás del modal. `build-video.mjs`. Video regrabado: `motor-video-voz/salida/cotizador-en-vivo.mp4`.
+
+## 2026-12-08 — Video: formato compatible (DEC-077)
+- El MP4 salía en H.264 4:4:4 con audio a 96 kHz y no se reproducía bien en Windows. `motor-video-voz/build-video.mjs` ahora exporta siempre `yuv420p` (perfil High) y audio a 48 kHz; `salida/cotizador-en-vivo.mp4` se reconvirtió sin regrabar. El original quedó en `.trabajo/roto-444.mp4`. Sin cambios en el cotizador.
+
+## 2026-12-08 — Video del cotizador en vivo y motor de video v2 (DEC-077)
+- **Motor:** `build-video.mjs` reescrito (escenas `portada` y `sesion` en vivo, voz por frase, mezcla con ducking, subtítulos), `voz.py`, `reiniciar-cotizador.py`, `proyecto.cotizador.json`, README. Respaldo del motor anterior: `build-video.v1.mjs.bak`.
+- **Resultado:** `motor-video-voz/salida/cotizador-en-vivo.mp4` (190 s, 1920x1080, voz Elena) y `.srt`. Sin cambios en el código ni en la SPEC del cotizador.
+
 ## 2026-12-08 — Mensaje de lista vacía en Mis cotizaciones (DEC-076)
 - **Documentos:** relevamiento #45; manual 5.5 y sección 9 (v1.3); HU-14; nuevo CA-FE-28 en `criterios-de-aceptacion.md`; PEN-60 resuelta.
 - **Frontend:** `cotizaciones.html` muestra el mensaje y oculta tabla y paginador cuando `totalElementos` es 0; test `FE: showsEmptyListMessage_5_5`. `ng test` 39 de 39; `ng build` sin avisos.

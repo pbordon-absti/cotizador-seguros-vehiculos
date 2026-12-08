@@ -10,6 +10,21 @@ form { max-width: 28rem; }
 .plan:hover { border-color: var(--interactive-primary); background: #f3f8fd; }
 .plan:has(input:checked) { border-color: var(--interactive-primary); background: #eaf2fb; }
 .plan span { grid-column: 2; color: var(--texto-suave); font-size: 0.9375rem; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.comparativa .detalle-precio th, .comparativa .detalle-precio td { font-size: 0.875rem; color: var(--texto-suave); }
+#bloque-plan form { max-width: none; }
+#bloque-plan nx-formfield { max-width: 28rem; }
+.comparativa-wrap { overflow-x: auto; max-width: 100%; }
+.comparativa { border-collapse: separate; border-spacing: var(--space-2); width: 100%; min-width: 36rem; }
+.comparativa th[scope="row"] { text-align: left; font-weight: 500; padding: var(--space-2); }
+.comparativa td { text-align: center; padding: var(--space-2); }
+.comparativa .plan:focus-within { outline: 2px solid var(--interactive-primary); outline-offset: 2px; }
+.comparativa .si { color: #1a7f37; font-weight: 700; }
+.comparativa .no { color: var(--texto-suave); }
+.comparativa .precios th, .comparativa .precios td { font-weight: 700; border-top: 1px solid var(--borde); }
 #titulo-plan { margin: 0 0 var(--space-2); font-weight: 600; }
 #rango { margin: var(--space-2) 0 0; color: var(--texto-suave); }
 #cotizar, #guardar { margin-top: var(--space-4); }

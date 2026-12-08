@@ -148,13 +148,61 @@
     <legend nxHeadline="subsection-small">3. Plan y suma asegurada</legend>
     <form class="form-grid" [formGroup]="datosPlan" novalidate>
       <p id="titulo-plan">Plan</p>
-      @for (p of planes(); track p.codigo) {
-        <label class="plan">
-          <input type="radio" name="plan" formControlName="plan" [value]="p.codigo" />
-          <strong>{{ p.nombre }}</strong>
-          <span>{{ p.descripcion }}</span>
-        </label>
-      }
+      <div class="comparativa-wrap">
+        <table class="comparativa">
+          <caption class="sr-only">Comparación de planes</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="sr-only">Cobertura</th>
+              @for (p of planes(); track p.codigo) {
+                <th scope="col">
+                  <label class="plan">
+                    <input type="radio" name="plan" formControlName="plan" [value]="p.codigo" />
+                    <strong>{{ p.nombre }}</strong>
+                    <span>{{ p.descripcion }}</span>
+                  </label>
+                </th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (f of filas(); track f.codigo) {
+              <tr class="cobertura">
+                <th scope="row">{{ f.nombre }}</th>
+                @for (incluida of f.celdas; track $index) {
+                  <td>
+                    @if (incluida) {
+                      <span role="img" aria-label="Incluida" class="si">✓</span>
+                    } @else {
+                      <span role="img" aria-label="No incluida" class="no">✗</span>
+                    }
+                  </td>
+                }
+              </tr>
+            }
+            @if (precios(); as pr) {
+              <tr class="precios">
+                <th scope="row">Total mensual</th>
+                @for (p of planes(); track p.codigo) {
+                  <td>{{ pr[p.codigo].totalMensual | pesos }}</td>
+                }
+              </tr>
+              <tr class="detalle-precio prima">
+                <th scope="row">Prima mensual</th>
+                @for (p of planes(); track p.codigo) {
+                  <td>{{ pr[p.codigo].primaMensual | pesos }}</td>
+                }
+              </tr>
+              <tr class="detalle-precio impuestos">
+                <th scope="row">Impuestos</th>
+                @for (p of planes(); track p.codigo) {
+                  <td>{{ pr[p.codigo].impuestos | pesos }}</td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
 
       @if (valuacion(); as v) {
         <p id="rango">Mínimo: {{ v.minima | pesos: 0 }} · Máximo: {{ v.maxima | pesos: 0 }}</p>

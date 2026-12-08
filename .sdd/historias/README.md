@@ -31,10 +31,14 @@ Cada historia apunta a las **reglas del manual** que cubre y a sus **criterios d
 | [HU-17](HU-17-nueva-cotizacion-plan-suma-cotizar-y-guardar.md) | Nueva cotización: plan, suma, cotizar y guardar | Frontend | S3, S5, P1, Q1, Manual 5.2, 7.1 | borrador |
 | [HU-18](HU-18-detalle-de-cotizacion-y-emision-de-poliza.md) | Detalle de cotización y emisión de póliza | Frontend | E1, E2, E3, E4, Manual 5.3 | borrador |
 | [HU-19](HU-19-pantalla-detalle-de-poliza.md) | Pantalla Detalle de póliza | Frontend | E6, Manual 5.4, 8.2 | borrador |
+| [HU-20](HU-20-comparar-los-planes-coberturas-y-precios.md) | Comparar los planes: coberturas y precios | Backend | P2, P4, P5, P6, Manual 5.2, 6.4 | implementada (etapa 10) |
+| [HU-21](HU-21-nueva-cotizacion-selector-comparativo-de-planes.md) | Nueva cotización: selector comparativo de planes | Frontend | P1, P4, P5, P6, Manual 5.2 | implementada (etapa 10) |
+| [HU-22](HU-22-descargar-el-pdf-de-una-cotizacion-o-de-una-poliza.md) | Descargar el PDF de una cotización o de una póliza | Backend | PD1, PD2, PD3, PD4, Manual 5.3, 5.4, 6.7 | borrador |
+| [HU-23](HU-23-boton-descargar-pdf-en-los-detalles.md) | Botón Descargar PDF en los detalles | Frontend | PD1, PD3, Manual 5.3, 5.4 | borrador |
 
 ## Cobertura: de la regla a la historia
 
-Toda regla del manual (C, V, S, P, Q, E) está cubierta por al menos una historia.
+Toda regla del manual (C, V, S, P, Q, E, PD) está cubierta por al menos una historia.
 
 | Regla | Historias |
 |---|---|
@@ -58,9 +62,16 @@ Toda regla del manual (C, V, S, P, Q, E) está cubierta por al menos una histori
 | S4 | HU-04 |
 | S5 | HU-05, HU-17 |
 | S6 | HU-04 |
-| P1 | HU-05, HU-17 |
-| P2 | HU-03 |
+| P1 | HU-05, HU-17, HU-21 |
+| P2 | HU-03, HU-20 |
 | P3 | HU-03, HU-05 |
+| P4 | HU-20, HU-21 |
+| P5 | HU-20, HU-21 |
+| P6 | HU-20, HU-21 |
+| PD1 | HU-22, HU-23 |
+| PD2 | HU-22 |
+| PD3 | HU-22, HU-23 |
+| PD4 | HU-22 |
 | Q1 | HU-06, HU-17 |
 | Q2 | HU-06 |
 | Q3 | HU-07 |

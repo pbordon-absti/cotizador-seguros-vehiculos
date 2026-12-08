@@ -21,11 +21,13 @@ Convenciones **[D-05]**: `id BIGINT GENERATED ALWAYS AS IDENTITY`; fechas `DATE`
 | `tipo_uso` | codigo PK, nombre, factor | — |
 | `uso_permitido` | tipo_vehiculo, tipo_uso_codigo FK | PK compuesta; contenido: Relev. 3.1 |
 | `plan` | codigo PK (`RC`, `TERCEROS_COMPLETO`, `TODO_RIESGO`), nombre, descripcion, tasa_mensual | — |
+| `cobertura` | codigo PK, nombre, descripcion, orden | 7 coberturas (P5); migración `V4__coberturas.sql` |
+| `plan_cobertura` | plan_codigo FK, cobertura_codigo FK | PK compuesta; **una fila = el plan incluye la cobertura** |
 | `tramo_antiguedad` | id, desde, hasta (nulo = sin tope), factor | Tramos sin huecos ni solapes: Manual 7.5 |
 | `tramo_edad` | id, desde, hasta (nulo = sin tope), factor | Manual 7.6. La empresa no tiene tramo: factor fijo 1,00 |
 | `parametro` | clave PK, valor | `IMPUESTO_PCT=0.21`, `VIGENCIA_COTIZACION_DIAS=15`, `INICIO_MAX_DIAS=30`, `EDAD_MINIMA=18`, `SESION_HORAS=8`, `ANIO_MINIMO=2010`, `DEPRECIACION_ANUAL=0.05`, `PISO_VALUACION=0.30`, `SUMA_MIN_PCT=0.80`, `SUMA_MAX_PCT=1.20`, `PAGINA_TAMANIO_DEFECTO=20`, `PAGINA_TAMANIO_MAX=100` |
 
-Contenido de cada tabla (7 zonas, 7 usos, 3 planes, 10 ubicaciones, 6 clientes, 2 productores, 12 marcas, 24 modelos, 48 versiones): `datos-iniciales.md`. Códigos de uso **[D-05]**: `PARTICULAR`, `COMERCIAL`, `TAXI_REMIS`, `TRANSPORTE_CARGA`, `TRANSPORTE_PASAJEROS`, `AGRICOLA`, `DELIVERY`.
+Contenido de cada tabla (7 zonas, 7 usos, 3 planes, 7 coberturas, 10 ubicaciones, 6 clientes, 2 productores, 12 marcas, 24 modelos, 48 versiones): `datos-iniciales.md`. Códigos de uso **[D-05]**: `PARTICULAR`, `COMERCIAL`, `TAXI_REMIS`, `TRANSPORTE_CARGA`, `TRANSPORTE_PASAJEROS`, `AGRICOLA`, `DELIVERY`.
 
 **[D-21]** Los valores de negocio que aparecen en el manual como constantes (21 %, 15 días, 30 días, 18 años, 2010, 5 %, 30 %, 80 %, 120 %) viven en `parametro`, no en el código. Cambiar uno es una migración, no un despliegue de código. La cotización guardada conserva lo usado (Q2).
 
@@ -93,4 +95,4 @@ CREATE INDEX ix_cotizacion_productor ON cotizacion (productor_id, creada_en DESC
 
 ## 3. Carga inicial **[D-08]**
 
-Las migraciones Flyway (`V1__esquema.sql`, `V2__catalogo.sql`, `V3__datos_demo.sql`) cargan **exactamente** el contenido de `datos-iniciales.md`. Las contraseñas de demo se guardan con hash **BCrypt**, nunca en claro. Los valores de las versiones Full se escriben ya multiplicados.
+Las migraciones Flyway (`V1__esquema.sql`, `V2__catalogo.sql`, `V3__datos_demo.sql`, `V4__coberturas.sql`) cargan **exactamente** el contenido de `datos-iniciales.md`. Las contraseñas de demo se guardan con hash **BCrypt**, nunca en claro. Los valores de las versiones Full se escriben ya multiplicados.

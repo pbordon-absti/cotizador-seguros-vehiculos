@@ -1,0 +1,14 @@
+{
+  "name": "motor-video-voz",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Motor de videos 1920x1080 con placas HTML, capturas de pantalla, voz sintetizada (edge-tts) y musica de fondo.",
+  "scripts": {
+    "video": "node build-video.mjs",
+    "musica": "python make-music.py"
+  },
+  "dependencies": {
+    "@playwright/test": "^1.64.1"
+  }
+}

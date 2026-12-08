@@ -1,0 +1,106 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+
+  .slide { width: 1920px; height: 1080px; display: grid; grid-template-columns: 820px 1fr; background: #eef2f7; overflow: hidden; position: relative; }
+  .left { background: linear-gradient(160deg, #0a2540 0%, #0d3b6e 52%, #0b5cad 100%); color: #fff; padding: 64px 70px; position: relative; }
+  .brand { font-family: Georgia, serif; font-size: 38px; margin: 0; color: #fff; }
+  .brand small { display: block; font-family: 'Segoe UI', sans-serif; font-size: 10px; letter-spacing: 5px; color: #cfd9e6; margin-top: 3px; }
+  .rule { width: 120px; height: 5px; background: #4da3ff; margin: 30px 0; }
+  .kicker { font-size: 17px; letter-spacing: 4px; text-transform: uppercase; color: #a8d1ff; margin: 0 0 14px; font-weight: 700; }
+  h1 { font-family: Georgia, serif; font-size: 62px; line-height: 1.1; margin: 0 0 30px; }
+  .take { position: absolute; left: 70px; right: 70px; bottom: 104px; border-left: 4px solid #4da3ff; padding-left: 18px; color: #dbeafe; font-size: 22px; line-height: 1.4; font-style: italic; }
+  .foot { position: absolute; left: 70px; right: 70px; bottom: 46px; font-size: 14px; color: #b9c7d9; border-top: 1px solid rgb(255 255 255 / 0.18); padding-top: 14px; display: flex; justify-content: space-between; align-items: center; }
+  .dots { display: flex; gap: 6px; }
+  .dot { width: 18px; height: 4px; border-radius: 2px; background: rgb(255 255 255 / 0.22); }
+  .dot.on { background: #4da3ff; }
+  .stage { display: flex; align-items: center; justify-content: center; padding: 48px 54px; }
+  .phone { width: 430px; height: 932px; border: 12px solid #0b1220; border-radius: 56px; overflow: hidden; background: #000; position: relative; box-shadow: 0 40px 90px rgb(8 33 63 / 0.32); }
+  .phone img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .phone::after { content: ''; position: absolute; top: 14px; left: 50%; width: 120px; height: 22px; border-radius: 999px; background: #0b1220; transform: translateX(-50%); }
+  .browser { width: 1010px; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 40px 90px rgb(8 33 63 / 0.26); }
+  .bar { height: 44px; background: #f1f4f8; border-bottom: 1px solid #e3e8ef; display: flex; align-items: center; gap: 8px; padding: 0 16px; }
+  .bar i { width: 11px; height: 11px; border-radius: 50%; display: block; }
+  .bar i:nth-child(1) { background: #ff5f57; } .bar i:nth-child(2) { background: #febc2e; } .bar i:nth-child(3) { background: #28c840; }
+  .url { margin-left: 14px; flex: 1; background: #fff; border: 1px solid #e3e8ef; border-radius: 8px; font-size: 13px; color: #5b6572; padding: 6px 12px; }
+  .browser img { width: 100%; height: 620px; object-fit: contain; background: #fff; display: block; }
+  .placeholder { width: 100%; height: 100%; min-height: 620px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: #7b8797; background: repeating-linear-gradient(45deg, #f4f7fb, #f4f7fb 18px, #eaf0f7 18px, #eaf0f7 36px); font-size: 22px; text-align: center; padding: 24px; }
+  .placeholder strong { font-family: Georgia, serif; font-size: 30px; color: #4d5b6d; }
+  .placeholder span { font-size: 16px; color: #8a94a3; }
+
+  .portada { display: flex; align-items: center; justify-content: center; background: linear-gradient(160deg, #0a2540 0%, #0d3b6e 52%, #0b5cad 100%); color: #fff; }
+  .portada .centro { width: 1200px; }
+  .portada h1 { font-size: 96px; margin: 0 0 26px; }
+  .portada .sub { font-size: 32px; line-height: 1.4; color: #dbeafe; font-style: italic; max-width: 1000px; }
+  .portada .kicker { font-size: 20px; }
+
+  .vivo { display: block; background: linear-gradient(160deg, #0a2540 0%, #0d3b6e 60%, #0b5cad 100%); color: #fff; }
+  .vivo .cabecera { position: absolute; left: 160px; right: 160px; top: 22px; height: 100px; display: flex; justify-content: space-between; align-items: center; }
+  .vivo .kicker { font-size: 15px; margin: 0 0 4px; }
+  .vivo h1 { font-size: 44px; margin: 0; line-height: 1.05; }
+  .vivo .brand { font-size: 26px; text-align: right; }
+  .vivo .ventana { position: absolute; left: 160px; top: 128px; width: 1600px; height: 920px; border-radius: 14px 14px 10px 10px; overflow: hidden; background: #fff; box-shadow: 0 30px 80px rgb(0 0 0 / 0.45); }
+  .vivo .hueco { height: 876px; background: #fff; }
+</style></head><body><section class="slide vivo" id="s0">
+  <div class="cabecera">
+    <div><p class="kicker">Paso 1</p><h1>Ingresá con tu usuario</h1></div>
+    <p class="brand">Seguros Argentinos<small>COTIZADOR DE VEHÍCULOS</small></p>
+  </div>
+  <div class="ventana"><div class="bar"><i></i><i></i><i></i><span class="url">localhost:4200</span></div><div class="hueco"></div></div>
+</section>
+<section class="slide vivo" id="s1">
+  <div class="cabecera">
+    <div><p class="kicker">Paso 2</p><h1>Mis cotizaciones</h1></div>
+    <p class="brand">Seguros Argentinos<small>COTIZADOR DE VEHÍCULOS</small></p>
+  </div>
+  <div class="ventana"><div class="bar"><i></i><i></i><i></i><span class="url">localhost:4200</span></div><div class="hueco"></div></div>
+</section>
+<section class="slide vivo" id="s2">
+  <div class="cabecera">
+    <div><p class="kicker">Paso 3 · Bloque 1</p><h1>El cliente</h1></div>
+    <p class="brand">Seguros Argentinos<small>COTIZADOR DE VEHÍCULOS</small></p>
+  </div>
+  <div class="ventana"><div class="bar"><i></i><i></i><i></i><span class="url">localhost:4200</span></div><div class="hueco"></div></div>
+</section>
+<section class="slide vivo" id="s3">
+  <div class="cabecera">
+    <div><p class="kicker">Paso 3 · Bloque 2</p><h1>El vehículo</h1></div>
+    <p class="brand">Seguros Argentinos<small>COTIZADOR DE VEHÍCULOS</small></p>
+  </div>
+  <div class="ventana"><div class="bar"><i></i><i></i><i></i><span class="url">localhost:4200</span></div><div class="hueco"></div></div>
+</section>
+<section class="slide vivo" id="s4">
+  <div class="cabecera">
+    <div><p class="kicker">Paso 3 · Bloque 3</p><h1>Plan y suma asegurada</h1></div>
+    <p class="brand">Seguros Argentinos<small>COTIZADOR DE VEHÍCULOS</small></p>
+  </div>
+  <div class="ventana"><div class="bar"><i></i><i></i><i></i><span class="url">localhost:4200</span></div><div class="hueco"></div></div>
+</section>
+<section class="slide vivo" id="s5">
+  <div class="cabecera">
+    <div><p class="kicker">Paso 4</p><h1>El precio</h1></div>
+    <p class="brand">Seguros Argentinos<small>COTIZADOR DE VEHÍCULOS</small></p>
+  </div>
+  <div class="ventana"><div class="bar"><i></i><i></i><i></i><span class="url">localhost:4200</span></div><div class="hueco"></div></div>
+</section>
+<section class="slide vivo" id="s6">
+  <div class="cabecera">
+    <div><p class="kicker">Paso 5</p><h1>Guardar la cotización</h1></div>
+    <p class="brand">Seguros Argentinos<small>COTIZADOR DE VEHÍCULOS</small></p>
+  </div>
+  <div class="ventana"><div class="bar"><i></i><i></i><i></i><span class="url">localhost:4200</span></div><div class="hueco"></div></div>
+</section>
+<section class="slide vivo" id="s7">
+  <div class="cabecera">
+    <div><p class="kicker">Paso 6</p><h1>Emitir la póliza</h1></div>
+    <p class="brand">Seguros Argentinos<small>COTIZADOR DE VEHÍCULOS</small></p>
+  </div>
+  <div class="ventana"><div class="bar"><i></i><i></i><i></i><span class="url">localhost:4200</span></div><div class="hueco"></div></div>
+</section>
+<section class="slide vivo" id="s8">
+  <div class="cabecera">
+    <div><p class="kicker">Paso 7</p><h1>La póliza</h1></div>
+    <p class="brand">Seguros Argentinos<small>COTIZADOR DE VEHÍCULOS</small></p>
+  </div>
+  <div class="ventana"><div class="bar"><i></i><i></i><i></i><span class="url">localhost:4200</span></div><div class="hueco"></div></div>
+</section></body></html>

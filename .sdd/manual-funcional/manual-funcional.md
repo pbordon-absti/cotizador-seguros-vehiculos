@@ -2,8 +2,8 @@
 
 | | |
 | --- | --- |
-| Versión | 1.2 — 30/11/2026 (adoptado como base; ver "Cambios" al final) |
-| Fuente | `../relevamiento/relevamiento.md` (decisiones 1 a 43) |
+| Versión | 1.4 — 08/12/2026 (ver "Cambios" al final) |
+| Fuente | `../relevamiento/relevamiento.md` (decisiones 1 a 47) |
 | Siguiente paso | `../spec/README.md` (especificación técnica) |
 
 > Este manual describe **qué hace el sistema** en lenguaje de negocio. No describe cómo se construye: eso va en la SPEC. Todos los montos, tasas y factores son **ficticios**.
@@ -26,17 +26,18 @@ El sistema cotiza cuatro tipos de vehículo con un único cotizador: **auto, mot
 - Búsqueda del cliente por documento
 - Selección del vehículo y de su tipo de uso
 - Suma asegurada sugerida y ajustable
-- Elección de un plan
+- Elección de un plan, comparando en pantalla los tres planes (coberturas y precio mensual de cada uno)
 - Cálculo del precio mensual con su desglose
 - Guardado y consulta de cotizaciones
 - Emisión y consulta de pólizas
+- Descarga en PDF de la cotización y de la póliza
 
 **No incluye**
 
 - Pagos (se considera que la póliza está paga al emitirse)
-- PDF, envío de emails, anulación o renovación de pólizas
+- Envío de emails, anulación o renovación de pólizas
 - Alta o modificación de productores, clientes o catálogos (vienen precargados)
-- Comparar planes, sumar coberturas adicionales o aplicar franquicias
+- Sumar coberturas adicionales, aplicar franquicias o cotizar más de un plan a la vez
 
 ---
 
@@ -119,17 +120,14 @@ Los campos se completan en este orden. Cada elección filtra las opciones del ca
 | Agrícola | | | ✓ | ✓ |
 | Delivery | ✓ | ✓ | ✓ | |
 
-#### Bloque 3 — Plan y suma asegurada
+#### Bloque 3 — Suma asegurada y plan
 
-1. **Plan:** un desplegable con los tres planes. Cada uno muestra una breve descripción de lo que cubre.
-
-   | Plan | Qué cubre |
-   | --- | --- |
-   | RC — Responsabilidad civil | Daños a terceros |
-   | Terceros completo | RC + robo e incendio totales y parciales + destrucción total + granizo + cristales |
-   | Todo riesgo | Terceros completo + daños parciales al propio vehículo |
-
-2. **Suma asegurada:** al elegir la versión, el sistema muestra el **mínimo**, el **máximo** y carga automáticamente el **valor sugerido**. El productor puede cambiarlo, siempre dentro del rango.
+1. **Suma asegurada:** al elegir la versión, el sistema muestra el **mínimo**, el **máximo** y carga automáticamente el **valor sugerido**. El productor puede cambiarlo, siempre dentro del rango.
+2. **Plan:** una **tabla comparativa** con los tres planes lado a lado (relevamiento #47). Cada plan es una columna que muestra:
+   - su **nombre** y su **precio**: el **total mensual** (con impuestos), y debajo la prima mensual y los impuestos;
+   - la lista de **coberturas** del manual (regla P5): ✓ si el plan la incluye y ✗ si no.
+3. El productor elige **un único plan** de la tabla (regla P1).
+4. **Precios:** el sistema calcula los tres planes para el mismo cliente, vehículo y suma (regla P6). Los precios aparecen cuando el cliente, el vehículo y la suma están completos y son válidos; mientras tanto, los planes se muestran con sus coberturas y sin precio. Si el productor cambia cualquier dato (por ejemplo la suma), los precios se recalculan.
 
 #### Botones
 
@@ -149,6 +147,11 @@ Muestra, en solo lectura:
 - Desglose completo del cálculo (cada factor aplicado), prima mensual, impuestos y total
 - Si ya se emitió, el número de póliza con acceso a su detalle. Las pólizas se consultan solo desde acá: no hay listado de pólizas (relevamiento #41).
 
+**Botón Descargar PDF**
+
+- Siempre disponible, también si la cotización está vencida o ya emitida (regla PD1).
+- Descarga un PDF con los mismos datos que esta pantalla (regla PD2).
+
 **Botón Emitir póliza**
 
 - Solo se habilita si la cotización está **Calculada** (vigente y sin emitir).
@@ -163,6 +166,8 @@ Muestra, en solo lectura:
 - Fecha de inicio y fecha de fin
 - Número de la cotización de origen
 - Cliente, vehículo, plan, suma asegurada, prima mensual, impuestos y total
+
+**Botón Descargar PDF:** descarga un PDF con los mismos datos que esta pantalla (reglas PD1 y PD2).
 
 ### 5.5. Mis cotizaciones
 
@@ -220,6 +225,22 @@ Muestra, en solo lectura:
 | P1 | Se elige **un único plan** por cotización. |
 | P2 | Los tres planes están disponibles para los cuatro tipos de vehículo. |
 | P3 | No hay coberturas adicionales ni franquicias. |
+| P4 | La pantalla muestra los tres planes lado a lado, con las coberturas de cada uno y su precio (relevamiento #47). |
+| P5 | Las coberturas y los planes que las incluyen son los de la tabla siguiente. |
+| P6 | El precio de cada plan lo calcula el sistema con las reglas del capítulo 7, para el mismo cliente, vehículo y suma. **Comparar no guarda nada** y no cambia el plan elegido. |
+
+**Coberturas por plan (P5)**
+
+| Cobertura | RC | Terceros completo | Todo riesgo |
+| --- | --- | --- | --- |
+| Responsabilidad civil (daños a terceros) | ✓ | ✓ | ✓ |
+| Robo o hurto, total y parcial | | ✓ | ✓ |
+| Incendio, total y parcial | | ✓ | ✓ |
+| Destrucción total | | ✓ | ✓ |
+| Granizo | | ✓ | ✓ |
+| Cristales | | ✓ | ✓ |
+| Daños parciales al propio vehículo | | | ✓ |
+
 
 ### 6.5. Cotización
 
@@ -247,6 +268,19 @@ Muestra, en solo lectura:
 | E8 | Al emitirse, la póliza queda **Activa** (el pago se considera realizado) y la cotización pasa a **Emitida**. |
 | E9 | Número: `POL-AAAA-NNNNNN` (año de emisión + correlativo de 6 dígitos que vuelve a 1 cada año). Ejemplo: POL-2026-000001. Es único. |
 | E10 | Cada productor ve solo las pólizas de sus cotizaciones. |
+
+---
+
+### 6.7. Documentos PDF
+
+| # | Regla |
+| --- | --- |
+| PD1 | Se puede descargar el PDF de **cualquier cotización propia** (vigente, vencida o emitida) y de **cualquier póliza propia**. |
+| PD2 | El PDF contiene los mismos datos que el detalle en pantalla (5.3 y 5.4), con el estado y el vencimiento reales del momento. |
+| PD3 | La cotización o la póliza de otro productor, o inexistente, no se puede descargar: se responde "Cotización no encontrada" o "Póliza no encontrada" (como en el detalle). |
+| PD4 | Descargar un PDF **no cambia nada**: no emite la póliza, no guarda ni modifica la cotización. El PDF no se envía por email. |
+
+El archivo se llama como el documento: `COT-2026-000001.pdf` o `POL-2026-000001.pdf`.
 
 ---
 
@@ -456,3 +490,4 @@ Una póliza con fecha de inicio futura se muestra como Activa desde su emisión.
 | 1.1 | 30/11/2026 | Adoptado como manual del proyecto. Se precisan: sesión de 8 h (5.1), listado y estado real (5.5), sin listado de pólizas (5.3), C5, S4, Q3, E5, impuestos sobre prima redondeada (7.1). Origen: relevamiento 2.1, decisiones 36 a 43 |
 | 1.2 | 30/11/2026 | S4: sin redondeo a miles (solo 2 decimales). 5.5: listado paginado de 20 en 20. E5: validación de año bisiesto. Origen: relevamiento #38, #39, #43 |
 | 1.3 | 08/12/2026 | 5.5 y sección 9: mensaje de listado sin cotizaciones, sin paginador. Origen: relevamiento #45 |
+| 1.4 | 08/12/2026 | 2 y 5.2 (bloque 3): comparación de los tres planes con coberturas y precio. 5.3 y 5.4: botón Descargar PDF. 6.4: reglas P4 a P6. Nueva 6.7: reglas PD1 a PD4. Origen: relevamiento #46 y #47 |

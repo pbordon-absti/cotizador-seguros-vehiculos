@@ -1,0 +1,428 @@
+// Motor de videos 1920x1080 con placas HTML, capturas de pantalla, voz sintetizada (edge-tts)
+// y musica de fondo opcional.
+//
+//   node build-video.mjs                 # usa proyecto.json (al lado de este archivo)
+//   node build-video.mjs otro-proyecto.json
+//
+// Requisitos: Node 18+, Python 3 con edge-tts, ffmpeg/ffprobe y Chromium de Playwright.
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const scriptDir = path.dirname(fileURLToPath(import.meta.url));
+let configPath = path.resolve(process.argv[2] ?? path.join(scriptDir, 'proyecto.json'));
+
+if (!process.argv[2] && !fs.existsSync(configPath)) {
+  const ejemplo = path.join(scriptDir, 'proyecto.ejemplo.json');
+  if (fs.existsSync(ejemplo)) {
+    console.warn('No hay proyecto.json: uso proyecto.ejemplo.json (copialo y editalo para tu proyecto).');
+    configPath = ejemplo;
+  }
+}
+
+if (!fs.existsSync(configPath)) {
+  console.error(`No encuentro el proyecto: ${configPath}`);
+  console.error('Crealo a partir de proyecto.ejemplo.json o pasá la ruta como argumento.');
+  process.exit(1);
+}
+
+const root = path.dirname(configPath);
+
+const fail = (message) => {
+  console.error(`\nERROR: ${message}\n`);
+  process.exit(1);
+};
+
+// Notepad y PowerShell escriben UTF-8 con BOM: JSON.parse lo rechaza.
+const leerJson = (file) => {
+  const texto = fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, '');
+  try {
+    return JSON.parse(texto);
+  } catch (error) {
+    return fail(`El proyecto no es JSON válido (${path.basename(file)}): ${error.message}`);
+  }
+};
+const config = leerJson(configPath);
+const work = path.join(root, '.trabajo');
+
+const escenas = Array.isArray(config.escenas) ? config.escenas : [];
+if (escenas.length === 0) fail('El proyecto no tiene escenas ("escenas": [...]).');
+
+const escapar = (value) =>
+  String(value ?? '').replace(
+    /[&<>"']/g,
+    (char) =>
+      ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char],
+  );
+
+const voz = config.voz ?? 'es-AR-ElenaNeural';
+const python = config.python ?? 'python';
+const pausa = Number(config.pausaSegundos ?? 1.4);
+const marca = {
+  nombre: config.marca?.nombre ?? 'Mi marca',
+  bajada: config.marca?.bajada ?? '',
+};
+const colores = {
+  placa: config.colores?.fondoPlaca ?? '#eef2f7',
+  fondoA: config.colores?.fondoA ?? '#08213f',
+  fondoB: config.colores?.fondoB ?? '#0b2c5a',
+  fondoC: config.colores?.fondoC ?? '#16407a',
+  acento: config.colores?.acento ?? '#b08d3f',
+  acentoClaro: config.colores?.acentoClaro ?? '#d8c08a',
+  acentoTexto: config.colores?.acentoTexto ?? '#f1dfb8',
+};
+
+/** Busca una herramienta: valor del proyecto, variable de entorno, PATH o carpeta conocida. */
+function resolverHerramienta(nombre, configurada) {
+  if (configurada) return configurada;
+  const desdeEntorno = process.env[nombre.toUpperCase()];
+  if (desdeEntorno) return desdeEntorno;
+
+  const exe = process.platform === 'win32' ? `${nombre}.exe` : nombre;
+  try {
+    execFileSync(exe, ['-version'], { stdio: 'ignore' });
+    return exe;
+  } catch {
+    // No está en el PATH: se buscan las instalaciones típicas.
+  }
+
+  const candidatos = [];
+  try {
+    for (const entrada of fs.readdirSync(path.join(os.homedir(), 'tools'))) {
+      if (entrada.toLowerCase().startsWith('ffmpeg')) {
+        candidatos.push(path.join(os.homedir(), 'tools', entrada, 'bin', exe));
+      }
+    }
+  } catch {
+    // Sin carpeta ~/tools.
+  }
+  candidatos.push(`C:/ffmpeg/bin/${exe}`, `/usr/bin/${nombre}`, `/usr/local/bin/${nombre}`);
+
+  for (const candidato of candidatos) {
+    if (fs.existsSync(candidato)) return candidato;
+  }
+  return fail(
+    `No encuentro ${nombre}. Instalá ffmpeg (winget install Gyan.FFmpeg) o poné la ruta en ` +
+      `"${nombre}" dentro de ${path.basename(configPath)}.`,
+  );
+}
+
+const ffmpeg = resolverHerramienta('ffmpeg', config.ffmpeg);
+const ffprobe = resolverHerramienta('ffprobe', config.ffprobe);
+
+const salida = path.resolve(root, config.salida ?? 'salida/video.mp4');
+const musicaConfigurada = config.musica ?? 'music.wav';
+const musica = path.resolve(root, musicaConfigurada);
+const volumenMusica = Number(config.volumenMusica ?? 0.16);
+
+fs.mkdirSync(work, { recursive: true });
+fs.mkdirSync(path.dirname(salida), { recursive: true });
+
+const normalizarEscena = (escena, index) => {
+  const narracion = escena.narracion ?? escena.narration;
+  if (!narracion || String(narracion).trim() === '') {
+    fail(`La escena ${index + 1} no tiene "narracion".`);
+  }
+  return {
+    kicker: escena.kicker ?? '',
+    titulo: escena.titulo ?? escena.title ?? '',
+    bajada: escena.bajada ?? escena.take ?? '',
+    captura: escena.captura ?? escena.image ?? null,
+    dispositivo: escena.dispositivo ?? escena.device ?? 'phone',
+    app: escena.app ?? '',
+    narracion: String(narracion),
+  };
+};
+
+const escenasNormalizadas = escenas.map(normalizarEscena);
+const img = (relative) => pathToFileURL(path.resolve(root, relative)).href;
+
+function placa(escena, index) {
+  const captura = escena.captura ? path.resolve(root, escena.captura) : null;
+  const falta = !captura || !fs.existsSync(captura);
+  const aviso = falta
+    ? `<div class="placeholder"><strong>Falta la captura</strong><span>${escapar(
+        escena.captura ?? '(sin "captura")',
+      )}</span></div>`
+    : '';
+  const contenido = escena.dispositivo === 'phone'
+    ? `<div class="phone">${falta ? aviso : `<img src="${img(escena.captura)}" alt="" />`}</div>`
+    : `<div class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">${escapar(
+        escena.app,
+      )}</span></div>${falta ? aviso : `<img src="${img(escena.captura)}" alt="" />`}</div>`;
+
+  return `<section class="slide" id="s${index}">
+  <div class="left">
+    <p class="brand">${escapar(marca.nombre)}<small>${escapar(marca.bajada)}</small></p>
+    <div class="rule"></div>
+    <p class="kicker">${escapar(escena.kicker)}</p>
+    <h1>${escapar(escena.titulo)}</h1>
+    <div class="take">${escapar(escena.bajada)}</div>
+    <div class="foot">
+      <div class="dots">${escenasNormalizadas
+        .map((_, i) => `<span class="dot ${i === index ? 'on' : ''}"></span>`)
+        .join('')}</div>
+      <span>${String(index + 1).padStart(2, '0')} / ${String(
+        escenasNormalizadas.length,
+      ).padStart(2, '0')}</span>
+    </div>
+  </div>
+  <div class="stage">${contenido}</div>
+</section>`;
+}
+
+function slidesHtml() {
+  return `<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+  .slide { width: 1920px; height: 1080px; display: grid; grid-template-columns: 820px 1fr; background: ${colores.placa}; overflow: hidden; }
+  .left { background: linear-gradient(160deg, ${colores.fondoA} 0%, ${colores.fondoB} 52%, ${colores.fondoC} 100%); color: #fff; padding: 64px 70px; position: relative; }
+  .brand { font-family: Georgia, serif; font-size: 38px; margin: 0; }
+  .brand small { display: block; font-family: 'Segoe UI', sans-serif; font-size: 10px; letter-spacing: 5px; color: #cfd9e6; margin-top: 3px; }
+  .rule { width: 120px; height: 5px; background: ${colores.acento}; margin: 30px 0; }
+  .kicker { font-size: 17px; letter-spacing: 4px; text-transform: uppercase; color: ${colores.acentoClaro}; margin: 0 0 14px; font-weight: 700; }
+  h1 { font-family: Georgia, serif; font-size: 62px; line-height: 1.1; margin: 0 0 30px; }
+  .take { position: absolute; left: 70px; right: 70px; bottom: 104px; border-left: 4px solid ${colores.acento}; padding-left: 18px; color: ${colores.acentoTexto}; font-size: 22px; line-height: 1.4; font-style: italic; }
+  .foot { position: absolute; left: 70px; right: 70px; bottom: 46px; font-size: 14px; color: #b9c7d9; border-top: 1px solid rgb(255 255 255 / 0.18); padding-top: 14px; display: flex; justify-content: space-between; align-items: center; }
+  .dots { display: flex; gap: 6px; }
+  .dot { width: 18px; height: 4px; border-radius: 2px; background: rgb(255 255 255 / 0.22); }
+  .dot.on { background: ${colores.acento}; }
+  .stage { display: flex; align-items: center; justify-content: center; padding: 48px 54px; }
+  .phone { width: 430px; height: 932px; border: 12px solid #0b1220; border-radius: 56px; overflow: hidden; background: #000; position: relative; box-shadow: 0 40px 90px rgb(8 33 63 / 0.32); }
+  .phone img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .phone::after { content: ''; position: absolute; top: 14px; left: 50%; width: 120px; height: 22px; border-radius: 999px; background: #0b1220; transform: translateX(-50%); }
+  .browser { width: 1010px; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 40px 90px rgb(8 33 63 / 0.26); }
+  .bar { height: 46px; background: #f1f4f8; border-bottom: 1px solid #e3e8ef; display: flex; align-items: center; gap: 8px; padding: 0 16px; }
+  .bar i { width: 11px; height: 11px; border-radius: 50%; display: block; }
+  .bar i:nth-child(1) { background: #ff5f57; } .bar i:nth-child(2) { background: #febc2e; } .bar i:nth-child(3) { background: #28c840; }
+  .url { margin-left: 14px; flex: 1; background: #fff; border: 1px solid #e3e8ef; border-radius: 8px; font-size: 13px; color: #5b6572; padding: 6px 12px; }
+  .browser img { width: 100%; height: 620px; object-fit: contain; background: #fff; display: block; }
+  .placeholder { width: 100%; height: 100%; min-height: 620px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: #7b8797; background: repeating-linear-gradient(45deg, #f4f7fb, #f4f7fb 18px, #eaf0f7 18px, #eaf0f7 36px); font-size: 22px; text-align: center; padding: 24px; }
+  .placeholder strong { font-family: Georgia, serif; font-size: 30px; color: #4d5b6d; }
+  .placeholder span { font-size: 16px; color: #8a94a3; }
+</style></head><body>
+${escenasNormalizadas.map(placa).join('\n')}
+</body></html>`;
+}
+
+const duracion = (file) =>
+  Number(
+    execFileSync(ffprobe, [
+      '-v',
+      'error',
+      '-show_entries',
+      'format=duration',
+      '-of',
+      'default=noprint_wrappers=1:nokey=1',
+      file,
+    ])
+      .toString()
+      .trim(),
+  );
+
+const nombre = path.basename(configPath, path.extname(configPath));
+const htmlPath = path.join(work, `placas-${nombre}.html`);
+fs.writeFileSync(htmlPath, slidesHtml(), 'utf8');
+
+// Playwright puede estar instalado en este proyecto o en una carpeta superior.
+async function abrirChromium() {
+  try {
+    return (await import('@playwright/test')).chromium;
+  } catch {
+    fail('Falta Playwright. Corré: npm install && npx playwright install chromium');
+  }
+}
+
+const chromium = await abrirChromium();
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
+await page.goto(pathToFileURL(htmlPath).href, { waitUntil: 'networkidle' });
+await page.evaluate(() => document.fonts.ready);
+
+const slides = await page.locator('.slide').all();
+for (const [index, slide] of slides.entries()) {
+  await slide.screenshot({
+    path: path.join(work, `placa-${String(index).padStart(2, '0')}.png`),
+  });
+}
+await browser.close();
+console.log(`placas: ${slides.length}`);
+
+const segmentos = [];
+const duraciones = [];
+for (const [index, escena] of escenasNormalizadas.entries()) {
+  const numero = String(index).padStart(2, '0');
+  const audio = path.join(work, `voz-${numero}.mp3`);
+  const placaPng = path.join(work, `placa-${numero}.png`);
+  const segmento = path.join(work, `segmento-${numero}.mp4`);
+
+  try {
+    execFileSync(python, [
+      '-m',
+      'edge_tts',
+      '--voice',
+      voz,
+      '--text',
+      escena.narracion,
+      '--write-media',
+      audio,
+    ]);
+  } catch {
+    fail(
+      `No se pudo generar la voz de la escena ${index + 1}. Revisá que Python tenga edge-tts ` +
+        `(python -m pip install edge-tts), que la voz "${voz}" exista ` +
+        `(python -m edge_tts --list-voices) y que haya internet.`,
+    );
+  }
+
+  const segundos = duracion(audio) + pausa;
+  duraciones.push(segundos);
+  execFileSync(ffmpeg, [
+    '-y',
+    '-v',
+    'error',
+    '-loop',
+    '1',
+    '-i',
+    placaPng,
+    '-i',
+    audio,
+    '-t',
+    segundos.toFixed(2),
+    '-filter_complex',
+    // Placa fija: el zoom lento (zoompan) tiembla por el redondeo de píxeles en los textos.
+    `[0:v]scale=1920:1080:flags=lanczos,fps=30,format=yuv420p[v];` +
+      `[1:a]adelay=700|700,apad=pad_dur=0.7[a]`,
+    '-map',
+    '[v]',
+    '-map',
+    '[a]',
+    '-c:v',
+    'libx264',
+    '-preset',
+    'medium',
+    '-crf',
+    '20',
+    '-c:a',
+    'aac',
+    '-b:a',
+    '160k',
+    '-ar',
+    '44100',
+    '-ac',
+    '2',
+    '-shortest',
+    segmento,
+  ]);
+  segmentos.push(segmento);
+  console.log(`escena ${numero}: ${segundos.toFixed(1)} s`);
+}
+
+// Une con fundidos de 0,6 s (video y audio) para que no se sienta el corte.
+const FADE = 0.6;
+let unido;
+if (segmentos.length === 1) {
+  unido = segmentos[0];
+} else {
+  const inputs = segmentos.flatMap((segmento) => ['-i', segmento]);
+  let graph = '';
+  let videoPrevio = '0:v';
+  let audioPrevio = '0:a';
+  let offset = duraciones[0] - FADE;
+  for (let index = 1; index < segmentos.length; index += 1) {
+    const videoOut = `v${index}`;
+    const audioOut = `a${index}`;
+    graph +=
+      `[${videoPrevio}][${index}:v]xfade=transition=fade:duration=${FADE}:offset=${offset.toFixed(2)}[${videoOut}];` +
+      `[${audioPrevio}][${index}:a]acrossfade=d=${FADE}:c1=tri:c2=tri[${audioOut}];`;
+    videoPrevio = videoOut;
+    audioPrevio = audioOut;
+    offset += duraciones[index] - FADE;
+  }
+  unido = path.join(work, 'narrado.mp4');
+  execFileSync(ffmpeg, [
+    '-y',
+    '-v',
+    'error',
+    ...inputs,
+    '-filter_complex',
+    graph,
+    '-map',
+    `[${videoPrevio}]`,
+    '-map',
+    `[${audioPrevio}]`,
+    '-c:v',
+    'libx264',
+    '-preset',
+    'medium',
+    '-crf',
+    '20',
+    '-c:a',
+    'aac',
+    '-b:a',
+    '180k',
+    '-ar',
+    '44100',
+    '-ac',
+    '2',
+    unido,
+  ]);
+}
+
+const total = duracion(unido);
+
+if (fs.existsSync(musica)) {
+  // Música muy abajo de la voz.
+  execFileSync(ffmpeg, [
+    '-y',
+    '-v',
+    'error',
+    '-i',
+    unido,
+    '-i',
+    musica,
+    '-filter_complex',
+    `[1:a]atrim=0:${total.toFixed(2)},volume=${volumenMusica},afade=t=in:st=0:d=2,afade=t=out:st=${(
+      total - 3
+    ).toFixed(2)}:d=3[m];` +
+      `[0:a][m]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[a]`,
+    '-map',
+    '0:v',
+    '-map',
+    '[a]',
+    '-c:v',
+    'copy',
+    '-c:a',
+    'aac',
+    '-b:a',
+    '192k',
+    '-movflags',
+    '+faststart',
+    salida,
+  ]);
+} else {
+  console.warn(
+    `Sin música: no existe ${path.relative(root, musica)}. Generala con "npm run musica" o poné ` +
+      `"musica": null en el proyecto.`,
+  );
+  execFileSync(ffmpeg, [
+    '-y',
+    '-v',
+    'error',
+    '-i',
+    unido,
+    '-c',
+    'copy',
+    '-movflags',
+    '+faststart',
+    salida,
+  ]);
+}
+
+console.log(
+  `LISTO: ${salida} - ${(fs.statSync(salida).size / 1024 / 1024).toFixed(1)} MB, ` +
+    `${total.toFixed(0)} s`,
+);

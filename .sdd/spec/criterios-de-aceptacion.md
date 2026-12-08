@@ -77,6 +77,8 @@ Entrada: `../manual-funcional/manual-funcional.md` (reglas C1…E10) · `datos-i
 | CA-CAT-14 | P2 | F-1 | `GET /catalogo/planes` | 3 planes: `RC` "RC — Responsabilidad civil", `TERCEROS_COMPLETO` "Terceros completo", `TODO_RIESGO` "Todo riesgo", cada uno con su descripción del manual 5.2 | `listsThreePlans_P2()` |
 | CA-CAT-15 | V4 | F-1 | `GET /catalogo/versiones?modeloId=3` | "Base" (id 31) y "Full" (id 32) | `listsVersionsOfModel_V4()` |
 | CA-CAT-16 | V4 | F-1 | `versiones?modeloId=999` | 404 `MODELO_NO_ENCONTRADO` | `rejectsUnknownModel()` |
+| CA-CAT-17 | P5 | F-1 | `GET /catalogo/planes` | Cada plan trae 7 coberturas, en este orden: RESPONSABILIDAD_CIVIL, ROBO_HURTO, INCENDIO, DESTRUCCION_TOTAL, GRANIZO, CRISTALES, DANOS_PARCIALES_PROPIO. `incluida`: RC solo la 1.ª; TERCEROS_COMPLETO las 6 primeras; TODO_RIESGO las 7 | `listsCoverageMatrix_P5()` |
+| CA-CAT-18 | P5 | F-1 | `GET /catalogo/planes` | Cada cobertura trae `codigo`, `nombre` y `descripcion` no vacíos | `coverageHasCodeNameAndDescription_P5()` |
 | CA-VAL-01 | S1, S3 | F-0 | `GET /valuacion?versionId=31&anio=2018` | 200; `valor0km` 18000000; `antiguedad` 8; `sugerida` 10800000.00; `minima` 8640000.00; `maxima` 12960000.00 | `computesSuggestedMinMax_S3()` |
 | CA-VAL-02 | S2 | F-0 | `versionId=11&anio=2010` (Etios Base) | `antiguedad` 16; `sugerida` 6600000.00 (piso del 30 %); `minima` 5280000.00; `maxima` 7920000.00 | `suggestedSumAppliesFloor_S2()` |
 | CA-VAL-03 | S2 | F-0 | `versionId=11&anio=2013` | `antiguedad` 13; `sugerida` 7700000.00 (`22.000.000 × 0,35`, todavía sin piso) | `floorNotAppliedYet_S2()` |
@@ -107,6 +109,11 @@ Fecha de referencia: 19/11/2026. Todos los importes en ARS.
 | CA-PRE-11 | P3 | F-0 | `calcular` con **B1** más los campos `franquicia` 5000 y `adicionales` ["granizo"] | Los campos desconocidos se ignoran: `primaMensual` 46332.00 | `priceIgnoresDeductiblesAndAddons_P3()` |
 | CA-PRE-12 | P2 | F-0 | `calcular` con **B1** cambiando solo `plan` a `RC`, y a `TODO_RIESGO` | `primaMensual` 18532.80 y 83397.60 (tasas 0,10 % y 0,45 %; mismos factores) | `allPlansWorkForAllTypes_P2()` |
 | CA-PRE-13 | V2 | F-0 | `calcular` con **B1** cambiando `anioFabricacion` a 2017, 2016 y 2015 (la suma se ajusta a la sugerida) | Se usa el año de **fabricación**: antigüedad 9, 10 y 11; `factorAntiguedad` 1.10, 1.10 y 1.20; sugerida 9900000.00, 9000000.00 y 8100000.00 | `usesManufactureYearForAge_V2()` |
+| CA-PRE-14 | P6 | F-0, F-1 | `POST /cotizaciones/comparar` con **B1** (sin `plan`) | 200. `planes` en orden RC, TERCEROS_COMPLETO, TODO_RIESGO con `primaMensual` / `impuestos` / `totalMensual`: 18532.80 / 3891.89 / 22424.69; 46332.00 / 9729.72 / 56061.72; 83397.60 / 17513.50 / 100911.10. `suma` con asegurada 10800000 | `comparesThreePlans_P6()` |
+| CA-PRE-15 | P6 | F-0, F-1 | `comparar` con **B6**, y `calcular` con **B6** para cada plan | El `primaMensual`, `impuestos` y `totalMensual` de cada plan en `comparar` es igual al de `calcular` con ese plan | `compareMatchesCalculate_P6()` |
+| CA-PRE-16 | P6 | F-0, F-1 | `comparar` con **B1**, y después `GET /cotizaciones` | No guarda nada: el listado sigue vacío y la secuencia COT sigue sin filas | `compareDoesNotSave_P6()` |
+| CA-PRE-17 | S5, P6 | F-0, F-1 | `comparar` con **B1** y `sumaAsegurada` 8639999 | 422 `SUMA_FUERA_DE_RANGO`, "La suma asegurada debe estar entre $ 8.640.000 y $ 12.960.000" | `compareRejectsSumOutsideRange_S5()` |
+| CA-PRE-18 | C1, P6 | F-0, F-1 | `comparar` con **B1** cambiando el documento a un DNI inexistente | 404 `CLIENTE_NO_ENCONTRADO` | `compareRejectsUnknownClient_C1()` |
 
 Los factores y tasas de CA-PRE-06 a CA-PRE-10 salen de la tabla `tramo_*`, `zona`, `tipo_uso` y `plan` ya cargada (no de constantes en el código).
 
@@ -215,6 +222,21 @@ Salvo que se diga otra cosa: cotización `COT-2026-000001` de Ana, guardada con 
 | CA-POL-05 | Manual 8.2 | Ídem | `GET /polizas/1` con reloj 2027-11-21 | `estado` `EXPIRED`; la fila queda en `EXPIRED` | `policyExpiresAfterEndDate_8_2()` |
 | CA-POL-06 | Manual 8.2 | Reloj 2026-11-19 | Emitir con `fechaInicio` 2026-12-10 y consultar | `estado` `ACTIVE` desde la emisión, aunque empiece en el futuro | `futureStartPolicyIsActive_8_2()` |
 
+### 9.1. Descarga en PDF
+
+Datos: cotización `COT-2026-000001` de Ana (**B1**, guardada el 2026-11-19) y la póliza `POL-2026-000001` emitida de ella (CA-EMI-01), salvo que el criterio diga otra cosa. Para leer el contenido, el test extrae el texto del PDF.
+
+| ID | Regla | Dado | Cuando | Entonces | Prueba |
+|---|---|---|---|---|---|
+| CA-PDF-01 | PD1 | La cotización 1 de Ana | `GET /cotizaciones/1/pdf` | 200; `Content-Type` `application/pdf`; `Content-Disposition` `attachment; filename="COT-2026-000001.pdf"`; el cuerpo empieza con `%PDF` | `downloadsQuotePdf_PD1()` |
+| CA-PDF-02 | PD2 | Ídem | Extrae el texto del PDF | Contiene "COT-2026-000001", "Calculada", "Lucía Fernández", "Volkswagen", "Gol", "Terceros completo", "$ 10.800.000,00", "$ 46.332,00", "$ 9.729,72", "$ 56.061,72" y los 5 conceptos del desglose | `quotePdfHasDetailData_PD2()` |
+| CA-PDF-03 | PD1, PD2 | Ídem, con reloj 2026-12-05 | `GET /cotizaciones/1/pdf` | 200; el texto contiene "Vencida" | `expiredQuotePdfShowsState_PD1()` |
+| CA-PDF-04 | PD1 | La póliza 1 | `GET /polizas/1/pdf` | 200; `application/pdf`; `filename="POL-2026-000001.pdf"` | `downloadsPolicyPdf_PD1()` |
+| CA-PDF-05 | PD2 | Ídem | Extrae el texto del PDF | Contiene "POL-2026-000001", "Activa", la fecha de inicio y la de fin, "COT-2026-000001", "$ 46.332,00", "$ 9.729,72" y "$ 56.061,72" | `policyPdfHasDetailData_PD2()` |
+| CA-PDF-06 | PD3 | Diego, con la cotización 1 y la póliza 1 de Ana | Pide ambos PDF | 404 `COTIZACION_NO_ENCONTRADA` y 404 `POLIZA_NO_ENCONTRADA`; el id 999 también da 404 | `pdfOfOthersOrMissingIs404_PD3()` |
+| CA-PDF-07 | PD3 | Sin token | Pide ambos PDF | 401 `NO_AUTENTICADO` | `pdfRequiresToken_PD3()` |
+| CA-PDF-08 | PD4 | Una cotización `CALCULATED` | Pide su PDF | Sigue `CALCULATED` y no hay póliza ni filas nuevas en `secuencia` | `pdfChangesNothing_PD4()` |
+
 ## 10. Transversales
 
 | ID | Regla | Dado | Cuando | Entonces | Prueba |
@@ -261,6 +283,14 @@ Pruebas de componente con la API simulada. Los textos son los del manual.
 | CA-FE-26 | Manual 5.4, 8.2 | Detalle de póliza | Abre `/polizas/1` (la API devuelve la póliza de CA-EMI-01) | Muestra número "POL-2026-000001", estado "Activa", inicio 20/11/2026, fin 20/11/2027, cotización de origen "COT-2026-000001" con enlace, cliente, vehículo, plan, suma, prima "$ 46.332,00", impuestos "$ 9.729,72" y total "$ 56.061,72"; todo en solo lectura | `FE: showsPolicyDetail_5_4` |
 | CA-FE-27 | Manual 5.3 | Detalle de cotización | Abre `/cotizaciones/1` (la API devuelve la cotización de CA-COT-24) | Muestra número, estado, fecha de creación 19/11/2026, vencimiento 04/12/2026, cliente, vehículo, plan, suma y el desglose completo con cada factor; todo en solo lectura | `FE: showsQuoteDetail_5_3` |
 | CA-FE-28 | Manual 5.5, 9 | La API devuelve `contenido` vacío y `totalElementos` 0 | Abre Mis cotizaciones | Muestra "Todavía no tenés cotizaciones"; no muestra tabla ni paginador; el botón **Nueva cotización** sigue visible | `FE: showsEmptyListMessage_5_5` |
+| CA-FE-29 | P4, P5 | La API de planes devuelve la matriz de CA-CAT-17 | Abre el bloque 3 | Muestra 3 columnas (RC, Terceros completo, Todo riesgo) y 7 filas de coberturas, con ✓ o ✗ según la matriz | `FE: showsPlanComparisonTable_P4` |
+| CA-FE-30 | P6 | Cliente, vehículo (**B1**) y suma completos; la API devuelve el resultado de CA-PRE-14 | Termina de completar el formulario | Pide `POST /cotizaciones/comparar` y muestra "$ 22.424,69", "$ 56.061,72" y "$ 100.911,10" de total mensual, uno por plan | `FE: showsPricePerPlan_P6` |
+| CA-FE-31 | P6 | Falta un dato (por ejemplo la patente) | Mira la tabla | Muestra las coberturas, no muestra precios y no pide `comparar` | `FE: noPricesUntilComplete_P6` |
+| CA-FE-32 | P6 | Precios mostrados | Cambia la suma a otro valor válido | Vuelve a pedir `comparar` con la nueva suma y actualiza los precios | `FE: repricesWhenSumChanges_P6` |
+| CA-FE-33 | P1 | Tabla con precios | Elige Todo riesgo y pulsa **Cotizar** | Queda marcado solo ese plan y `calcular` se pide con `plan` TODO_RIESGO | `FE: selectsSinglePlan_P1` |
+| CA-FE-34 | PD1 | Detalle de la cotización 1 (cualquier estado) | Pulsa **Descargar PDF** | Pide `GET /cotizaciones/1/pdf` con el token y descarga el archivo; el botón está habilitado también si está vencida o emitida | `FE: downloadsQuotePdf_PD1` |
+| CA-FE-35 | PD1 | Detalle de la póliza 1 | Pulsa **Descargar PDF** | Pide `GET /polizas/1/pdf` con el token y descarga el archivo | `FE: downloadsPolicyPdf_PD1` |
+| CA-FE-36 | PD3 | La API responde 404 `COTIZACION_NO_ENCONTRADA` al pedir el PDF | Pulsa **Descargar PDF** | Muestra el mensaje de la API sin reescribirlo | `FE: showsPdfErrorAsIs_PD3` |
 
 ## 12. Datos iniciales
 
@@ -300,9 +330,16 @@ Generada a partir de las columnas **Regla** de este archivo. Toda regla del manu
 | S4 | CA-VAL-06, CA-PRE-03 |
 | S5 | CA-VAL-26, CA-VAL-27, CA-VAL-28, CA-FE-10, CA-FE-11 |
 | S6 | CA-VAL-08, CA-VAL-29 |
-| P1 | CA-VAL-30, CA-VAL-31 |
-| P2 | CA-CAT-14, CA-PRE-12 |
+| P1 | CA-VAL-30, CA-VAL-31, CA-FE-33 |
+| P2 | CA-CAT-14, CA-PRE-12, CA-PRE-15 |
 | P3 | CA-PRE-11 |
+| P4 | CA-FE-29 |
+| P5 | CA-CAT-17, CA-CAT-18, CA-FE-29 |
+| P6 | CA-PRE-14, CA-PRE-15, CA-PRE-16, CA-PRE-17, CA-PRE-18, CA-FE-30, CA-FE-31, CA-FE-32 |
+| PD1 | CA-PDF-01, CA-PDF-03, CA-PDF-04, CA-FE-34, CA-FE-35 |
+| PD2 | CA-PDF-02, CA-PDF-03, CA-PDF-05 |
+| PD3 | CA-PDF-06, CA-PDF-07, CA-FE-36 |
+| PD4 | CA-PDF-08 |
 | Q1 | CA-COT-01, CA-COT-06, CA-COT-07 |
 | Q2 | CA-COT-08 |
 | Q3 | CA-COT-09, CA-COT-10, CA-COT-11 |

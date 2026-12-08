@@ -126,6 +126,19 @@ public class CatalogoRepository {
     public List<PlanCobertura> planes() {
         return jdbc.sql("SELECT codigo, nombre, descripcion FROM plan")
             .query((rs, i) -> new PlanCobertura(rs.getString("codigo"), rs.getString("nombre"),
-                rs.getString("descripcion"))).list();
+                rs.getString("descripcion"), coberturasDe(rs.getString("codigo")))).list();
+    }
+
+    /** P5: las 7 coberturas en orden; incluida = existe fila en plan_cobertura. */
+    private List<PlanCobertura.CoberturaPlan> coberturasDe(String planCodigo) {
+        return jdbc.sql("""
+                SELECT c.codigo, c.nombre, c.descripcion,
+                       EXISTS (SELECT 1 FROM plan_cobertura pc
+                               WHERE pc.plan_codigo = :plan AND pc.cobertura_codigo = c.codigo) AS incluida
+                FROM cobertura c ORDER BY c.orden
+                """)
+            .param("plan", planCodigo)
+            .query((rs, i) -> new PlanCobertura.CoberturaPlan(rs.getString("codigo"), rs.getString("nombre"),
+                rs.getString("descripcion"), rs.getBoolean("incluida"))).list();
     }
 }

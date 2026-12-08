@@ -17,14 +17,17 @@ Base `/api`. JSON UTF-8. Salvo `POST /auth/login`, todo exige `Authorization: Be
 | `GET /catalogo/modelos?tipo=&anio=&marcaId=` | Modelos con `disponible_desde ≤ anio` | 200 lista | 400 |
 | `GET /catalogo/versiones?modeloId=` | Versiones del modelo | 200 lista | 404 `MODELO_NO_ENCONTRADO` |
 | `GET /catalogo/usos?tipo=` | Usos permitidos del tipo (V5) | 200 lista | 400 |
-| `GET /catalogo/planes` | Planes con descripción | 200 lista | — |
+| `GET /catalogo/planes` | Planes con descripción y coberturas (P5) | 200 lista | — |
 | `GET /valuacion?versionId=&anio=` | Sugerido, mínimo, máximo (S1–S4) | 200 | 400, 404 `VERSION_NO_ENCONTRADA`, 422 `SIN_VALUACION` |
 | `POST /cotizaciones/calcular` | Valida y calcula. **No guarda** | 200 desglose | 400, 404, 422 |
+| `POST /cotizaciones/comparar` | Calcula los tres planes para los mismos datos (P6). **No guarda** | 200 tres precios | 400, 404, 422 |
 | `POST /cotizaciones` | Valida, recalcula y guarda (Q1, Q2) | 201 cotización | 400, 404, 422 |
 | `GET /cotizaciones?page=&size=` | Listado **paginado** del productor, más reciente primero; estado real (Relev. #43) | 200 página | 400 `PARAMETRO_INVALIDO` |
 | `GET /cotizaciones/{id}` | Detalle; aplica vencimiento | 200 | 404 `COTIZACION_NO_ENCONTRADA` |
+| `GET /cotizaciones/{id}/pdf` | PDF del detalle (PD1, PD2) | 200 `application/pdf` | 404 `COTIZACION_NO_ENCONTRADA` |
 | `POST /cotizaciones/{id}/poliza` | Emite póliza | 201 póliza | 400, 404, 409, 422 |
 | `GET /polizas/{id}` | Detalle; aplica vencimiento | 200 | 404 `POLIZA_NO_ENCONTRADA` |
+| `GET /polizas/{id}/pdf` | PDF del detalle (PD1, PD2) | 200 `application/pdf` | 404 `POLIZA_NO_ENCONTRADA` |
 
 No existe listado de pólizas (Relev. #41), ni ruta que modifique clientes, catálogos o cotizaciones (C6, Q4). Cualquier otra ruta responde 404.
 
@@ -105,6 +108,21 @@ Los catálogos y demás listas **no** se paginan (Relev. #43).
 ```
 Mensaje de pantalla: "Póliza [número] emitida correctamente".
 
+**`POST /cotizaciones/comparar`** — cuerpo idéntico al de `calcular` **sin `plan`** (si llega, se ignora). Respuesta 200:
+```json
+{ "suma": { "asegurada": 10800000, "sugerida": 10800000, "minima": 8640000, "maxima": 12960000 },
+  "planes": [
+    { "plan": { "codigo": "RC", "nombre": "RC — Responsabilidad civil" },
+      "primaMensual": 18532.80, "impuestos": 3891.89, "totalMensual": 22424.69 },
+    { "plan": { "codigo": "TERCEROS_COMPLETO", "nombre": "Terceros completo" },
+      "primaMensual": 46332.00, "impuestos": 9729.72, "totalMensual": 56061.72 },
+    { "plan": { "codigo": "TODO_RIESGO", "nombre": "Todo riesgo" },
+      "primaMensual": 83397.60, "impuestos": 17513.50, "totalMensual": 100911.10 } ] }
+```
+Los planes van siempre en ese orden. Los importes son los que daría `calcular` con cada plan (mismas funciones, mismo redondeo).
+
+**`GET /cotizaciones/{id}/pdf` y `GET /polizas/{id}/pdf`** — respuesta 200 con `Content-Type: application/pdf` y `Content-Disposition: attachment; filename="COT-2026-000001.pdf"` (o `POL-2026-000001.pdf`). El cuerpo es el PDF. Los errores usan el formato JSON de la sección 3.
+
 ### Contratos del catálogo (respuestas 200)
 
 | Ruta | Respuesta |
@@ -113,7 +131,7 @@ Mensaje de pantalla: "Póliza [número] emitida correctamente".
 | `GET /catalogo/modelos` | `[ { "id": 3, "nombre": "Gol" } ]` |
 | `GET /catalogo/versiones` | `[ { "id": 31, "nombre": "Base" }, { "id": 32, "nombre": "Full" } ]` |
 | `GET /catalogo/usos` | `[ { "codigo": "PARTICULAR", "nombre": "Particular" } ]` |
-| `GET /catalogo/planes` | `[ { "codigo": "RC", "nombre": "RC — Responsabilidad civil", "descripcion": "Daños a terceros" } ]` |
+| `GET /catalogo/planes` | `[ { "codigo": "RC", "nombre": "RC — Responsabilidad civil", "descripcion": "Daños a terceros", "coberturas": [ { "codigo": "RESPONSABILIDAD_CIVIL", "nombre": "Responsabilidad civil", "descripcion": "Daños físicos o materiales causados a terceros.", "incluida": true }, { "codigo": "ROBO_HURTO", "nombre": "Robo o hurto, total y parcial", "descripcion": "…", "incluida": false } ] } ]` Todos los planes traen las 7 coberturas, en el orden de `datos-iniciales.md` 4.1. |
 
 Las listas van ordenadas por `id` (marcas, modelos, versiones) o en el orden del manual (usos, planes). No se paginan (Relev. #43).
 

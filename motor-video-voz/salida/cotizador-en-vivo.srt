@@ -1,0 +1,111 @@
+1
+00:00:00,700 --> 00:00:02,572
+Hola.
+
+2
+00:00:03,022 --> 00:00:09,478
+En este video te muestro, en vivo, cómo se usa el cotizador de seguros de vehículos.
+
+3
+00:00:09,928 --> 00:00:16,120
+Vamos a ingresar, cotizar un auto, guardar la cotización y emitir la póliza.
+
+4
+00:00:16,570 --> 00:00:19,018
+Todo en pocos minutos.
+
+5
+00:00:21,377 --> 00:00:26,225
+Para empezar, entramos con el correo y la contraseña del productor.
+
+6
+00:00:26,893 --> 00:00:31,045
+Tocamos Ingresar, y llegamos a Mis cotizaciones.
+
+7
+00:00:31,498 --> 00:00:41,746
+Acá aparecen todas las cotizaciones del productor, de la más reciente a la más antigua. Como todavía no hay ninguna, la pantalla nos lo avisa.
+
+8
+00:00:42,210 --> 00:00:46,314
+Para empezar una nueva, tocamos Nueva cotización.
+
+9
+00:00:46,779 --> 00:00:53,259
+Primero, el cliente. Elegimos el tipo de documento y escribimos el número.
+
+10
+00:00:53,712 --> 00:01:03,360
+Al buscar, el sistema trae sus datos: nombre, fecha de nacimiento, edad y provincia. Todo en solo lectura.
+
+11
+00:01:03,816 --> 00:01:13,368
+Ahora el vehículo. Elegimos el tipo, el año, la marca y el modelo. Cada opción filtra la siguiente.
+
+12
+00:01:13,824 --> 00:01:18,432
+Después, la versión, el uso del auto y la patente.
+
+13
+00:01:19,679 --> 00:01:25,823
+En el tercer bloque elegimos el plan. Por ejemplo, Terceros completo.
+
+14
+00:01:26,273 --> 00:01:36,953
+El sistema calcula la suma asegurada sugerida y nos muestra el rango permitido, de ocho millones seiscientos cuarenta mil a doce millones novecientos sesenta mil pesos.
+
+15
+00:01:37,411 --> 00:01:40,915
+Con todo completo, tocamos Cotizar.
+
+16
+00:01:41,369 --> 00:01:47,153
+Y acá está el resultado: el desglose con cada factor que influyó en el precio.
+
+17
+00:01:47,607 --> 00:01:59,679
+La prima mensual es de $ 46.332,00. Con impuestos, el total mensual es de $ 56.061,72.
+
+18
+00:02:00,139 --> 00:02:04,579
+Si el cliente está de acuerdo, guardamos la cotización.
+
+19
+00:02:07,740 --> 00:02:15,372
+El sistema le asigna un número y nos avisa que quedó guardada. La cotización vale quince días.
+
+20
+00:02:15,830 --> 00:02:20,486
+Desde el detalle de la cotización, tocamos Emitir póliza.
+
+21
+00:02:20,937 --> 00:02:28,353
+Elegimos la fecha de inicio. Por defecto es hoy, y puede ser hasta dentro de treinta días.
+
+22
+00:02:28,811 --> 00:02:32,507
+Confirmamos, y la póliza queda emitida.
+
+23
+00:02:35,734 --> 00:02:42,022
+Acá está la póliza, con su número, el estado Activa, y la vigencia de un año.
+
+24
+00:02:42,483 --> 00:02:49,371
+También vemos la cotización de origen, el cliente, el vehículo, el plan y los importes.
+
+25
+00:02:49,827 --> 00:02:55,563
+Si volvemos a Mis cotizaciones, la cotización ya figura como emitida.
+
+26
+00:02:57,329 --> 00:02:59,417
+Y eso es todo.
+
+27
+00:02:59,867 --> 00:03:06,323
+Del primer dato del cliente a la póliza emitida, en un solo flujo y en pocos minutos.
+
+28
+00:03:06,773 --> 00:03:08,933
+Gracias por mirar.
