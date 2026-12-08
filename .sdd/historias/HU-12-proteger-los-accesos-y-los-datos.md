@@ -2,7 +2,7 @@
 
 **Reglas del manual que cubre:** Q5, E10, C6, Manual 9
 **Tipo:** Backend
-**Estado:** borrador
+**Estado:** parcial (etapa 3): CA-SEG-01, 03 y 06 se completan en las etapas 4 a 8
 **Ejemplo / referencia de prueba:** CA-SEG-01
 
 ## Objetivo

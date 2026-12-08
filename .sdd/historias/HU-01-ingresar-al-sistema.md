@@ -2,7 +2,7 @@
 
 **Reglas del manual que cubre:** Manual 5.1, 9
 **Tipo:** Backend
-**Estado:** borrador
+**Estado:** implementada (etapa 3)
 **Ejemplo / referencia de prueba:** CA-AUT-01 (Ana: ana.torres@aseguradora.test / `Demo2026!`)
 
 ## Objetivo

@@ -2,7 +2,7 @@
 
 Lista única de preguntas. Es la **fuente de verdad**: los demás documentos solo las referencian por código (PEN-xx).
 
-**Resumen (07/12/2026):** 0 abiertas · 40 cerradas (40 en total). PEN-37 a PEN-40 se cerraron al descartar Allianz (DEC-039). 27 se cerraron con el material de referencia adoptado; 9 con decisiones del equipo **a confirmar con el cliente** (marcadas ◆).
+**Resumen (07/12/2026):** 4 abiertas · 40 cerradas (44 en total). PEN-37 a PEN-40 se cerraron al descartar Allianz (DEC-039). 27 se cerraron con el material de referencia adoptado; 9 con decisiones del equipo **a confirmar con el cliente** (marcadas ◆).
 
 ## Cómo se usa
 
@@ -64,6 +64,10 @@ Sin cerrar con el cliente (◆): si decide distinto, se cambia en el relevamient
 | PEN-40 | La semilla de Allianz traerá miles de modelos 2010–2026, pero la SPEC fija 12 marcas, 24 modelos y 48 versiones (Base/Full) con ids fijos que usan los criterios CA-CAT/CA-DAT/CA-VAL. ¿Cómo convive? (por ejemplo: la semilla completa se carga como catálogo adicional y el conjunto fijo se mantiene para los tests, o se reemplaza el conjunto fijo) | Cerrado | Descartada: se deja de usar Allianz (DEC-039) |
 | PEN-41 | Scripts de `.claude/` que fallan en Windows: (a) `correr_todos_los_tests.py` y `hooks/verificar_codigo.py` usan `mvnw.cmd`, que no se resuelve con `NoDefaultCurrentDirectoryInExePath=1` (hace falta `.\mvnw.cmd`); (b) `detener_puertos.py` usa `netstat -p TCP` y no ve procesos en IPv6 como `ng serve` (`[::1]:4200`). ¿Se corrigen? | Cerrado | Se corrigen (DEC-045) |
 | PEN-42 | Plantilla `API_URL` del frontend: `scripts/generar-env.mjs` busca `frontend/.env` o `frontend/.env.example`, y ninguno existe (la plantilla de la raíz no tiene `API_URL`). ¿Se crea `frontend/.env.example` o se agrega `API_URL` a la plantilla de la raíz? Además: ¿`src/environments/environment.ts` generado se versiona o se ignora? | Cerrado | `frontend/.env.example` (ya existía) y `environment.ts` versionado (DEC-045) |
+| PEN-43 | ¿Qué código y qué mensaje se usan para el 404 de ruta inexistente (CA-SEG-07)? Hoy el código usa `RUTA_NO_ENCONTRADA` / "Recurso no encontrado" (DEC-049 a). Además falta definir si los errores no previstos (500, 415) también usan el formato `{codigo, mensaje, campo}` | Abierto | — |
+| PEN-44 | Una ruta inexistente sin token, ¿responde 401 (hoy) o 404? Un verbo no previsto (405), ¿se convierte en 404 (hoy) o responde 405? Si se acepta lo actual, aclararlo en CA-SEG-07 y `api.md` (DEC-049 b, c) | Abierto | — |
+| PEN-45 | `/actuator/health` devuelve `{"status":"UP","groups":["liveness","readiness"]}` y CA-SEG-04 dice `{"status":"UP"}`. ¿Se ajusta el criterio para tolerar `groups` o se quitan los grupos de la respuesta? (DEC-049 d) | Abierto | — |
+| PEN-46 | Texto que muestra el login cuando no hay respuesta del servidor: hoy "No se pudo conectar con el servidor", que no está en el manual sección 9. ¿Se aprueba ese texto u otro? (DEC-049 e) | Abierto | — |
 
 ---
 

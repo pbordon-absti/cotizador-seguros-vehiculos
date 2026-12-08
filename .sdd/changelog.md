@@ -8,6 +8,15 @@ Control: toda entrada responde a una instrucción del usuario, que tiene control
 
 ---
 
+## 2026-12-07 — Etapa 3: ingreso y seguridad (`login-and-security`, HU-01, HU-12, HU-13)
+- **Backend:** `POST /api/auth/login` con JWT HS256 de 8 horas (`SESION_HORAS` de la tabla `parametro`, reloj inyectado), BCrypt y mismo mensaje ante usuario inexistente o clave incorrecta; filtro Bearer con 401 `NO_AUTENTICADO`; CORS solo del origen configurado; 404 JSON; manejador de errores `{codigo, mensaje, campo}`; la aplicación no arranca si `JWT_SECRET` tiene menos de 32 caracteres. Nueva dependencia: `spring-boot-starter-oauth2-resource-server`. En `application.properties` se fija en INFO el log de `org.springframework.jdbc.core` y `org.postgresql` (a TRACE imprimían el email como parámetro SQL).
+- **Tests backend (25 en verde):** CA-AUT-01…07, CA-SEG-02, 04, 05 y 07 completos; CA-SEG-01 y CA-SEG-03 parciales; `rejectsLoginWithoutEmailOrPassword` (400 `CAMPO_OBLIGATORIO`). ArchUnit ampliado: `web` no habla con `repository`, capas internas no dependen de las externas, y la regla del reloj cubre `OffsetDateTime`, `ZonedDateTime` y `System.currentTimeMillis`. Soporte de prueba en `testsupport/`.
+- **Frontend (10 tests en verde):** pantalla `/login`, sesión en `sessionStorage`, interceptor Bearer, guard de rutas, redirección a `/login` ante 401 `NO_AUTENTICADO`, pantalla provisional `/cotizaciones`. CA-FE-01, 02 y 25. Los campos vacíos muestran "Completá este campo" (texto del catálogo de errores).
+- `.env.example`: `JWT_SECRET` de ejemplo alargado a más de 32 caracteres. El `.env` real del usuario tiene un valor de 22 caracteres y hay que alargarlo a mano.
+- Historias HU-01, HU-12 (parcial) y HU-13: estado actualizado; P-1 resuelta.
+- Archivos: `backend/pom.xml`, `backend/src/main/java/.../{auth,common}/`, `backend/src/test/java/.../{auth,testsupport}/`, `application.properties`, `frontend/src/app/{core/auth,features/login,features/cotizaciones}`, `app.config.ts`, `app.routes.ts`, `.env.example`.
+- Decisiones: DEC-048 (vigente) y DEC-049 (propuesta, preguntas PEN-43 a PEN-46).
+
 ## 2026-12-07 — Etapa 2: datos iniciales (`initial-data`, HU-11)
 - Se reemplaza `V1__baseline.sql` por `V1__esquema.sql` (13 tablas precargadas + `cotizacion`, `poliza`, `secuencia`, índice). Nuevas `V2__catalogo.sql` (zonas, ubicaciones, usos, planes, tramos, parámetros, 12 marcas, 24 modelos, 48 versiones) y `V3__datos_demo.sql` (2 productores con hash BCrypt, 6 clientes). Nuevo `DatosInicialesTest` con los 7 tests CA-DAT-01…07. Estado de HU-11: implementada. Verificado: 11 tests de backend y frontend en verde; arranque real con `/actuator/health` 200, Flyway 1-3 aplicadas y conteos correctos en PostgreSQL. (DEC-046, DEC-047)
 

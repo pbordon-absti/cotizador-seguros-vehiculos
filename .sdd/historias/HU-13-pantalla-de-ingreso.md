@@ -2,7 +2,7 @@
 
 **Reglas del manual que cubre:** Manual 5.1, 9
 **Tipo:** Frontend
-**Estado:** borrador
+**Estado:** implementada (etapa 3)
 **Ejemplo / referencia de prueba:** CA-FE-01
 
 ## Objetivo
@@ -28,7 +28,7 @@ Construir la pantalla `/login` donde el productor ingresa con email y contraseñ
 - 401 `NO_AUTENTICADO` en cualquier pantalla: vuelve a `/login`
 
 ## Consideraciones
-- **P-1 (pregunta abierta):** la SPEC no define dónde guarda el navegador el token (memoria, `sessionStorage` o `localStorage`). Hay que decidirlo con el usuario antes de implementar.
+- **P-1 (pregunta abierta):** la SPEC no define dónde guarda el navegador el token (memoria, `sessionStorage` o `localStorage`). **Resuelta (DEC-048):** `sessionStorage`.
 - Todas las rutas salvo `/login` exigen sesión (D-19).
 - Los mensajes de error son los de la API, sin reescribirlos.
 
