@@ -1,0 +1,1 @@
+- [Patrones de revisión](patrones_revision.md) — errores recurrentes: tests sin tabla, redondeo de entradas, asserts débiles

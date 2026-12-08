@@ -8,6 +8,21 @@ Control: toda entrada responde a una instrucción del usuario, que tiene control
 
 ---
 
+## 2026-12-08 — Etapa 7 (ajuste): suma asegurada con máximo 2 decimales (PEN-53)
+- **Backend:** `CalculoService` rechaza `sumaAsegurada` con más de 2 decimales (400 `PARAMETRO_INVALIDO`, `campo` "sumaAsegurada") y ya no la redondea antes de validar el rango ni de calcular (DEC-060).
+- **Tests backend (128 en verde en total; frontend en verde):** `rejectsInsuredSumWithMoreThanTwoDecimals_DEC060` y `acceptsInsuredSumWithTwoDecimals_DEC060` en `CalculoApiTest` (sin código CA: la SPEC no define aún el criterio). La SPEC no se modificó; falta bajar la regla a `api.md` y a los criterios CA-VAL (PEN-53, *Respondido*).
+- Archivos: `backend/src/main/java/.../cotizacion/service/CalculoService.java`, `backend/src/test/java/.../cotizacion/CalculoApiTest.java`, `.sdd/decisiones.md`, `.sdd/pendientes.md`.
+- Decisiones: DEC-060 (vigente). Pregunta: PEN-53.
+
+## 2026-12-08 — Etapa 7: cálculo del precio (`price-calculation`, HU-05)
+- **Backend:** `POST /api/cotizaciones/calcular` (valida con el orden D-12, calcula la prima con desglose y no guarda nada). `pricing/CalculadoraPrima` (función pura: `round2` HALF_UP, factor por tramo, fórmula `backend.md` 4.3) con `Tramo`, `LineaDesglose` y `Prima`; `cotizacion/service/CalculoService`, `CotizacionController`, `CalculoRequest`, `CalculoResponse`, `PedidoCotizacion`, `ResultadoCalculo`; `catalogo` con consultas de versión con detalle, uso permitido, factores de uso y zona, plan y tramos (`VersionDetalle`, `PlanTarifa`); `ValuacionService.valuar(valor0km, antiguedad)` reutilizable; `ClienteResponse.de(...)` compartido con `GET /clientes`. Factores y tasas desde las tablas; `IMPUESTO_PCT` y `EDAD_MINIMA` desde `parametro`.
+- **Tests backend (126 en verde en total; frontend sin cambios, en verde):** `CalculoApiTest` (34: CA-PRE-01…04, 11…13 y CA-VAL-11…36 con el nombre exacto de la SPEC, más `rejectsCalculateWithoutToken`), `CalculadoraPrimaTest` (CA-PRE-05…07), `TarifasCatalogoTest` (CA-PRE-08…10 y dos de integración que prueban los tramos de edad y antigüedad de la tabla, CA-PRE-06/07). `ArchitectureTest` sigue en verde.
+- **Arranque real verificado:** backend arriba; `curl` a `calcular` con B1 (200, prima 46332.00, total 56061.72), suma fuera de rango (422 con el mensaje del manual) y sin token (401) coincide con `api.md`. Se detuvo con `detener_puertos.py`. HU-05 pasa a *implementada (etapa 7)*.
+- **Revisión (`revisor-spec`):** sin bloqueantes; los 13 CA-PRE y CA-VAL-11…36 tienen test. Corregido: CA-PRE-06/07 no probaban la tabla (se agregaron los dos tests de integración). Para decidir: PEN-53 (redondeo previo de `sumaAsegurada`) y PEN-54 (`factorEdad` de empresa fijo). Menores sin cambios: asserts de CA-VAL-34/35 sin mensaje ni `campo`, `trim()` en patente y códigos, código inalcanzable en `buscarCliente`.
+- **Pendiente de la etapa 8:** la aserción de CA-PRE-04 por `GET /cotizaciones` y las validaciones también sobre `guardar` (DEC-057). La SPEC no se modificó.
+- Archivos: `backend/src/main/java/.../{pricing,cotizacion,catalogo,cliente}/`, `backend/src/test/java/.../{pricing,cotizacion,catalogo}/`, `.sdd/historias/HU-05-*.md`, `.sdd/decisiones.md`, `.sdd/pendientes.md`.
+- Decisiones: DEC-057 (vigente), DEC-058 y DEC-059 (propuestas). Preguntas: PEN-51, PEN-52, PEN-53, PEN-54.
+
 ## 2026-12-08 — Etapa 6: valuación (`valuation`, HU-04)
 - **Backend:** `GET /api/valuacion?versionId=&anio=` → `{valor0km, antiguedad, sugerida, minima, maxima}` (2 decimales, sin redondeo a miles). `pricing/Valuador` (función pura) y `Valuacion`; `cotizacion/ValuacionService` y `ValuacionController` (DEC-054); `CatalogoService/Repository.versionValuable`, `VersionValuable`; `ParametroRepository.getDecimal`. Parámetros `DEPRECIACION_ANUAL`, `PISO_VALUACION`, `SUMA_MIN_PCT`, `SUMA_MAX_PCT` y `ANIO_MINIMO` desde la tabla `parametro`; año actual del `Clock`. Errores: 400 `PARAMETRO_INVALIDO`, 404 `VERSION_NO_ENCONTRADA`, 422 `SIN_VALUACION`, 401.
 - **Tests backend (83 en verde en total; frontend sin cambios, en verde):** `ValuacionApiTest` con CA-VAL-01…10 con el nombre exacto de la SPEC y dos extra (`rejectsInvalidYearAndVersionParams`, `rejectsValuationWithoutToken`); `ValuadorTest` (6 unitarios).

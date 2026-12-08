@@ -6,6 +6,10 @@ import ar.com.segurosargentinos.cotizador.catalogo.domain.Uso;
 import ar.com.segurosargentinos.cotizador.catalogo.repository.CatalogoRepository;
 import ar.com.segurosargentinos.cotizador.common.ApiException;
 import ar.com.segurosargentinos.cotizador.common.ParametroRepository;
+import ar.com.segurosargentinos.cotizador.catalogo.domain.PlanTarifa;
+import ar.com.segurosargentinos.cotizador.catalogo.domain.VersionDetalle;
+import ar.com.segurosargentinos.cotizador.pricing.Tramo;
+import java.math.BigDecimal;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.util.Comparator;
@@ -55,6 +59,41 @@ public class CatalogoService {
     public java.util.Optional<ar.com.segurosargentinos.cotizador.catalogo.domain.VersionValuable> versionValuable(
             long versionId) {
         return repo.versionValuable(versionId);
+    }
+
+    /** V1: tipo de vehiculo conocido. */
+    public boolean esTipoValido(String tipo) {
+        return tipo != null && TIPOS.contains(tipo);
+    }
+
+    public java.util.Optional<VersionDetalle> versionDetalle(long versionId) {
+        return repo.versionDetalle(versionId);
+    }
+
+    /** V5: el uso esta permitido para el tipo (un uso desconocido tampoco lo esta). */
+    public boolean usoPermitido(String tipo, String uso) {
+        return repo.usoPermitido(tipo, uso);
+    }
+
+    public java.util.Optional<BigDecimal> factorUso(String uso) {
+        return repo.factorUso(uso);
+    }
+
+    /** C7: la zona de un cliente siempre existe (clave foranea); si no, es un error interno. */
+    public BigDecimal factorZona(String zona) {
+        return repo.factorZona(zona).orElseThrow(() -> new IllegalStateException("Zona sin factor: " + zona));
+    }
+
+    public java.util.Optional<PlanTarifa> plan(String codigo) {
+        return repo.plan(codigo);
+    }
+
+    public List<Tramo> tramosAntiguedad() {
+        return repo.tramosAntiguedad();
+    }
+
+    public List<Tramo> tramosEdad() {
+        return repo.tramosEdad();
     }
 
     public List<Uso> usos(String tipo) {

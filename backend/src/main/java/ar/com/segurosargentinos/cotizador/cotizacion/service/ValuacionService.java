@@ -44,7 +44,12 @@ public class ValuacionService {
             throw new ApiException(HttpStatus.UNPROCESSABLE_ENTITY, "SIN_VALUACION",
                 "No hay valuación disponible para este vehículo", null);
         }
-        return Valuador.valuar(version.valor0km(), actual - anio,
+        return valuar(version.valor0km(), actual - anio);
+    }
+
+    /** S2 a S4 con los parametros de negocio de la tabla parametro (sirve tambien a calcular y guardar). */
+    public Valuacion valuar(java.math.BigDecimal valor0km, int antiguedad) {
+        return Valuador.valuar(valor0km, antiguedad,
             parametros.getDecimal("DEPRECIACION_ANUAL"), parametros.getDecimal("PISO_VALUACION"),
             parametros.getDecimal("SUMA_MIN_PCT"), parametros.getDecimal("SUMA_MAX_PCT"));
     }

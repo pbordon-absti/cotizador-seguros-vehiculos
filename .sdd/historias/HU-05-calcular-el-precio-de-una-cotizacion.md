@@ -2,7 +2,7 @@
 
 **Reglas del manual que cubre:** C1, C5, V1, V2, V3, V4, V5, V6, V7, S5, P1, P3, Manual 7
 **Tipo:** Backend
-**Estado:** borrador
+**Estado:** implementada (etapa 7)
 **Ejemplo / referencia de prueba:** CA-PRE-01 (Caso 1: prima 46.332,00; total 56.061,72)
 
 ## Objetivo
