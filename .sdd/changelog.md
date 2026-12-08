@@ -8,6 +8,11 @@ Control: toda entrada responde a una instrucción del usuario, que tiene control
 
 ---
 
+## 2026-12-08 — Etapa 11: pdf-documents (HU-22, HU-23; DEC-082, PEN-63)
+- Backend: `GET /api/cotizaciones/{id}/pdf` y `GET /api/polizas/{id}/pdf` (OpenPDF 3.0.7). Nuevos `documento/GeneradorPdf`, `documento/service/DocumentoService`, `common/PdfRespuesta`; cambios en `CotizacionController`, `PolizaController`, `ArchitectureTest`, `pom.xml`. Tests: `PdfApiTest` (CA-PDF-01 a 08).
+- Frontend: botón Descargar PDF en el detalle de cotización y de póliza (`detalle.ts`, `poliza.ts`), `descargarPdf` en `cotizacion.service.ts` y `poliza.service.ts`, nuevo `shared/descarga.ts`, `auth.interceptor.ts` (errores Blob), specs (CA-FE-34 a 36).
+- HU-22 y HU-23 pasan a *implementada (etapa 11)* (`historias/`). PEN-63 abierto: `readOnly` de D-27.
+
 ## 2026-12-08 — Aprobación de DEC-080 y V4 en la SPEC (DEC-080, DEC-081)
 - DEC-080 pasa a *Vigente* por aprobación del usuario. `spec/modelo-de-datos.md` suma `V4__coberturas.sql` a la lista de migraciones; PEN-62 resuelto.
 

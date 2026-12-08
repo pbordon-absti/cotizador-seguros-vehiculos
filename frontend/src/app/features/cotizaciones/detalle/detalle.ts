@@ -8,6 +8,7 @@ import { NxHeadlineModule } from '@allianz/ng-aquila/headline';
 import { NxInputModule } from '@allianz/ng-aquila/input';
 import { NxTableModule } from '@allianz/ng-aquila/table';
 import { Cotizacion, CotizacionService } from '../../../core/api/cotizacion.service';
+import { errorComoJson, guardarArchivo } from '../../../shared/descarga';
 import { HOY, formatearFecha, sumarDias } from '../../../shared/fechas';
 import { PesosPipe, formatearNumero } from '../../../shared/importes';
 import { descripcionVehiculo, etiquetaEstadoCotizacion, nombreCliente } from '../../../shared/presentacion';
@@ -105,7 +106,13 @@ const SIN_SERVIDOR =
         <button nxButton="primary" type="button" id="emitir" [disabled]="!puedeEmitir()" (click)="abrirDialogo()">
           Emitir póliza
         </button>
+        <button nxButton="secondary" type="button" id="descargar-pdf" [disabled]="descargando()" (click)="descargarPdf()">
+          Descargar PDF
+        </button>
         </div>
+        @if (errorPdf(); as e) {
+          <p role="alert" class="aviso aviso--error">{{ e }}</p>
+        }
       }
 
       <dialog #dialogo aria-labelledby="titulo-emitir">
@@ -153,6 +160,8 @@ export class Detalle {
   protected readonly fechaInicio = signal(this.minimo());
   protected readonly emitiendo = signal(false);
   protected readonly errorEmision = signal<string | null>(null);
+  protected readonly descargando = signal(false);
+  protected readonly errorPdf = signal<string | null>(null);
 
   protected readonly puedeEmitir = computed(() => this.cotizacion()?.estado === 'CALCULATED');
   protected readonly estado = computed(() => {
@@ -175,6 +184,25 @@ export class Detalle {
 
   protected factor(valor: number | null): string {
     return valor === null ? '' : formatearNumero(valor, 2);
+  }
+
+  // PD1: siempre disponible; PD3: el error de la API se muestra tal cual.
+  protected descargarPdf(): void {
+    const c = this.cotizacion();
+    if (!c || this.descargando()) return;
+    this.descargando.set(true);
+    this.errorPdf.set(null);
+    this.servicio.descargarPdf(c.id).subscribe({
+      next: (archivo) => {
+        guardarArchivo(archivo);
+        this.descargando.set(false);
+      },
+      error: async (e: HttpErrorResponse) => {
+        const json = await errorComoJson(e);
+        this.errorPdf.set(json.error?.mensaje ?? SIN_SERVIDOR);
+        this.descargando.set(false);
+      },
+    });
   }
 
   // E4: por defecto hoy; mínimo hoy; máximo hoy + 30 días.

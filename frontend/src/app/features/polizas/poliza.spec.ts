@@ -49,6 +49,65 @@ describe('Detalle de póliza', () => {
     expect(t).toContain('$ 46.332,00');
     expect(t).toContain('$ 9.729,72');
     expect(t).toContain('$ 56.061,72');
-    expect(el.querySelectorAll('input, textarea, select, button').length).toBe(0);
+    expect(el.querySelectorAll('input, textarea, select, button:not(#descargar-pdf)').length).toBe(0);
+  });
+
+  async function abrirPoliza() {
+    const harness = await RouterTestingHarness.create();
+    await TestBed.inject(Router).navigate(['/polizas', 1]);
+    const http = TestBed.inject(HttpTestingController);
+    http.expectOne(`${environment.apiUrl}/api/polizas/1`).flush({
+      id: 1, numero: 'POL-2026-000001', estado: 'EXPIRED',
+      fechaInicio: '2026-11-20', fechaFin: '2027-11-20',
+      cotizacion: { id: 1, numero: 'COT-2026-000001' },
+      cliente: { id: 1, tipoDocumento: 'DNI', numeroDocumento: '30123456', nombre: 'Lucía', apellido: 'Fernández', razonSocial: null },
+      vehiculo: { tipo: 'AUTO', marca: 'Volkswagen', modelo: 'Gol', version: '1.6 Trendline', anioFabricacion: 2020, antiguedad: 6, patente: 'AB123CD', tipoUso: 'PARTICULAR' },
+      plan: { codigo: 'TERCEROS_COMPLETO', nombre: 'Terceros completo', tasaMensual: 0.0025 },
+      suma: { asegurada: 10800000, sugerida: 10800000, minima: 8640000, maxima: 12960000 },
+      primaMensual: 46332.0, impuestos: 9729.72, totalMensual: 56061.72,
+    });
+    harness.detectChanges();
+    return { harness, http };
+  }
+
+  // CA-FE-35
+  it('FE: downloadsPolicyPdf_PD1', async () => {
+    const { harness, http } = await abrirPoliza();
+    const el = harness.routeNativeElement as HTMLElement;
+    const boton = el.querySelector('#descargar-pdf') as HTMLButtonElement;
+    expect(boton.textContent).toContain('Descargar PDF');
+    expect(boton.disabled).toBeFalse();
+    spyOn(URL, 'createObjectURL').and.returnValue('blob:x');
+    spyOn(URL, 'revokeObjectURL');
+    let nombre = '';
+    spyOn(HTMLAnchorElement.prototype, 'click').and.callFake(function (this: HTMLAnchorElement) {
+      nombre = this.download;
+    });
+    boton.click();
+    harness.detectChanges();
+    expect(boton.disabled).toBeTrue();
+    const req = http.expectOne(`${environment.apiUrl}/api/polizas/1/pdf`);
+    expect(req.request.method).toBe('GET');
+    expect(req.request.responseType).toBe('blob');
+    req.flush(new Blob(['%PDF'], { type: 'application/pdf' }), {
+      headers: { 'Content-Disposition': 'attachment; filename="POL-2026-000001.pdf"' },
+    });
+    harness.detectChanges();
+    expect(nombre).toBe('POL-2026-000001.pdf');
+    expect(URL.revokeObjectURL).toHaveBeenCalled();
+    expect(boton.disabled).toBeFalse();
+  });
+
+  it('FE: showsPdfErrorAsIs_PD3 (póliza)', async () => {
+    const { harness, http } = await abrirPoliza();
+    const el = harness.routeNativeElement as HTMLElement;
+    (el.querySelector('#descargar-pdf') as HTMLButtonElement).click();
+    http.expectOne(`${environment.apiUrl}/api/polizas/1/pdf`).flush(
+      new Blob([JSON.stringify({ codigo: 'POLIZA_NO_ENCONTRADA', mensaje: 'No encontramos la póliza solicitada' })], { type: 'application/json' }),
+      { status: 404, statusText: 'Not Found' },
+    );
+    await new Promise((r) => setTimeout(r, 50));
+    harness.detectChanges();
+    expect(el.querySelector('[role=alert]')?.textContent).toContain('No encontramos la póliza solicitada');
   });
 });

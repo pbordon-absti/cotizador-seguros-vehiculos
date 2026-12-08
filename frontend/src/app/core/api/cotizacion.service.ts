@@ -1,6 +1,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, map } from 'rxjs';
+import { ArchivoDescargado, aArchivo } from '../../shared/descarga';
 import { environment } from '../../../environments/environment';
 import { Cliente, TipoDocumento } from './cliente.service';
 import { TipoVehiculo } from './catalogo.service';
@@ -113,6 +114,13 @@ export class CotizacionService {
 
   detalle(id: number): Observable<Cotizacion> {
     return this.http.get<Cotizacion>(`${this.base}/${id}`);
+  }
+
+  /** PD1: PDF del detalle, con el nombre que indica el servidor. */
+  descargarPdf(id: number): Observable<ArchivoDescargado> {
+    return this.http
+      .get(`${this.base}/${id}/pdf`, { responseType: 'blob', observe: 'response' })
+      .pipe(map((r) => aArchivo(r, `cotizacion-${id}.pdf`)));
   }
 
   /** Emite la póliza; `fechaInicio` va como AAAA-MM-DD (api.md 2). */

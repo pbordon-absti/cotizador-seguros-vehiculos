@@ -2,7 +2,7 @@
 
 **Reglas del manual que cubre:** PD1, PD2, PD3, PD4, Manual 5.3, 5.4, 6.7
 **Tipo:** Backend
-**Estado:** borrador
+**Estado:** implementada (etapa 11)
 **Ejemplo / referencia de prueba:** CA-PDF-01 (PDF de COT-2026-000001)
 
 ## Objetivo

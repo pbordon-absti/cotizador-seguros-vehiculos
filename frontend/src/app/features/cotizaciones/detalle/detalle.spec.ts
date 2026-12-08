@@ -171,4 +171,49 @@ describe('Detalle de cotización', () => {
     expect((el().querySelector('#confirmar-emision') as HTMLButtonElement).disabled).toBeFalse();
     (el().querySelector('dialog') as HTMLDialogElement).close();
   });
+
+  const botonPdf = () => el().querySelector('#descargar-pdf') as HTMLButtonElement;
+
+  // CA-FE-34: habilitado en cualquier estado (también vencida o emitida)
+  it('FE: downloadsQuotePdf_PD1', async () => {
+    await abrir('EXPIRED');
+    expect(botonPdf().textContent).toContain('Descargar PDF');
+    expect(botonPdf().disabled).toBeFalse();
+    spyOn(URL, 'createObjectURL').and.returnValue('blob:x');
+    spyOn(URL, 'revokeObjectURL');
+    let nombre = '';
+    spyOn(HTMLAnchorElement.prototype, 'click').and.callFake(function (this: HTMLAnchorElement) {
+      nombre = this.download;
+    });
+    botonPdf().click();
+    harness.detectChanges();
+    expect(botonPdf().disabled).toBeTrue();
+    const req = http.expectOne(`${API}/api/cotizaciones/1/pdf`);
+    expect(req.request.method).toBe('GET');
+    expect(req.request.responseType).toBe('blob');
+    req.flush(new Blob(['%PDF'], { type: 'application/pdf' }), {
+      headers: { 'Content-Disposition': 'attachment; filename="COT-2026-000001.pdf"' },
+    });
+    harness.detectChanges();
+    expect(nombre).toBe('COT-2026-000001.pdf');
+    expect(URL.revokeObjectURL).toHaveBeenCalled();
+    expect(botonPdf().disabled).toBeFalse();
+    TestBed.resetTestingModule();
+    await abrir('EMITTED', { id: 9, numero: 'POL-2026-000001' });
+    expect(botonPdf().disabled).toBeFalse();
+  });
+
+  // CA-FE-36
+  it('FE: showsPdfErrorAsIs_PD3', async () => {
+    await abrir('CALCULATED');
+    botonPdf().click();
+    http.expectOne(`${API}/api/cotizaciones/1/pdf`).flush(
+      new Blob([JSON.stringify({ codigo: 'COTIZACION_NO_ENCONTRADA', mensaje: 'Cotización no encontrada' })], { type: 'application/json' }),
+      { status: 404, statusText: 'Not Found' },
+    );
+    await new Promise((r) => setTimeout(r, 50));
+    harness.detectChanges();
+    expect(el().querySelector('main > [role=alert]')?.textContent).toContain('Cotización no encontrada');
+    expect(botonPdf().disabled).toBeFalse();
+  });
 });

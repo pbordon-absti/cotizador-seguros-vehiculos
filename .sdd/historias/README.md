@@ -33,8 +33,8 @@ Cada historia apunta a las **reglas del manual** que cubre y a sus **criterios d
 | [HU-19](HU-19-pantalla-detalle-de-poliza.md) | Pantalla Detalle de póliza | Frontend | E6, Manual 5.4, 8.2 | borrador |
 | [HU-20](HU-20-comparar-los-planes-coberturas-y-precios.md) | Comparar los planes: coberturas y precios | Backend | P2, P4, P5, P6, Manual 5.2, 6.4 | implementada (etapa 10) |
 | [HU-21](HU-21-nueva-cotizacion-selector-comparativo-de-planes.md) | Nueva cotización: selector comparativo de planes | Frontend | P1, P4, P5, P6, Manual 5.2 | implementada (etapa 10) |
-| [HU-22](HU-22-descargar-el-pdf-de-una-cotizacion-o-de-una-poliza.md) | Descargar el PDF de una cotización o de una póliza | Backend | PD1, PD2, PD3, PD4, Manual 5.3, 5.4, 6.7 | borrador |
-| [HU-23](HU-23-boton-descargar-pdf-en-los-detalles.md) | Botón Descargar PDF en los detalles | Frontend | PD1, PD3, Manual 5.3, 5.4 | borrador |
+| [HU-22](HU-22-descargar-el-pdf-de-una-cotizacion-o-de-una-poliza.md) | Descargar el PDF de una cotización o de una póliza | Backend | PD1, PD2, PD3, PD4, Manual 5.3, 5.4, 6.7 | implementada (etapa 11) |
+| [HU-23](HU-23-boton-descargar-pdf-en-los-detalles.md) | Botón Descargar PDF en los detalles | Frontend | PD1, PD3, Manual 5.3, 5.4 | implementada (etapa 11) |
 
 ## Cobertura: de la regla a la historia
 

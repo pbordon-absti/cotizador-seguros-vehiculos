@@ -1,7 +1,9 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { NxButtonModule } from '@allianz/ng-aquila/button';
 import { NxCardModule } from '@allianz/ng-aquila/card';
+import { errorComoJson, guardarArchivo } from '../../shared/descarga';
 import { NxHeadlineModule } from '@allianz/ng-aquila/headline';
 import { Poliza, PolizaService } from '../../core/api/poliza.service';
 import { formatearFecha } from '../../shared/fechas';
@@ -17,7 +19,7 @@ const ESTADOS: Record<string, string> = { ACTIVE: 'Activa', EXPIRED: 'Vencida' }
 /** Detalle de póliza (Manual 5.4, HU-19): solo lectura. */
 @Component({
   selector: 'app-poliza',
-  imports: [PesosPipe, RouterLink, NxCardModule, NxHeadlineModule],
+  imports: [PesosPipe, RouterLink, NxButtonModule, NxCardModule, NxHeadlineModule],
   template: `
     <main class="pagina">
       @if (mensaje) {
@@ -56,6 +58,14 @@ const ESTADOS: Record<string, string> = { ACTIVE: 'Activa', EXPIRED: 'Vencida' }
           <dd>{{ p.totalMensual | pesos }}</dd>
         </dl>
         </nx-card>
+        <div class="acciones">
+          <button nxButton="secondary" type="button" id="descargar-pdf" [disabled]="descargando()" (click)="descargarPdf()">
+            Descargar PDF
+          </button>
+        </div>
+        @if (errorPdf(); as e) {
+          <p role="alert" class="aviso aviso--error">{{ e }}</p>
+        }
       }
     </main>
   `,
@@ -74,15 +84,38 @@ export class PolizaDetalle {
   protected readonly cliente = computed(() => nombreCliente(this.poliza()!.cliente));
   protected readonly vehiculo = computed(() => descripcionVehiculo(this.poliza()!.vehiculo));
 
+  protected readonly descargando = signal(false);
+  protected readonly errorPdf = signal<string | null>(null);
+  private readonly servicio = inject(PolizaService);
+
   constructor() {
     const id = Number(inject(ActivatedRoute).snapshot.paramMap.get('id'));
-    inject(PolizaService)
+    this.servicio
       .detalle(id)
       .subscribe({
         next: (p) => this.poliza.set(p),
         // 404 POLIZA_NO_ENCONTRADA: se muestra el mensaje de la API tal cual.
         error: (e: HttpErrorResponse) => this.error.set(e.error?.mensaje ?? SIN_SERVIDOR),
       });
+  }
+
+  // PD1: siempre disponible; PD3: el error de la API se muestra tal cual.
+  protected descargarPdf(): void {
+    const p = this.poliza();
+    if (!p || this.descargando()) return;
+    this.descargando.set(true);
+    this.errorPdf.set(null);
+    this.servicio.descargarPdf(p.id).subscribe({
+      next: (archivo) => {
+        guardarArchivo(archivo);
+        this.descargando.set(false);
+      },
+      error: async (e: HttpErrorResponse) => {
+        const json = await errorComoJson(e);
+        this.errorPdf.set(json.error?.mensaje ?? SIN_SERVIDOR);
+        this.descargando.set(false);
+      },
+    });
   }
 
   protected fecha(iso: string): string {

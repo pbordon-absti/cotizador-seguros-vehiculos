@@ -19,6 +19,7 @@
   <properties>
     <java.version>21</java.version>
     <archunit.version>1.5.1</archunit.version>
+    <openpdf.version>3.0.7</openpdf.version>
   </properties>
 
   <dependencies>
@@ -59,6 +60,12 @@
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-oauth2-resource-server</artifactId>
+    </dependency>
+    <!-- PDF de cotizaciones y polizas (D-27) -->
+    <dependency>
+      <groupId>com.github.librepdf</groupId>
+      <artifactId>openpdf</artifactId>
+      <version>${openpdf.version}</version>
     </dependency>
 
     <dependency>

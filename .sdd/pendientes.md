@@ -84,6 +84,7 @@ Sin cerrar con el cliente (◆): si decide distinto, se cambia en el relevamient
 | PEN-60 | Mis cotizaciones sin datos: ¿se agrega un mensaje de lista vacía (por ejemplo "Todavía no tenés cotizaciones") y se oculta o corrige el paginador "Página 1 de 0"? Hay que escribirlo antes en la SPEC y los criterios | Resuelto: mensaje "Todavía no tenés cotizaciones" y sin paginador (relevamiento #45, CA-FE-28) | — |
 | PEN-61 | Planes comparativos y PDF (DEC-078): aprobar la matriz de coberturas, el contenido de los PDF y el reparto en etapas 10 y 11 | Resuelto (08/12/2026: aprobado; DEC-079 deja las decisiones técnicas como propuesta) | — |
 | PEN-62 | `modelo-de-datos.md` línea 98 lista solo las migraciones V1 a V3, pero la línea 24 ya cita `V4__coberturas.sql` (creada en la etapa 10). ¿Se agrega V4 a esa lista? (la SPEC la cambia el usuario) | Resuelto (08/12/2026: el usuario pidió agregar V4; DEC-081) | — |
+| PEN-63 | D-27 pide que el PDF sea `readOnly` y con el vencimiento aplicado, pero el detalle persiste el pase a `EXPIRED` y `readOnly` lo impide (CA-PDF-03). Se implementó con `@Transactional` común (DEC-082). ¿Se corrige D-27 ("sin cambios propios; hereda el vencimiento del detalle") o el PDF calcula el estado vencido sin persistirlo? | Abierto | — |
 
 ---
 

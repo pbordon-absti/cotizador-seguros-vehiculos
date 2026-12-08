@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, map } from 'rxjs';
+import { ArchivoDescargado, aArchivo } from '../../shared/descarga';
 import { environment } from '../../../environments/environment';
 import { ResultadoCalculo } from './cotizacion.service';
 
@@ -27,5 +28,12 @@ export class PolizaService {
 
   detalle(id: number): Observable<Poliza> {
     return this.http.get<Poliza>(`${environment.apiUrl}/api/polizas/${id}`);
+  }
+
+  /** PD1: PDF del detalle, con el nombre que indica el servidor. */
+  descargarPdf(id: number): Observable<ArchivoDescargado> {
+    return this.http
+      .get(`${environment.apiUrl}/api/polizas/${id}/pdf`, { responseType: 'blob', observe: 'response' })
+      .pipe(map((r) => aArchivo(r, `poliza-${id}.pdf`)));
   }
 }

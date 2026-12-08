@@ -3,7 +3,10 @@ package ar.com.segurosargentinos.cotizador.cotizacion.web;
 import ar.com.segurosargentinos.cotizador.common.ApiException;
 import ar.com.segurosargentinos.cotizador.cotizacion.service.CalculoService;
 import ar.com.segurosargentinos.cotizador.cotizacion.service.CotizacionService;
+import ar.com.segurosargentinos.cotizador.common.PdfRespuesta;
+import ar.com.segurosargentinos.cotizador.documento.service.DocumentoService;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -26,9 +29,13 @@ public class CotizacionController {
     private final CalculoService calculo;
     private final CotizacionService cotizaciones;
 
-    public CotizacionController(CalculoService calculo, CotizacionService cotizaciones) {
+    private final DocumentoService documentos;
+
+    public CotizacionController(CalculoService calculo, CotizacionService cotizaciones,
+                                DocumentoService documentos) {
         this.calculo = calculo;
         this.cotizaciones = cotizaciones;
+        this.documentos = documentos;
     }
 
     @PostMapping("/calcular")
@@ -65,6 +72,19 @@ public class CotizacionController {
                 null);
         }
         return CotizacionResponse.de(cotizaciones.detalle(idNumerico, productor(jwt)));
+    }
+
+    /** HU-22: PDF del detalle (mismas reglas de acceso que el detalle). */
+    @GetMapping("/{id}/pdf")
+    public ResponseEntity<byte[]> pdf(@AuthenticationPrincipal Jwt jwt, @PathVariable String id) {
+        long idNumerico;
+        try {
+            idNumerico = Long.parseLong(id.trim());
+        } catch (NumberFormatException e) {
+            throw new ApiException(HttpStatus.NOT_FOUND, "COTIZACION_NO_ENCONTRADA", "Cotización no encontrada",
+                null);
+        }
+        return PdfRespuesta.de(documentos.pdfCotizacion(idNumerico, productor(jwt)));
     }
 
     /** El subject del JWT es el id del productor (auth). */

@@ -52,6 +52,13 @@ class ArchitectureTest {
         .orShould().dependOnClassesThat().resideInAPackage("..web..")
         .allowEmptyShould(true);
 
+    /** D-27: documento no accede a datos ni depende de la capa web. */
+    @ArchTest
+    static final ArchRule documentoDoesNotDependOnRepositoryNorWeb = noClasses()
+        .that().resideInAPackage("..cotizador.documento..")
+        .should().dependOnClassesThat().resideInAnyPackage("..repository..", "..web..")
+        .allowEmptyShould(true);
+
     @ArchTest
     static final ArchRule serviceDoesNotDependOnWeb = noClasses()
         .that().resideInAPackage("..service..")

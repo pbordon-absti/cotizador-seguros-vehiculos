@@ -2,7 +2,7 @@
 
 **Reglas del manual que cubre:** PD1, PD3, Manual 5.3, 5.4
 **Tipo:** Frontend
-**Estado:** borrador
+**Estado:** implementada (etapa 11)
 **Ejemplo / referencia de prueba:** CA-FE-34 (descargar el PDF de COT-2026-000001)
 
 ## Objetivo

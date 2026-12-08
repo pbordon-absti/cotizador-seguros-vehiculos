@@ -2,7 +2,10 @@ package ar.com.segurosargentinos.cotizador.poliza.web;
 
 import ar.com.segurosargentinos.cotizador.common.ApiException;
 import ar.com.segurosargentinos.cotizador.poliza.service.PolizaService;
+import ar.com.segurosargentinos.cotizador.common.PdfRespuesta;
+import ar.com.segurosargentinos.cotizador.documento.service.DocumentoService;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -18,8 +21,11 @@ public class PolizaController {
 
     private final PolizaService polizas;
 
-    public PolizaController(PolizaService polizas) {
+    private final DocumentoService documentos;
+
+    public PolizaController(PolizaService polizas, DocumentoService documentos) {
         this.polizas = polizas;
+        this.documentos = documentos;
     }
 
     @PostMapping("/api/cotizaciones/{id}/poliza")
@@ -46,6 +52,18 @@ public class PolizaController {
             throw PolizaService.noEncontrada();
         }
         return PolizaResponse.de(polizas.detalle(polizaId, productor(jwt)));
+    }
+
+    /** HU-22: PDF de la poliza (mismas reglas de acceso que el detalle). */
+    @GetMapping("/api/polizas/{id}/pdf")
+    public ResponseEntity<byte[]> pdf(@AuthenticationPrincipal Jwt jwt, @PathVariable String id) {
+        long polizaId;
+        try {
+            polizaId = Long.parseLong(id.trim());
+        } catch (NumberFormatException e) {
+            throw PolizaService.noEncontrada();
+        }
+        return PdfRespuesta.de(documentos.pdfPoliza(polizaId, productor(jwt)));
     }
 
     private static long productor(Jwt jwt) {
