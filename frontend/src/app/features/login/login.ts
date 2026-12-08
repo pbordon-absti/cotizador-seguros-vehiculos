@@ -37,7 +37,7 @@ export class Login {
       error: (e: HttpErrorResponse) => {
         this.enviando.set(false);
         // Mensaje de la API, sin reescribirlo.
-        this.error.set(e.error?.mensaje ?? 'No se pudo conectar con el servidor');
+        this.error.set(e.error?.mensaje ?? 'No pudimos comunicarnos con el servidor. Verificá tu conexión e intentá nuevamente en unos instantes.');
       },
     });
   }

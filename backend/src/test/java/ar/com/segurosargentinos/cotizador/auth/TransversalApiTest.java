@@ -87,7 +87,8 @@ class TransversalApiTest {
     void healthEndpointIsUpWithoutDetails() throws Exception {
         mvc.perform(get("/actuator/health"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.status").value("UP"))
+                .andExpect(content().json("{\"status\":\"UP\"}", true))
+                .andExpect(jsonPath("$.groups").doesNotExist())
                 .andExpect(jsonPath("$.components").doesNotExist())
                 .andExpect(jsonPath("$.details").doesNotExist())
                 .andExpect(content().string(not(containsString("details"))));

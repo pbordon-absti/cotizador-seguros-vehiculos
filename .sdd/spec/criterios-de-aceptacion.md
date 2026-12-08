@@ -225,7 +225,7 @@ Salvo que se diga otra cosa: cotización `COT-2026-000001` de Ana, guardada con 
 | CA-SEG-04 | No funcional | La aplicación en marcha | `GET /actuator/health` | 200 con `{"status":"UP"}` y sin detalles internos | `healthEndpointIsUpWithoutDetails()` |
 | CA-SEG-05 | No funcional | Origen distinto del configurado | Pedido con cabecera `Origin` ajena | Sin cabecera `Access-Control-Allow-Origin` | `rejectsForeignOrigin()` |
 | CA-SEG-06 | D-02 | Reloj `2026-11-19T23:30:00-03:00` (ya es el 20/11 en UTC) | `guardar` con **B1** | `venceEl` 2026-12-04 (hoy es el 19/11 en Buenos Aires) | `usesBuenosAiresDate()` |
-| CA-SEG-07 | Manual 9 | F-0 | Una ruta inexistente, `GET /api/nada` | 404 con el formato de error `codigo`, `mensaje`, `campo` | `unknownRouteReturnsJsonError()` |
+| CA-SEG-07 | Manual 9 | F-0 | Una ruta inexistente, `GET /api/nada`, **con token** (sin token responde 401, DEC-050) | 404 `RUTA_NO_ENCONTRADA` con el formato de error `codigo`, `mensaje`, `campo` | `unknownRouteReturnsJsonError()` |
 
 ## 11. Pantallas (Angular)
 

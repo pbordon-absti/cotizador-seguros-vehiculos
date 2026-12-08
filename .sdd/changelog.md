@@ -8,6 +8,12 @@ Control: toda entrada responde a una instrucción del usuario, que tiene control
 
 ---
 
+## 2026-12-08 — Etapa 3: respuestas a PEN-43 a PEN-46 (DEC-050)
+- `api.md` 4: nueva fila `RUTA_NO_ENCONTRADA` (404, "Recurso no encontrado") y nota sobre 401 sin token y 405 como 404. `criterios-de-aceptacion.md`: CA-SEG-07 aclara que va con token.
+- `/actuator/health` devuelve solo `{"status":"UP"}` (`application.properties`, `management.endpoint.health.probes.enabled=false`); `healthEndpointIsUpWithoutDetails` compara el cuerpo exacto.
+- Login: texto de error de conexión más elaborado (`login.ts`).
+- PEN-43 a PEN-46 cerradas; nueva PEN-47 (errores 500/415). DEC-050 vigente; DEC-049 parcialmente reemplazada.
+
 ## 2026-12-07 — Etapa 3: ingreso y seguridad (`login-and-security`, HU-01, HU-12, HU-13)
 - **Backend:** `POST /api/auth/login` con JWT HS256 de 8 horas (`SESION_HORAS` de la tabla `parametro`, reloj inyectado), BCrypt y mismo mensaje ante usuario inexistente o clave incorrecta; filtro Bearer con 401 `NO_AUTENTICADO`; CORS solo del origen configurado; 404 JSON; manejador de errores `{codigo, mensaje, campo}`; la aplicación no arranca si `JWT_SECRET` tiene menos de 32 caracteres. Nueva dependencia: `spring-boot-starter-oauth2-resource-server`. En `application.properties` se fija en INFO el log de `org.springframework.jdbc.core` y `org.postgresql` (a TRACE imprimían el email como parámetro SQL).
 - **Tests backend (25 en verde):** CA-AUT-01…07, CA-SEG-02, 04, 05 y 07 completos; CA-SEG-01 y CA-SEG-03 parciales; `rejectsLoginWithoutEmailOrPassword` (400 `CAMPO_OBLIGATORIO`). ArchUnit ampliado: `web` no habla con `repository`, capas internas no dependen de las externas, y la regla del reloj cubre `OffsetDateTime`, `ZonedDateTime` y `System.currentTimeMillis`. Soporte de prueba en `testsupport/`.

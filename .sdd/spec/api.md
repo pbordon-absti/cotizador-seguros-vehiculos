@@ -144,6 +144,9 @@ Las listas van ordenadas por `id` (marcas, modelos, versiones) o en el orden del
 | E4 fecha de inicio | `poliza` | `FECHA_INICIO_INVALIDA` | 422 | La fecha de inicio debe estar entre hoy y los próximos 30 días |
 | Q5 ajena o inexistente | `cotizacion` | `COTIZACION_NO_ENCONTRADA` | 404 | Cotización no encontrada |
 | E10 ajena o inexistente | `poliza` | `POLIZA_NO_ENCONTRADA` | 404 | Póliza no encontrada |
+| Ruta inexistente o verbo no previsto (CA-SEG-07) | `common` | `RUTA_NO_ENCONTRADA` | 404 | Recurso no encontrado **[DEC-050]** |
+
+Una ruta inexistente **sin token** responde 401 `NO_AUTENTICADO` (todo exige sesión salvo el login); con token responde 404 `RUTA_NO_ENCONTRADA`. Un verbo no previsto en una ruta (405) también responde 404 `RUTA_NO_ENCONTRADA` **[DEC-050]**.
 
 **Reglas sin mensaje propio en el manual** (V1, V3, V4, V5, P1, formato de fecha y parámetros de página): la interfaz no permite elegir esos casos, pero la API no confía en el cliente. Responden **400** con código `PARAMETRO_INVALIDO` y `campo` **[D-11]**, mensaje técnico corto, no mostrado al usuario final. Códigos de recurso inexistente del catálogo: `MODELO_NO_ENCONTRADO`, `VERSION_NO_ENCONTRADA`, 404.
 
