@@ -2,7 +2,7 @@
 
 **Reglas del manual que cubre:** Manual 4, C7, V4, V5
 **Tipo:** Backend
-**Estado:** borrador
+**Estado:** implementada (etapa 2)
 **Ejemplo / referencia de prueba:** CA-DAT-01
 
 ## Objetivo

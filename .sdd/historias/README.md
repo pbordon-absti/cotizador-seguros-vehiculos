@@ -22,7 +22,7 @@ Cada historia apunta a las **reglas del manual** que cubre y a sus **criterios d
 | [HU-08](HU-08-listar-mis-cotizaciones.md) | Listar mis cotizaciones | Backend | Q5, Manual 5.5, 8.1 | borrador |
 | [HU-09](HU-09-emitir-una-poliza.md) | Emitir una póliza | Backend | E1, E2, E3, E4, E5, E6, E7, E8, E9, E10, Q5 | borrador |
 | [HU-10](HU-10-consultar-el-detalle-de-una-poliza.md) | Consultar el detalle de una póliza | Backend | E6, E10, Manual 5.4, 8.2 | borrador |
-| [HU-11](HU-11-cargar-los-datos-iniciales.md) | Cargar los datos iniciales | Backend | Manual 4, C7, V4, V5 | borrador |
+| [HU-11](HU-11-cargar-los-datos-iniciales.md) | Cargar los datos iniciales | Backend | Manual 4, C7, V4, V5 | implementada (etapa 2) |
 | [HU-12](HU-12-proteger-los-accesos-y-los-datos.md) | Proteger los accesos y los datos | Backend | Q5, E10, C6, Manual 9 | borrador |
 | [HU-13](HU-13-pantalla-de-ingreso.md) | Pantalla de ingreso | Frontend | Manual 5.1, 9 | borrador |
 | [HU-14](HU-14-pantalla-mis-cotizaciones.md) | Pantalla Mis cotizaciones | Frontend | Manual 5.5 | borrador |

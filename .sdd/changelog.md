@@ -8,6 +8,9 @@ Control: toda entrada responde a una instrucción del usuario, que tiene control
 
 ---
 
+## 2026-12-07 — Etapa 2: datos iniciales (`initial-data`, HU-11)
+- Se reemplaza `V1__baseline.sql` por `V1__esquema.sql` (13 tablas precargadas + `cotizacion`, `poliza`, `secuencia`, índice). Nuevas `V2__catalogo.sql` (zonas, ubicaciones, usos, planes, tramos, parámetros, 12 marcas, 24 modelos, 48 versiones) y `V3__datos_demo.sql` (2 productores con hash BCrypt, 6 clientes). Nuevo `DatosInicialesTest` con los 7 tests CA-DAT-01…07. Estado de HU-11: implementada. Verificado: 11 tests de backend y frontend en verde; arranque real con `/actuator/health` 200, Flyway 1-3 aplicadas y conteos correctos en PostgreSQL. (DEC-046, DEC-047)
+
 ## 2026-12-07 — Cierre de PEN-41/PEN-42 y DEC-043 aprobada
 - Scripts corregidos para Windows: `.claude/scripts/correr_todos_los_tests.py` y `.claude/hooks/verificar_codigo.py` usan `\mvnw.cmd`; `.claude/scripts/detener_puertos.py` usa `netstat -ano` (ve IPv6). `frontend/.env.example` con comentarios; `environment.ts` queda versionado. DEC-043 pasa a *Vigente*. `pendientes.md` y `problemas.md` actualizados. (DEC-043, DEC-045)
 
