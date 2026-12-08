@@ -2,7 +2,7 @@
 
 **Reglas del manual que cubre:** V1, V3, V4, V5, P2, P3
 **Tipo:** Backend
-**Estado:** borrador
+**Estado:** implementada (etapa 5)
 **Ejemplo / referencia de prueba:** CA-CAT-01 (marcas de AUTO para 2017)
 
 ## Objetivo

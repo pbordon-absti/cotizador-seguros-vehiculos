@@ -69,6 +69,7 @@ Sin cerrar con el cliente (◆): si decide distinto, se cambia en el relevamient
 | PEN-45 | `/actuator/health` devuelve `{"status":"UP","groups":["liveness","readiness"]}` y CA-SEG-04 dice `{"status":"UP"}`. ¿Se ajusta el criterio para tolerar `groups` o se quitan los grupos de la respuesta? (DEC-049 d) | Cerrado | Solo `{"status":"UP"}`: se quitan los grupos (DEC-050) |
 | PEN-46 | Texto que muestra el login cuando no hay respuesta del servidor: hoy "No se pudo conectar con el servidor", que no está en el manual sección 9. ¿Se aprueba ese texto u otro? (DEC-049 e) | Cerrado | Se aprueba un texto más elaborado (DEC-050) |
 | PEN-47 | Errores no previstos (500, 415 por Content-Type, parámetros mal formados): hoy salen con el formato por defecto de Spring, no con `{codigo, mensaje, campo}`. ¿Se agrega un manejador general con un código y mensaje genéricos? (observación de `revisor-spec`, etapa 3) | Abierto | — |
+| PEN-48 | La lista de años del Bloque 2 usa 2010 fijo en el frontend (CA-FE-06 y `frontend.md` 1 lo permiten), pero el backend lo lee de `parametro.ANIO_MINIMO` (D-21), así que el valor está duplicado. ¿Se acepta la duplicación o se expone el mínimo por API? (observación de `revisor-spec`, etapa 5; cambiarlo toca la SPEC) | Abierto | — |
 
 ---
 

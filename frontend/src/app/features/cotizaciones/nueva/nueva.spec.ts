@@ -108,3 +108,139 @@ describe('Nueva cotización, Bloque 1 (Cliente)', () => {
     expect(bloqueDeshabilitado(el, 'bloque-plan')).toBe(true);
   });
 });
+
+describe('Nueva cotización, Bloque 2 (Vehículo)', () => {
+  const cat = `${environment.apiUrl}/api/catalogo`;
+  const clienteBase = `${environment.apiUrl}/api/clientes`;
+
+  beforeEach(() => {
+    sessionStorage.clear();
+    jasmine.clock().install();
+    jasmine.clock().mockDate(new Date(2026, 5, 1));
+    TestBed.configureTestingModule({
+      imports: [Nueva],
+      providers: [provideHttpClient(withInterceptors([authInterceptor])), provideHttpClientTesting()],
+    });
+  });
+
+  afterEach(() => jasmine.clock().uninstall());
+
+  function conCliente() {
+    const fixture = TestBed.createComponent(Nueva);
+    const http = TestBed.inject(HttpTestingController);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    const num = el.querySelector('input[name="numero"]') as HTMLInputElement;
+    num.value = '30123456';
+    num.dispatchEvent(new Event('input'));
+    (el.querySelector('form') as HTMLFormElement).dispatchEvent(new Event('submit'));
+    http.expectOne((r) => r.url === clienteBase).flush({
+      id: 1, tipoDocumento: 'DNI', numeroDocumento: '30123456',
+      nombre: 'Lucía', apellido: 'Fernández', razonSocial: null,
+      fechaNacimiento: '2004-03-15', edad: 22,
+      email: 'l@test.com', telefono: '1', domicilio: 'C 1', codigoPostal: '1000',
+      localidad: 'CABA', provincia: 'CABA', zona: 'ZONA_1',
+    });
+    fixture.detectChanges();
+    return { fixture, http, el };
+  }
+
+  const campo = (el: HTMLElement, id: string) =>
+    el.querySelector(`#bloque-vehiculo #${id}`) as HTMLSelectElement | HTMLInputElement;
+
+  function poner(fixture: { detectChanges(): void }, el: HTMLElement, id: string, valor: string) {
+    const c = campo(el, id);
+    c.value = valor;
+    c.dispatchEvent(new Event(c.tagName === 'SELECT' ? 'change' : 'input'));
+    fixture.detectChanges();
+  }
+
+  const USOS = [
+    { codigo: 'PARTICULAR', nombre: 'Particular' },
+    { codigo: 'TAXI_REMIS', nombre: 'Taxi / Remis' },
+  ];
+
+  /** Carga AUTO, 2018, Volkswagen, Gol, Base, TAXI_REMIS y ABC123. */
+  function cargaCompleta() {
+    const ctx = conCliente();
+    const { fixture, http, el } = ctx;
+    poner(fixture, el, 'tipo', 'AUTO');
+    http.expectOne((r) => r.url === `${cat}/usos` && r.params.get('tipo') === 'AUTO').flush(USOS);
+    poner(fixture, el, 'anio', '2018');
+    http.expectOne((r) => r.url === `${cat}/marcas` && r.params.get('anio') === '2018')
+      .flush([{ id: 2, nombre: 'Volkswagen' }]);
+    fixture.detectChanges();
+    poner(fixture, el, 'marca', '2');
+    http.expectOne((r) => r.url === `${cat}/modelos` && r.params.get('marcaId') === '2')
+      .flush([{ id: 3, nombre: 'Gol' }]);
+    fixture.detectChanges();
+    poner(fixture, el, 'modelo', '3');
+    http.expectOne((r) => r.url === `${cat}/versiones` && r.params.get('modeloId') === '3')
+      .flush([{ id: 31, nombre: 'Base' }]);
+    fixture.detectChanges();
+    poner(fixture, el, 'version', '31');
+    poner(fixture, el, 'uso', 'TAXI_REMIS');
+    poner(fixture, el, 'patente', 'abc123');
+    return ctx;
+  }
+
+  it('FE: yearListFrom2010ToCurrent_V3', () => {
+    const { el } = conCliente();
+    const anios = Array.from(campo(el, 'anio').querySelectorAll('option'))
+      .map((o) => o.value)
+      .filter((v) => v !== '');
+    expect(anios.length).toBe(17);
+    expect(anios[0]).toBe('2010');
+    expect(anios).toContain('2026');
+    expect(anios).not.toContain('2009');
+    expect(anios).not.toContain('2027');
+  });
+
+  it('FE: changingYearClearsDependents_V4', () => {
+    const { fixture, http, el } = cargaCompleta();
+    expect(campo(el, 'marca').value).toBe('2');
+    poner(fixture, el, 'anio', '2017');
+    http.expectOne((r) => r.url === `${cat}/marcas` && r.params.get('anio') === '2017').flush([]);
+    fixture.detectChanges();
+    expect(campo(el, 'marca').value).toBe('');
+    expect(campo(el, 'modelo').value).toBe('');
+    expect(campo(el, 'version').value).toBe('');
+    expect(campo(el, 'tipo').value).toBe('AUTO');
+    expect(campo(el, 'uso').value).toBe('TAXI_REMIS');
+    expect(campo(el, 'patente').value).toBe('ABC123');
+  });
+
+  it('FE: changingTypeClearsDependents_V5', () => {
+    const { fixture, http, el } = cargaCompleta();
+    poner(fixture, el, 'tipo', 'MOTO');
+    http.expectOne((r) => r.url === `${cat}/usos` && r.params.get('tipo') === 'MOTO')
+      .flush([{ codigo: 'PARTICULAR', nombre: 'Particular' }]);
+    http.expectOne((r) => r.url === `${cat}/marcas` && r.params.get('tipo') === 'MOTO').flush([]);
+    fixture.detectChanges();
+    expect(campo(el, 'marca').value).toBe('');
+    expect(campo(el, 'modelo').value).toBe('');
+    expect(campo(el, 'version').value).toBe('');
+    expect(campo(el, 'uso').value).toBe('');
+    expect(campo(el, 'anio').value).toBe('2018');
+    expect(campo(el, 'patente').value).toBe('ABC123');
+  });
+
+  it('FE: usesFilteredByType_V5', () => {
+    const { fixture, http, el } = conCliente();
+    poner(fixture, el, 'tipo', 'CAMION');
+    http.expectOne((r) => r.url === `${cat}/usos` && r.params.get('tipo') === 'CAMION').flush([
+      { codigo: 'PARTICULAR', nombre: 'Particular' },
+      { codigo: 'COMERCIAL', nombre: 'Comercial' },
+      { codigo: 'TRANSPORTE_CARGA', nombre: 'Transporte de carga' },
+      { codigo: 'TRANSPORTE_PASAJEROS', nombre: 'Transporte de pasajeros' },
+      { codigo: 'AGRICOLA', nombre: 'Agrícola' },
+    ]);
+    fixture.detectChanges();
+    const textos = Array.from(campo(el, 'uso').querySelectorAll('option'))
+      .filter((o) => o.value !== '')
+      .map((o) => o.textContent?.trim());
+    expect(textos).toEqual([
+      'Particular', 'Comercial', 'Transporte de carga', 'Transporte de pasajeros', 'Agrícola',
+    ]);
+  });
+});

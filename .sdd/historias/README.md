@@ -14,7 +14,7 @@ Cada historia apunta a las **reglas del manual** que cubre y a sus **criterios d
 |---|---|---|---|---|
 | [HU-01](HU-01-ingresar-al-sistema.md) | Ingresar al sistema | Backend | Manual 5.1, 9 | implementada (etapa 3) |
 | [HU-02](HU-02-buscar-un-cliente-por-documento.md) | Buscar un cliente por documento | Backend | C1, C2, C3, C4, C6, C7 | implementada (etapa 4) |
-| [HU-03](HU-03-consultar-el-catalogo-de-vehiculos-y-planes.md) | Consultar el catálogo de vehículos y planes | Backend | V1, V3, V4, V5, P2, P3 | borrador |
+| [HU-03](HU-03-consultar-el-catalogo-de-vehiculos-y-planes.md) | Consultar el catálogo de vehículos y planes | Backend | V1, V3, V4, V5, P2, P3 | implementada (etapa 5) |
 | [HU-04](HU-04-obtener-la-valuacion-de-un-vehiculo.md) | Obtener la valuación de un vehículo | Backend | S1, S2, S3, S4, S6, V2 | borrador |
 | [HU-05](HU-05-calcular-el-precio-de-una-cotizacion.md) | Calcular el precio de una cotización | Backend | C1, C5, V1, V2, V3, V4, V5, V6, V7, S5, P1, P3, Manual 7 | borrador |
 | [HU-06](HU-06-guardar-una-cotizacion.md) | Guardar una cotización | Backend | Q1, Q2, Q4, Q6, Q7 | borrador |
@@ -27,7 +27,7 @@ Cada historia apunta a las **reglas del manual** que cubre y a sus **criterios d
 | [HU-13](HU-13-pantalla-de-ingreso.md) | Pantalla de ingreso | Frontend | Manual 5.1, 9 | implementada (etapa 3) |
 | [HU-14](HU-14-pantalla-mis-cotizaciones.md) | Pantalla Mis cotizaciones | Frontend | Manual 5.5 | borrador |
 | [HU-15](HU-15-nueva-cotizacion-bloque-cliente.md) | Nueva cotización: bloque Cliente | Frontend | C1, C2, C6, Manual 5.2 | implementada (etapa 4) |
-| [HU-16](HU-16-nueva-cotizacion-bloque-vehiculo.md) | Nueva cotización: bloque Vehículo | Frontend | V1, V3, V4, V5, Manual 5.2 | borrador |
+| [HU-16](HU-16-nueva-cotizacion-bloque-vehiculo.md) | Nueva cotización: bloque Vehículo | Frontend | V1, V3, V4, V5, Manual 5.2 | implementada (etapa 5) |
 | [HU-17](HU-17-nueva-cotizacion-plan-suma-cotizar-y-guardar.md) | Nueva cotización: plan, suma, cotizar y guardar | Frontend | S3, S5, P1, Q1, Manual 5.2, 7.1 | borrador |
 | [HU-18](HU-18-detalle-de-cotizacion-y-emision-de-poliza.md) | Detalle de cotización y emisión de póliza | Frontend | E1, E2, E3, E4, Manual 5.3 | borrador |
 | [HU-19](HU-19-pantalla-detalle-de-poliza.md) | Pantalla Detalle de póliza | Frontend | E6, Manual 5.4, 8.2 | borrador |

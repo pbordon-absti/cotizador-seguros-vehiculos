@@ -54,7 +54,85 @@
 
   <fieldset id="bloque-vehiculo" [disabled]="!cliente()">
     <legend>2. Vehículo</legend>
-    <p>Disponible en una etapa próxima.</p>
+    <form [formGroup]="vehiculo" novalidate>
+      <label for="tipo">Tipo de vehículo</label>
+      <select id="tipo" name="tipo" formControlName="tipo" required>
+        <option value="">Seleccioná</option>
+        @for (t of tipos; track t.valor) {
+          <option [value]="t.valor">{{ t.etiqueta }}</option>
+        }
+      </select>
+      @if (visible('tipo', 'required')) {
+        <small class="campo-error" role="alert">Completá este campo</small>
+      }
+
+      <label for="anio">Año</label>
+      <select id="anio" name="anio" formControlName="anio" required>
+        <option value="">Seleccioná</option>
+        @for (a of anios; track a) {
+          <option [value]="a">{{ a }}</option>
+        }
+      </select>
+      @if (visible('anio', 'required')) {
+        <small class="campo-error" role="alert">Completá este campo</small>
+      }
+
+      <label for="marca">Marca</label>
+      <select id="marca" name="marca" formControlName="marca" required>
+        <option value="">Seleccioná</option>
+        @for (i of marcas(); track i.id) {
+          <option [value]="i.id">{{ i.nombre }}</option>
+        }
+      </select>
+      @if (visible('marca', 'required')) {
+        <small class="campo-error" role="alert">Completá este campo</small>
+      }
+
+      <label for="modelo">Modelo</label>
+      <select id="modelo" name="modelo" formControlName="modelo" required>
+        <option value="">Seleccioná</option>
+        @for (i of modelos(); track i.id) {
+          <option [value]="i.id">{{ i.nombre }}</option>
+        }
+      </select>
+      @if (visible('modelo', 'required')) {
+        <small class="campo-error" role="alert">Completá este campo</small>
+      }
+
+      <label for="version">Versión</label>
+      <select id="version" name="version" formControlName="version" required>
+        <option value="">Seleccioná</option>
+        @for (i of versiones(); track i.id) {
+          <option [value]="i.id">{{ i.nombre }}</option>
+        }
+      </select>
+      @if (visible('version', 'required')) {
+        <small class="campo-error" role="alert">Completá este campo</small>
+      }
+
+      <label for="uso">Uso</label>
+      <select id="uso" name="uso" formControlName="uso" required>
+        <option value="">Seleccioná</option>
+        @for (u of usos(); track u.codigo) {
+          <option [value]="u.codigo">{{ u.nombre }}</option>
+        }
+      </select>
+      @if (visible('uso', 'required')) {
+        <small class="campo-error" role="alert">Completá este campo</small>
+      }
+
+      <label for="patente">Patente</label>
+      <input id="patente" name="patente" type="text" maxlength="6" formControlName="patente"
+        (input)="mayusculas()" required />
+      @if (visible('patente', 'required')) {
+        <small class="campo-error" role="alert">Completá este campo</small>
+      } @else if (visible('patente', 'pattern')) {
+        <small class="campo-error" role="alert">La patente debe tener el formato ABC123</small>
+      }
+    </form>
+    @if (errorVehiculo(); as mensaje) {
+      <p role="alert" class="error">{{ mensaje }}</p>
+    }
   </fieldset>
 
   <fieldset id="bloque-plan" [disabled]="!cliente()">

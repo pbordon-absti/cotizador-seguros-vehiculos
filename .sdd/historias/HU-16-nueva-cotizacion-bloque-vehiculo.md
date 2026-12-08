@@ -2,7 +2,7 @@
 
 **Reglas del manual que cubre:** V1, V3, V4, V5, Manual 5.2
 **Tipo:** Frontend
-**Estado:** borrador
+**Estado:** implementada (etapa 5)
 **Ejemplo / referencia de prueba:** CA-FE-07 (cambiar el año vacía marca, modelo y versión)
 
 ## Objetivo

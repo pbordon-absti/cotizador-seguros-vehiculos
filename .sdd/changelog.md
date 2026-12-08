@@ -8,6 +8,14 @@ Control: toda entrada responde a una instrucción del usuario, que tiene control
 
 ---
 
+## 2026-12-08 — Etapa 5: catálogo de vehículos y planes (`vehicle-catalog-and-plans`, HU-03, HU-16)
+- **Backend:** `GET /api/catalogo/{marcas,modelos,versiones,usos,planes}` (módulo `catalogo`: `Opcion`, `Uso`, `PlanCobertura`, `CatalogoRepository`, `CatalogoService`, `CatalogoController`). Solo lectura; no expone valor 0 km, factores ni tasas. Validación de `tipo`, `anio` (de `parametro.ANIO_MINIMO`, D-21, al año actual del `Clock`), `marcaId` y `modeloId` con 400 `PARAMETRO_INVALIDO`; 404 `MODELO_NO_ENCONTRADO`. Orden fijo de usos y planes en el servicio (DEC-053).
+- **Tests backend (65 en verde en total):** `CatalogoApiTest` con CA-CAT-01…16 y dos extra sin código CA (`requiresAuthentication_D11`, `rejectsMissingParams_V1`).
+- **Frontend (18 tests en verde en total):** `CatalogoService` y Bloque 2 de `/cotizaciones/nueva` (tipo, año, marca, modelo, versión, uso, patente; cascada D-24; formato de patente). CA-FE-06…09.
+- **Arranque real verificado:** `curl` a los cinco endpoints, a los errores 400/404 y a un pedido sin token coincide con `api.md`; `ng build` sin errores. HU-03 y HU-16 pasan a *implementada (etapa 5)*.
+- **Revisión (`revisor-spec`):** sin desvíos bloqueantes ni importantes; CA-CAT-01…16 y CA-FE-06…09 con test. Menor para decidir: año mínimo duplicado en el frontend (PEN-48).
+- Archivos: `backend/src/main/java/.../catalogo/`, `backend/src/test/java/.../catalogo/`, `frontend/src/app/core/api/catalogo.service.ts`, `frontend/src/app/features/cotizaciones/nueva/`, `.sdd/historias/`.
+
 ## 2026-12-08 — Etapa 4: clientes (`customers`, HU-02, HU-15)
 - **Backend:** `GET /api/clientes?tipoDocumento=&numero=` (módulo `cliente`: dominio, repositorio con `JdbcClient`, `ClienteService` con validación D-13 y edad con `Clock`, `ClienteController`, `ClienteResponse` según `api.md` 2). Solo lectura (C6).
 - **Tests backend (47 en verde en total):** `ClienteApiTest` con CA-CLI-01…16 y tres extra sin código CA (`rejectsMissingParameter`, `rejectsUnknownDocumentType`, `rejectsClientSearchWithoutToken`).
