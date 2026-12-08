@@ -2,7 +2,7 @@
 
 **Reglas del manual que cubre:** E1, E2, E3, E4, Manual 5.3
 **Tipo:** Frontend
-**Estado:** borrador
+**Estado:** implementada (etapa 9)
 **Ejemplo / referencia de prueba:** CA-FE-17
 
 ## Objetivo

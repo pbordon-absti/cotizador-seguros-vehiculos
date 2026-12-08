@@ -2,7 +2,7 @@
 
 **Reglas del manual que cubre:** E1, E2, E3, E4, E5, E6, E7, E8, E9, E10, Q5
 **Tipo:** Backend
-**Estado:** borrador
+**Estado:** implementada (etapa 9)
 **Ejemplo / referencia de prueba:** CA-EMI-01 (emitir COT-2026-000001 con inicio 2026-11-20: POL-2026-000001)
 
 ## Objetivo

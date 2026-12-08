@@ -1,0 +1,12 @@
+- generic [ref=e2]:
+  - main [ref=e3]:
+    - heading "Cotizador de seguros" [level=1] [ref=e4]
+  - main [ref=e6]:
+    - heading "Ingresar" [level=2] [ref=e7]
+    - generic [ref=e8]:
+      - generic [ref=e9]: Email
+      - textbox "Email" [ref=e10]: ana.torres@aseguradora.test
+      - generic [ref=e11]: Contraseña
+      - textbox "Contraseña" [ref=e12]: Incorrecta1!
+      - alert [ref=e14]: Usuario o contraseña incorrectos
+      - button "Ingresar" [ref=e13]

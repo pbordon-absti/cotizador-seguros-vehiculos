@@ -1,0 +1,27 @@
+- generic [ref=e2]:
+  - main [ref=e3]:
+    - heading "Cotizador de seguros" [level=1] [ref=e4]
+  - main [ref=e16]:
+    - heading "Mis cotizaciones" [level=2] [ref=e17]
+    - link "Nueva cotización" [ref=e18] [cursor=pointer]:
+      - /url: /cotizaciones/nueva
+    - table [ref=e19]:
+      - rowgroup [ref=e20]:
+        - row [ref=e21]:
+          - columnheader "Número" [ref=e22]
+          - columnheader "Fecha" [ref=e23]
+          - columnheader "Cliente" [ref=e24]
+          - columnheader "Vehículo" [ref=e25]
+          - columnheader "Plan" [ref=e26]
+          - columnheader "Total mensual" [ref=e27]
+          - columnheader "Estado" [ref=e28]
+      - rowgroup
+    - generic [ref=e29]:
+      - button "Anterior" [disabled] [ref=e30]
+      - generic [ref=e31]: Página 1 de 0
+      - button "Siguiente" [disabled] [ref=e32]
+      - generic [ref=e33]: Por página
+      - combobox "Por página" [ref=e34]:
+        - option "20" [selected]
+        - option "50"
+        - option "100"

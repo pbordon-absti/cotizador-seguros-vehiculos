@@ -2,7 +2,7 @@
 
 **Reglas del manual que cubre:** E6, E10, Manual 5.4, 8.2
 **Tipo:** Backend
-**Estado:** borrador
+**Estado:** implementada (etapa 9)
 **Ejemplo / referencia de prueba:** CA-POL-03 (detalle de POL-2026-000001)
 
 ## Objetivo

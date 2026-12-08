@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { Cliente, TipoDocumento } from './cliente.service';
 import { TipoVehiculo } from './catalogo.service';
+import type { Poliza } from './poliza.service';
 
 /** Cuerpo de calcular y de guardar (api.md 2). */
 export interface PedidoCotizacion {
@@ -93,5 +94,10 @@ export class CotizacionService {
 
   detalle(id: number): Observable<Cotizacion> {
     return this.http.get<Cotizacion>(`${this.base}/${id}`);
+  }
+
+  /** Emite la póliza; `fechaInicio` va como AAAA-MM-DD (api.md 2). */
+  emitir(id: number, fechaInicio: string): Observable<Poliza> {
+    return this.http.post<Poliza>(`${this.base}/${id}/poliza`, { fechaInicio });
   }
 }

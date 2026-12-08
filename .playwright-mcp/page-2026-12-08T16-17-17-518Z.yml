@@ -1,0 +1,95 @@
+- generic [ref=e2]:
+  - main [ref=e3]:
+    - heading "Cotizador de seguros" [level=1] [ref=e4]
+  - main [ref=e36]:
+    - heading "Nueva cotización" [level=2] [ref=e37]
+    - region "1. Cliente" [ref=e38]:
+      - heading "1. Cliente" [level=3] [ref=e39]
+      - generic [ref=e40]:
+        - generic [ref=e41]: Tipo de documento
+        - combobox "Tipo de documento" [ref=e42]:
+          - option "DNI" [selected]
+          - option "CUIT"
+        - generic [ref=e43]: Número de documento
+        - textbox "Número de documento" [ref=e44]: "30123456"
+        - button "Buscar" [ref=e45]
+      - generic [ref=e79]:
+        - term [ref=e80]: Nombre
+        - definition [ref=e81]: Lucía
+        - term [ref=e82]: Apellido
+        - definition [ref=e83]: Fernández
+        - term [ref=e84]: Nacimiento
+        - definition [ref=e85]: 15/03/2004
+        - term [ref=e86]: Edad
+        - definition [ref=e87]: "22"
+        - term [ref=e88]: Email
+        - definition [ref=e89]: lucia.fernandez@cliente.test
+        - term [ref=e90]: Teléfono
+        - definition [ref=e91]: 11-5555-0001
+        - term [ref=e92]: Domicilio
+        - definition [ref=e93]: Calle Ficticia 100
+        - term [ref=e94]: Localidad
+        - definition [ref=e95]: CABA
+        - term [ref=e96]: Provincia
+        - definition [ref=e97]: CABA
+    - group "2. Vehículo" [ref=e46]:
+      - generic [ref=e48]:
+        - generic [ref=e49]: Tipo de vehículo
+        - combobox "Tipo de vehículo" [ref=e50]:
+          - option "Seleccioná" [selected]
+          - option "Auto"
+          - option "Moto"
+          - option "Camioneta"
+          - option "Camión"
+        - generic [ref=e51]: Año
+        - combobox "Año" [ref=e52]:
+          - option "Seleccioná" [selected]
+          - option "2010"
+          - option "2011"
+          - option "2012"
+          - option "2013"
+          - option "2014"
+          - option "2015"
+          - option "2016"
+          - option "2017"
+          - option "2018"
+          - option "2019"
+          - option "2020"
+          - option "2021"
+          - option "2022"
+          - option "2023"
+          - option "2024"
+          - option "2025"
+          - option "2026"
+        - generic [ref=e53]: Marca
+        - combobox "Marca" [ref=e54]:
+          - option "Seleccioná" [selected]
+        - generic [ref=e55]: Modelo
+        - combobox "Modelo" [ref=e56]:
+          - option "Seleccioná" [selected]
+        - generic [ref=e57]: Versión
+        - combobox "Versión" [ref=e58]:
+          - option "Seleccioná" [selected]
+        - generic [ref=e59]: Uso
+        - combobox "Uso" [ref=e60]:
+          - option "Seleccioná" [selected]
+        - generic [ref=e61]: Patente
+        - textbox "Patente" [ref=e62]
+    - group "3. Plan y suma asegurada" [ref=e63]:
+      - generic [ref=e65]:
+        - paragraph [ref=e66]: Plan
+        - generic [ref=e67]:
+          - radio "RC — Responsabilidad civilDaños a terceros" [ref=e68]
+          - strong [ref=e69]: RC — Responsabilidad civil
+          - text: Daños a terceros
+        - generic [ref=e70]:
+          - radio "Terceros completoRC + robo e incendio totales y parciales + destrucción total + granizo + cristales" [ref=e71]
+          - strong [ref=e72]: Terceros completo
+          - text: RC + robo e incendio totales y parciales + destrucción total + granizo + cristales
+        - generic [ref=e73]:
+          - radio "Todo riesgoTerceros completo + daños parciales al propio vehículo" [ref=e74]
+          - strong [ref=e75]: Todo riesgo
+          - text: Terceros completo + daños parciales al propio vehículo
+        - generic [ref=e76]: Suma asegurada
+        - spinbutton "Suma asegurada" [ref=e77]
+      - button "Cotizar" [disabled] [ref=e78]

@@ -56,8 +56,8 @@ describe('Cotizaciones (Mis cotizaciones)', () => {
     expect(filas(el).length).toBe(20);
     const primera = filas(el)[0].textContent ?? '';
     for (const t of [
-      'COT-2026-000025', '30/11/2026', 'Lucía Fernández', 'AUTO Volkswagen Gol',
-      'Terceros completo', '$ 56.061,72', 'CALCULATED',
+      'COT-2026-000025', '30/11/2026', 'Lucía Fernández', 'Auto Volkswagen Gol',
+      'Terceros completo', '$ 56.061,72', 'Calculada',
     ]) {
       expect(primera).toContain(t);
     }
@@ -89,12 +89,16 @@ describe('Cotizaciones (Mis cotizaciones)', () => {
     expect(filas(el).length).toBe(25);
   });
 
-  it('FE: showsEmptyTableWhenNoQuotes', () => {
+  it('FE: showsEmptyListMessage_5_5', () => {
     const fixture = TestBed.createComponent(Cotizaciones);
     const http = TestBed.inject(HttpTestingController);
     fixture.detectChanges();
     pedido(http, 0, 20).flush({ contenido: [], page: 0, size: 20, totalElementos: 0, totalPaginas: 0 });
     fixture.detectChanges();
-    expect(filas(fixture.nativeElement).length).toBe(0);
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.textContent).toContain('Todavía no tenés cotizaciones');
+    expect(el.querySelector('table')).toBeNull();
+    expect(el.querySelector('#paginador')).toBeNull();
+    expect(el.querySelector('a[href="/cotizaciones/nueva"]')?.textContent).toContain('Nueva cotización');
   });
 });

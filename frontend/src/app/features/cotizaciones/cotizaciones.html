@@ -1,58 +1,73 @@
-<main class="cotizaciones">
-  <h2>Mis cotizaciones</h2>
-  <a routerLink="/cotizaciones/nueva">Nueva cotización</a>
+<main class="cotizaciones pagina">
+  <div class="encabezado">
+    <h2 nxHeadline="subsection-large">Mis cotizaciones</h2>
+    <a nxButton="primary" routerLink="/cotizaciones/nueva">Nueva cotización</a>
+  </div>
 
   @if (error(); as mensaje) {
-    <p role="alert" class="error">{{ mensaje }}</p>
+    <p role="alert" class="aviso aviso--error">{{ mensaje }}</p>
   }
 
-  <table>
-    <thead>
-      <tr>
-        <th>Número</th>
-        <th>Fecha</th>
-        <th>Cliente</th>
-        <th>Vehículo</th>
-        <th>Plan</th>
-        <th>Total mensual</th>
-        <th>Estado</th>
-      </tr>
-    </thead>
-    <tbody>
-      @for (c of pagina()?.contenido ?? []; track c.id) {
-        <tr>
-          <td><a [routerLink]="['/cotizaciones', c.id]">{{ c.numero }}</a></td>
-          <td>{{ c.creadaEn | date: 'dd/MM/yyyy' : '-0300' }}</td>
-          <td>{{ c.cliente }}</td>
-          <td>{{ c.vehiculo.tipo }} {{ c.vehiculo.marca }} {{ c.vehiculo.modelo }}</td>
-          <td>{{ c.plan }}</td>
-          <td>{{ c.totalMensual | pesos }}</td>
-          <td>{{ c.estado }}</td>
+  @if (pagina()?.totalElementos === 0) {
+    <p class="aviso vacio" role="status">Todavía no tenés cotizaciones</p>
+  } @else {
+    <div class="tabla-wrap">
+    <table nxTable>
+      <thead>
+        <tr nxTableRow>
+          <th nxHeaderCell>Número</th>
+          <th nxHeaderCell>Fecha</th>
+          <th nxHeaderCell>Cliente</th>
+          <th nxHeaderCell>Vehículo</th>
+          <th nxHeaderCell>Plan</th>
+          <th nxHeaderCell class="num">Total mensual</th>
+          <th nxHeaderCell>Estado</th>
         </tr>
-      }
-    </tbody>
-  </table>
-
-  @if (pagina(); as p) {
-    <div id="paginador">
-      <button type="button" id="anterior" [disabled]="p.page <= 0" (click)="cargar(p.page - 1)">
-        Anterior
-      </button>
-      <span>Página {{ p.page + 1 }} de {{ p.totalPaginas }}</span>
-      <button
-        type="button"
-        id="siguiente"
-        [disabled]="p.page + 1 >= p.totalPaginas"
-        (click)="cargar(p.page + 1)"
-      >
-        Siguiente
-      </button>
-      <label for="tamanio">Por página</label>
-      <select id="tamanio" [value]="size()" (change)="cambiarTamanio($any($event.target).value)">
-        @for (t of tamanos; track t) {
-          <option [value]="t" [selected]="t === size()">{{ t }}</option>
+      </thead>
+      <tbody>
+        @for (c of pagina()?.contenido ?? []; track c.id) {
+          <tr nxTableRow>
+            <td nxTableCell class="numero"><a [routerLink]="['/cotizaciones', c.id]">{{ c.numero }}</a></td>
+            <td nxTableCell>{{ c.creadaEn | date: 'dd/MM/yyyy' : '-0300' }}</td>
+            <td nxTableCell>{{ c.cliente }}</td>
+            <td nxTableCell>{{ tipo(c.vehiculo.tipo) }} {{ c.vehiculo.marca }} {{ c.vehiculo.modelo }}</td>
+            <td nxTableCell>{{ c.plan }}</td>
+            <td nxTableCell class="num">{{ c.totalMensual | pesos }}</td>
+            <td nxTableCell>{{ estado(c.estado) }}</td>
+          </tr>
         }
-      </select>
+      </tbody>
+    </table>
     </div>
+
+    @if (pagina(); as p) {
+      <div id="paginador">
+        <button nxButton="secondary small" type="button" id="anterior" [disabled]="p.page <= 0" (click)="cargar(p.page - 1)">
+          Anterior
+        </button>
+        <span>Página {{ p.page + 1 }} de {{ p.totalPaginas }}</span>
+        <button
+          nxButton="secondary small"
+          type="button"
+          id="siguiente"
+          [disabled]="p.page + 1 >= p.totalPaginas"
+          (click)="cargar(p.page + 1)"
+        >
+          Siguiente
+        </button>
+        <nx-formfield label="Por página" floatLabel="always" class="tamanio-campo">
+          <select
+            nxInput
+            id="tamanio"
+            [value]="size()"
+            (change)="cambiarTamanio($any($event.target).value)"
+          >
+            @for (t of tamanos; track t) {
+              <option [value]="t" [selected]="t === size()">{{ t }}</option>
+            }
+          </select>
+        </nx-formfield>
+      </div>
+    }
   }
 </main>

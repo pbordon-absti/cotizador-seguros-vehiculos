@@ -2,11 +2,15 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
+import { NxButtonModule } from '@allianz/ng-aquila/button';
+import { NxFormfieldModule } from '@allianz/ng-aquila/formfield';
+import { NxHeadlineModule } from '@allianz/ng-aquila/headline';
+import { NxInputModule } from '@allianz/ng-aquila/input';
 import { AuthService } from '../../core/auth/auth.service';
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, NxButtonModule, NxFormfieldModule, NxHeadlineModule, NxInputModule],
   templateUrl: './login.html',
   styleUrl: './login.css',
 })

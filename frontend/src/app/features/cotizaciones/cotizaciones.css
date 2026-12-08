@@ -1,5 +1,6 @@
-.cotizaciones { max-width: 960px; margin: 1rem auto; }
-table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
-th, td { text-align: left; padding: 0.25rem 0.5rem; border-bottom: 1px solid #ddd; }
-#paginador { display: flex; gap: 0.5rem; align-items: center; margin-top: 1rem; }
-.error { color: #b00020; }
+.encabezado { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.numero { white-space: nowrap; font-weight: 600; }
+td, th { padding-inline: var(--space-4); }
+#paginador { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; }
+#paginador span { color: var(--texto-suave); }
+.tamanio-campo { width: 8rem; margin-left: auto; }

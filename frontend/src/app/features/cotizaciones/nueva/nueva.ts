@@ -2,6 +2,11 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { DatePipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
+import { NxButtonModule } from '@allianz/ng-aquila/button';
+import { NxFormfieldModule } from '@allianz/ng-aquila/formfield';
+import { NxHeadlineModule } from '@allianz/ng-aquila/headline';
+import { NxInputModule } from '@allianz/ng-aquila/input';
+import { NxTableModule } from '@allianz/ng-aquila/table';
 import { merge, Observable, Subscription } from 'rxjs';
 import {
   CatalogoService,
@@ -22,7 +27,16 @@ import { Cliente, ClienteService, TipoDocumento } from '../../../core/api/client
 
 @Component({
   selector: 'app-nueva',
-  imports: [ReactiveFormsModule, DatePipe, PesosPipe],
+  imports: [
+    ReactiveFormsModule,
+    DatePipe,
+    PesosPipe,
+    NxButtonModule,
+    NxFormfieldModule,
+    NxHeadlineModule,
+    NxInputModule,
+    NxTableModule,
+  ],
   templateUrl: './nueva.html',
   styleUrl: './nueva.css',
 })

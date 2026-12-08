@@ -1,0 +1,4 @@
+.cabecera { background: var(--ui-02); border-bottom: 1px solid var(--borde); box-shadow: var(--elev-1); }
+.cabecera__in { max-width: 72rem; margin: 0 auto; padding: var(--space-4) var(--space-4); border-left: 4px solid var(--interactive-primary); padding-left: var(--space-4); }
+.marca { margin: 0; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; color: var(--text-01); }
+.marco { max-width: 72rem; margin: 0 auto; padding: var(--space-6) var(--space-4) var(--space-7); box-sizing: border-box; }

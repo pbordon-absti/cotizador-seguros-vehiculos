@@ -1,1 +1,251 @@
-/* You can add global styles to this file, and also import other style files */
+/*
+ * Tema claro: sobrescribe las variables de color de themes/aquila.css (oscuro).
+ * Se carga después de aquila.css (ver angular.json), por eso gana.
+ * Contraste de texto >= 4.5:1 sobre el fondo (WCAG AA aproximado).
+ */
+:root, :host {
+  /* Superficies */
+  --ui-background: #f5f7fa;
+  --ui-01: var(--ui-background);
+  --ui-02: #ffffff;
+  --ui-03: #e8eef4;
+  --ui-04: #b4c2d0;
+  --ui-05: #566575;
+  --ui-06: #7a8a9a;
+
+  /* Textos (text-02 = texto sobre el color de acento) */
+  --text-01: #14202b;
+  --text-02: #ffffff;
+
+  /* Acento azul e interacción */
+  --interactive-text: var(--interactive-primary);
+  --interactive-primary: #0b5cad;
+  --hover-primary: #094a8c;
+  --hover-secondary: #e1ebf5;
+  --active-primary: #073b70;
+  --hover-link: #094a8c;
+  --focus-box-shadow: 0 0 0 2px #ffffff, 0 0 0 6px #0b5cad;
+  --focus-inset-box-shadow: inset 0 0 0 4px #0b5cad, inset 0 0 0 6px #ffffff;
+
+  /* Estados */
+  --info: #3a5fa8;
+  --warning: #8a5a00;
+  --warning-hover: #744b00;
+  --warning-active: #5f3d00;
+  --danger: #b3261e;
+  --danger-hover: #8f1d17;
+  --danger-active: #701510;
+  --success: #1b7a2a;
+  --success-hover: #145f20;
+  --success-active: #0f4a19;
+
+  /* Deshabilitado y solo lectura */
+  --disabled-01: #6b7785;
+  --disabled-02: #c9d1d9;
+  --disabled-03: #e6eaee;
+  --disabled-04: rgba(11, 92, 173, 0.35);
+  --readonly-surface-color: #eef2f6;
+  --readonly-on-surface-color: #3d4a57;
+  --readonly-surface-active-color: #3d4a57;
+  --readonly-on-surface-active-color: #ffffff;
+
+  /* Sombras suaves para fondo claro */
+  --shadow-small-color: rgba(20, 32, 43, 0.2);
+  --shadow-large-color: rgba(20, 32, 43, 0.2);
+
+  /* Botones */
+  --button-primary-disabled-background-color: rgba(11, 92, 173, 0.4);
+  --button-primary-disabled-text-color: rgba(255, 255, 255, 0.85);
+  --button-secondary-disabled-text-color: rgba(11, 92, 173, 0.5);
+  --button-secondary-disabled-border-color: rgba(11, 92, 173, 0.4);
+  --button-secondary-text-color: var(--interactive-primary);
+  --button-secondary-hover-text-color: #ffffff;
+  --button-tertiary-danger-hover-background-color: #fbe9e7;
+  --button-tertiary-danger-hover-text-color: #8f1d17;
+  --button-tertiary-danger-active-background-color: #f5cfcb;
+  --button-tertiary-danger-active-text-color: #701510;
+
+  /* Insignias */
+  --badge-color: var(--text-01);
+  --badge-vibrant-color: #ffffff;
+  --badge-active-background-color: #cfe3f7;
+  --badge-positive-background-color: #d4f0d8;
+  --badge-critical-background-color: #f8d7d3;
+  --badge-negative-background-color: #fbefb8;
+  --badge-vibrant-background-color: #5f6b78;
+  --badge-vibrant-active-background-color: #0b5cad;
+  --badge-vibrant-positive-background-color: #1b7a2a;
+  --badge-vibrant-critical-background-color: #b3261e;
+  --badge-vibrant-negative-background-color: #8a5a00;
+
+  /* Tarjeta, campos y tabla */
+  --card-background-color: #ffffff;
+  --card-border-color: var(--ui-04);
+  --card-border-hover-color: #0b5cad;
+  --formfield-hover-border-color: var(--text-01);
+  --formfield-outline-background-color: #ffffff;
+  --formfield-outline-focus-background-color: #ffffff;
+  --formfield-outline-focus-box-shadow: 0 0 0 2px #0b5cad;
+  --table-cell-border-top-color: var(--ui-04);
+  --table-border-bottom-color: var(--ui-04);
+  --table-header-border-top-color: var(--ui-04);
+  --table-header-border-bottom-color: var(--ui-06);
+  --table-sticky-column-background-color: var(--ui-background);
+  --link-black-hover-color: #3d4a57;
+  --link-black-active-color: #14202b;
+}
+
+/*
+ * Sistema de diseño: tokens y componentes compartidos.
+ * Escala de espaciado de 4 px; radios, sombras y tipografía centralizados.
+ */
+:root {
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+
+  --radius-s: 6px;
+  --radius-m: 10px;
+
+  --elev-1: 0 1px 2px rgba(20, 32, 43, 0.06), 0 1px 3px rgba(20, 32, 43, 0.08);
+  --elev-2: 0 4px 12px rgba(20, 32, 43, 0.1), 0 2px 4px rgba(20, 32, 43, 0.06);
+
+  --borde: #d5dde6;
+  --texto-suave: #4a5866;
+  --exito-fondo: #e6f4e8;
+  --exito-borde: #9fd2a8;
+  --error-fondo: #fdecea;
+  --error-borde: #f0b3ad;
+  --transicion: 150ms ease;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--ui-background);
+  color: var(--text-01);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+h1, h2, h3, h4 { margin: 0; line-height: 1.25; }
+h2 { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.01em; }
+h3 { font-size: 1.125rem; font-weight: 600; }
+
+/* Enlaces: acento y subrayado, claros al foco */
+a:not([nxButton]):not(.nx-button) {
+  color: var(--interactive-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color var(--transicion);
+}
+a:not([nxButton]):not(.nx-button):hover { color: var(--hover-primary); }
+a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--interactive-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-s);
+}
+
+/* Botones: microinteracción y deshabilitado legible */
+button[nxButton], a[nxButton] {
+  transition: background-color var(--transicion), box-shadow var(--transicion), transform var(--transicion);
+}
+button[nxButton="primary"]:not(:disabled), a[nxButton="primary"] { box-shadow: var(--elev-1); }
+button[nxButton="primary"]:not(:disabled):hover, a[nxButton="primary"]:hover { box-shadow: var(--elev-2); transform: translateY(-1px); }
+button[nxButton]:disabled { cursor: not-allowed; }
+button[nxButton="primary"]:disabled { background-color: #8aa6c4; color: #ffffff; }
+
+/* Avisos */
+.aviso {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid;
+  border-radius: var(--radius-s);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.aviso::before {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.25rem;
+  text-align: center;
+}
+.aviso--exito { background: var(--exito-fondo); border-color: var(--exito-borde); color: #0f4a19; }
+.aviso--exito::before { content: '\2713'; background: var(--success); }
+.aviso--error { background: var(--error-fondo); border-color: var(--error-borde); color: #701510; }
+.aviso--error::before { content: '!'; background: var(--danger); }
+.campo-error { display: block; margin-top: calc(var(--space-2) * -1); color: var(--danger); font-size: 0.8125rem; }
+
+/* Tarjetas y secciones */
+.tarjeta, fieldset.tarjeta {
+  background: var(--ui-02);
+  border: 1px solid var(--borde);
+  border-radius: var(--radius-m);
+  box-shadow: var(--elev-1);
+  padding: var(--space-5);
+  margin: 0 0 var(--space-5);
+  min-width: 0;
+}
+.tarjeta > legend, .tarjeta > h3:first-child { padding: 0; margin-bottom: var(--space-4); }
+fieldset.tarjeta > legend { float: left; width: 100%; font-size: 1.125rem; font-weight: 600; margin-bottom: var(--space-4); }
+fieldset.tarjeta > legend + * { clear: both; }
+.pagina { display: grid; gap: var(--space-5); }
+.pagina > h2 { margin-bottom: 0; }
+.form-grid { display: grid; gap: var(--space-4); }
+.form-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.form-grid > .campo-error { grid-column: 1 / -1; }
+
+/* Listas de datos */
+dl.datos {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-2) var(--space-5);
+  margin: 0;
+}
+dl.datos dt { color: var(--texto-suave); font-weight: 500; }
+dl.datos dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+
+/* Tablas */
+.tabla-wrap { overflow-x: auto; border: 1px solid var(--borde); border-radius: var(--radius-m); background: var(--ui-02); box-shadow: var(--elev-1); }
+.tabla-wrap table { width: 100%; margin: 0; }
+table[nxTable] { width: 100%; }
+table[nxTable] th { background: var(--ui-03); color: var(--text-01); font-weight: 600; text-align: left; white-space: nowrap; }
+table[nxTable] tbody tr { transition: background-color var(--transicion); }
+table[nxTable] tbody tr:hover { background: #eef4fa; }
+table[nxTable] td.num, table[nxTable] th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Acciones */
+.acciones { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+
+/* Diálogo nativo: sin barra de scroll en la página */
+dialog {
+  width: min(26rem, calc(100vw - 2rem));
+  padding: var(--space-5);
+  background: var(--ui-02);
+  color: var(--text-01);
+  border: 1px solid var(--borde);
+  border-radius: var(--radius-m);
+  box-shadow: var(--elev-2);
+  box-sizing: border-box;
+}
+dialog::backdrop { background: rgba(20, 32, 43, 0.45); }
+body:has(dialog[open]) { overflow: hidden; }
+
+@media (max-width: 600px) {
+  .form-grid--2 { grid-template-columns: 1fr; }
+  dl.datos { grid-template-columns: 1fr; gap: 0; }
+  dl.datos dd { margin-bottom: var(--space-3); }
+  .tarjeta, fieldset.tarjeta { padding: var(--space-4); }
+}

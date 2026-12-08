@@ -1,3 +1,2 @@
-.login { max-width: 22rem; margin: 3rem auto; }
-form { display: flex; flex-direction: column; gap: 0.5rem; }
-.error, .campo-error { color: #b00020; }
+.login { display: block; max-width: 24rem; margin: var(--space-6) auto; padding: var(--space-6); box-shadow: var(--elev-2); }
+.login h2 { margin-bottom: var(--space-5); }

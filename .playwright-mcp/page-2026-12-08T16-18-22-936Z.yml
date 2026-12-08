@@ -1,0 +1,33 @@
+- generic [ref=f1e2]:
+  - main [ref=f1e3]:
+    - heading "Cotizador de seguros" [level=1] [ref=f1e4]
+  - main [ref=f1e97]:
+    - status [ref=f1e98]: Póliza POL-2026-000001 emitida correctamente
+    - heading "Póliza POL-2026-000001" [level=2] [ref=f1e99]
+    - generic [ref=f1e100]:
+      - term [ref=f1e101]: Número
+      - definition [ref=f1e102]: POL-2026-000001
+      - term [ref=f1e103]: Estado
+      - definition [ref=f1e104]: Activa
+      - term [ref=f1e105]: Inicio
+      - definition [ref=f1e106]: 08/12/2026
+      - term [ref=f1e107]: Fin
+      - definition [ref=f1e108]: 08/12/2027
+      - term [ref=f1e109]: Cotización de origen
+      - definition [ref=f1e110]:
+        - link "COT-2026-000001" [ref=f1e111] [cursor=pointer]:
+          - /url: /cotizaciones/1
+      - term [ref=f1e112]: Cliente
+      - definition [ref=f1e113]: Lucía Fernández (DNI 30123456)
+      - term [ref=f1e114]: Vehículo
+      - definition [ref=f1e115]: Volkswagen Gol Base 2018 — ABC123
+      - term [ref=f1e116]: Plan
+      - definition [ref=f1e117]: Terceros completo
+      - term [ref=f1e118]: Suma asegurada
+      - definition [ref=f1e119]: $ 10.800.000,00
+      - term [ref=f1e120]: Prima mensual
+      - definition [ref=f1e121]: $ 46.332,00
+      - term [ref=f1e122]: Impuestos
+      - definition [ref=f1e123]: $ 9.729,72
+      - term [ref=f1e124]: Total mensual
+      - definition [ref=f1e125]: $ 56.061,72

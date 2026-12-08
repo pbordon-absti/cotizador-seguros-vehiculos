@@ -195,7 +195,7 @@ Salvo que se diga otra cosa: cotización `COT-2026-000001` de Ana, guardada con 
 | CA-EMI-14 | E3 | Cotización guardada el 2026-11-19; reloj 2026-12-05 | Emitir | 409, `COTIZACION_VENCIDA`, "La cotización está vencida. Generá una nueva"; la cotización queda `EXPIRED` | `rejectsExpiredQuote_E3()` |
 | CA-EMI-15 | E3 | Ídem; reloj 2026-12-04 (día 15) | Emitir con `fechaInicio` 2026-12-04 | 201 | `emitsOnDay15_E3()` |
 | CA-EMI-16 | E1 | Cotización ya persistida como `EXPIRED` | Emitir | 409 `COTIZACION_VENCIDA` | `rejectsEmittingNonCalculatedQuote_E1()` |
-| CA-EMI-17 | E5 | Reloj 2026-11-19 | Emitir con `fechaInicio` 2026-12-31 | `fechaFin` 2027-12-31 | `endsSameDayNextYear_E5()` |
+| CA-EMI-17 | E5 | Cotización guardada el 2026-11-19; reloj 2026-12-04 (día 15) | Emitir con `fechaInicio` 2026-12-31 | `fechaFin` 2027-12-31 | `endsSameDayNextYear_E5()` |
 | CA-EMI-18 | E5 | Reloj 2027-02-20, cotización guardada ese día | Emitir con `fechaInicio` 2027-02-28 | `fechaFin` 2028-02-28 | `endsFeb28NextYear_E5()` |
 | CA-EMI-19 | E5 | Reloj 2028-02-20, cotización guardada ese día | Emitir con `fechaInicio` 2028-02-29 | `fechaFin` 2029-02-28 (2029 no es bisiesto) | `leapDayEndsFeb28_E5()` |
 | CA-EMI-20 | E5 | Reloj 2027-02-20, cotización guardada ese día | Emitir con `fechaInicio` 2027-02-29 | 400 `PARAMETRO_INVALIDO` (esa fecha no existe) | `rejectsFeb29InNonLeapYear_E5()` |
@@ -260,6 +260,7 @@ Pruebas de componente con la API simulada. Los textos son los del manual.
 | CA-FE-25 | Manual 5.1 | Sesión vencida: la API responde 401 `NO_AUTENTICADO` | Cualquier pedido | Lleva a `/login` | `FE: redirectsToLoginOnExpiredSession` |
 | CA-FE-26 | Manual 5.4, 8.2 | Detalle de póliza | Abre `/polizas/1` (la API devuelve la póliza de CA-EMI-01) | Muestra número "POL-2026-000001", estado "Activa", inicio 20/11/2026, fin 20/11/2027, cotización de origen "COT-2026-000001" con enlace, cliente, vehículo, plan, suma, prima "$ 46.332,00", impuestos "$ 9.729,72" y total "$ 56.061,72"; todo en solo lectura | `FE: showsPolicyDetail_5_4` |
 | CA-FE-27 | Manual 5.3 | Detalle de cotización | Abre `/cotizaciones/1` (la API devuelve la cotización de CA-COT-24) | Muestra número, estado, fecha de creación 19/11/2026, vencimiento 04/12/2026, cliente, vehículo, plan, suma y el desglose completo con cada factor; todo en solo lectura | `FE: showsQuoteDetail_5_3` |
+| CA-FE-28 | Manual 5.5, 9 | La API devuelve `contenido` vacío y `totalElementos` 0 | Abre Mis cotizaciones | Muestra "Todavía no tenés cotizaciones"; no muestra tabla ni paginador; el botón **Nueva cotización** sigue visible | `FE: showsEmptyListMessage_5_5` |
 
 ## 12. Datos iniciales
 

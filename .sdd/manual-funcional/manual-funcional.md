@@ -172,6 +172,7 @@ Muestra, en solo lectura:
 - El estado que se ve es el real: una cotización vencida se muestra **Vencida** aunque no se haya abierto (relevamiento #37).
 - Muestra **solo las cotizaciones del productor que ingresó**.
 - Al hacer clic en una cotización se abre su detalle.
+- **Sin cotizaciones:** si el productor no tiene ninguna, se muestra el mensaje "Todavía no tenés cotizaciones" y no se muestra el paginador (relevamiento #45).
 
 ---
 
@@ -423,6 +424,7 @@ Una póliza con fecha de inicio futura se muestra como Activa desde su emisión.
 | Intento de emitir una cotización ya emitida | Esta cotización ya fue emitida (póliza [número]) |
 | Fecha de inicio pasada o a más de 30 días | La fecha de inicio debe estar entre hoy y los próximos 30 días |
 | Cotización o póliza de otro productor, o inexistente | Cotización no encontrada / Póliza no encontrada |
+| Productor sin cotizaciones (Mis cotizaciones) | Todavía no tenés cotizaciones |
 | Cotización guardada | Cotización [número] guardada |
 | Póliza emitida | Póliza [número] emitida correctamente |
 | Sin respuesta del servidor, o respuesta sin mensaje | No pudimos comunicarnos con el servidor. Verificá tu conexión e intentá nuevamente en unos instantes. |
@@ -453,3 +455,4 @@ Una póliza con fecha de inicio futura se muestra como Activa desde su emisión.
 | 1.0 | 19/11/2026 | Versión del material de referencia (`../fuentes/referencia/manual-funcional-ref.md`) |
 | 1.1 | 30/11/2026 | Adoptado como manual del proyecto. Se precisan: sesión de 8 h (5.1), listado y estado real (5.5), sin listado de pólizas (5.3), C5, S4, Q3, E5, impuestos sobre prima redondeada (7.1). Origen: relevamiento 2.1, decisiones 36 a 43 |
 | 1.2 | 30/11/2026 | S4: sin redondeo a miles (solo 2 decimales). 5.5: listado paginado de 20 en 20. E5: validación de año bisiesto. Origen: relevamiento #38, #39, #43 |
+| 1.3 | 08/12/2026 | 5.5 y sección 9: mensaje de listado sin cotizaciones, sin paginador. Origen: relevamiento #45 |

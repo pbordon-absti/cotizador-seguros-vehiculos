@@ -2,13 +2,28 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { DatePipe } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { NxButtonModule } from '@allianz/ng-aquila/button';
+import { NxFormfieldModule } from '@allianz/ng-aquila/formfield';
+import { NxHeadlineModule } from '@allianz/ng-aquila/headline';
+import { NxInputModule } from '@allianz/ng-aquila/input';
+import { NxTableModule } from '@allianz/ng-aquila/table';
 import { CotizacionService, PaginaCotizaciones } from '../../core/api/cotizacion.service';
 import { PesosPipe } from '../../shared/importes';
+import { etiquetaEstadoCotizacion, etiquetaTipoVehiculo } from '../../shared/presentacion';
 
 /** HU-14: Mis cotizaciones (Manual 5.5). El orden lo define el servidor. */
 @Component({
   selector: 'app-cotizaciones',
-  imports: [DatePipe, RouterLink, PesosPipe],
+  imports: [
+    DatePipe,
+    RouterLink,
+    PesosPipe,
+    NxButtonModule,
+    NxFormfieldModule,
+    NxHeadlineModule,
+    NxInputModule,
+    NxTableModule,
+  ],
   templateUrl: './cotizaciones.html',
   styleUrl: './cotizaciones.css',
 })
@@ -16,6 +31,8 @@ export class Cotizaciones {
   private readonly servicio = inject(CotizacionService);
 
   // Tamaños ofrecidos: nunca más de 100 (D-23).
+  protected readonly estado = etiquetaEstadoCotizacion;
+  protected readonly tipo = etiquetaTipoVehiculo;
   protected readonly tamanos = [20, 50, 100];
   protected readonly pagina = signal<PaginaCotizaciones | null>(null);
   protected readonly size = signal(20);

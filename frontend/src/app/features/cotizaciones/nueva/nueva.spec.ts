@@ -444,7 +444,7 @@ describe('Nueva cotización, Bloque 3 (Plan, suma, cotizar y guardar)', () => {
     req.flush({ ...CALCULO, id: 7, numero: 'COT-2026-000001', estado: 'CALCULATED', creadaEn: '2026-11-30T10:00:00-03:00', venceEl: '2026-12-15' }, { status: 201, statusText: 'Created' });
     await ctx.harness.fixture.whenStable();
     expect(TestBed.inject(Router).url).toBe('/cotizaciones/7');
-    ctx.http.expectOne(`${api}/cotizaciones/7`).flush({ ...CALCULO, id: 7, numero: 'COT-2026-000001', estado: 'CALCULATED', poliza: null });
+    ctx.http.expectOne(`${api}/cotizaciones/7`).flush({ ...CALCULO, id: 7, numero: 'COT-2026-000001', estado: 'CALCULATED', creadaEn: '2026-11-30T10:00:00-03:00', venceEl: '2026-12-15', poliza: null });
     ctx.harness.detectChanges();
     expect(ctx.harness.routeNativeElement?.textContent).toContain('Cotización COT-2026-000001 guardada');
   });

@@ -1,0 +1,144 @@
+- generic [ref=e2]:
+  - main [ref=e3]:
+    - heading "Cotizador de seguros" [level=1] [ref=e4]
+  - main [ref=e36]:
+    - heading "Nueva cotización" [level=2] [ref=e37]
+    - region "1. Cliente" [ref=e38]:
+      - heading "1. Cliente" [level=3] [ref=e39]
+      - generic [ref=e40]:
+        - generic [ref=e41]: Tipo de documento
+        - combobox "Tipo de documento" [ref=e42]:
+          - option "DNI" [selected]
+          - option "CUIT"
+        - generic [ref=e43]: Número de documento
+        - textbox "Número de documento" [ref=e44]: "30123456"
+        - button "Buscar" [ref=e45]
+      - generic [ref=e79]:
+        - term [ref=e80]: Nombre
+        - definition [ref=e81]: Lucía
+        - term [ref=e82]: Apellido
+        - definition [ref=e83]: Fernández
+        - term [ref=e84]: Nacimiento
+        - definition [ref=e85]: 15/03/2004
+        - term [ref=e86]: Edad
+        - definition [ref=e87]: "22"
+        - term [ref=e88]: Email
+        - definition [ref=e89]: lucia.fernandez@cliente.test
+        - term [ref=e90]: Teléfono
+        - definition [ref=e91]: 11-5555-0001
+        - term [ref=e92]: Domicilio
+        - definition [ref=e93]: Calle Ficticia 100
+        - term [ref=e94]: Localidad
+        - definition [ref=e95]: CABA
+        - term [ref=e96]: Provincia
+        - definition [ref=e97]: CABA
+    - group "2. Vehículo" [ref=e46]:
+      - generic [ref=e48]:
+        - generic [ref=e49]: Tipo de vehículo
+        - combobox "Tipo de vehículo" [ref=e50]:
+          - option "Seleccioná"
+          - option "Auto" [selected]
+          - option "Moto"
+          - option "Camioneta"
+          - option "Camión"
+        - generic [ref=e51]: Año
+        - combobox "Año" [ref=e52]:
+          - option "Seleccioná"
+          - option "2010"
+          - option "2011"
+          - option "2012"
+          - option "2013"
+          - option "2014"
+          - option "2015"
+          - option "2016"
+          - option "2017"
+          - option "2018" [selected]
+          - option "2019"
+          - option "2020"
+          - option "2021"
+          - option "2022"
+          - option "2023"
+          - option "2024"
+          - option "2025"
+          - option "2026"
+        - generic [ref=e53]: Marca
+        - combobox "Marca" [ref=e54]:
+          - option "Seleccioná"
+          - option "Toyota"
+          - option "Volkswagen" [selected]
+          - option "Fiat"
+        - generic [ref=e55]: Modelo
+        - combobox "Modelo" [ref=e56]:
+          - option "Seleccioná"
+          - option "Gol" [selected]
+          - option "Polo"
+        - generic [ref=e57]: Versión
+        - combobox "Versión" [ref=e58]:
+          - option "Seleccioná"
+          - option "Base" [selected]
+          - option "Full"
+        - generic [ref=e59]: Uso
+        - combobox "Uso" [ref=e60]:
+          - option "Seleccioná"
+          - option "Particular" [selected]
+          - option "Comercial"
+          - option "Taxi / remís"
+          - option "Delivery"
+        - generic [ref=e61]: Patente
+        - textbox "Patente" [ref=e62]: ABC123
+    - group "3. Plan y suma asegurada" [ref=e63]:
+      - generic [ref=e65]:
+        - paragraph [ref=e66]: Plan
+        - generic [ref=e67]:
+          - radio "RC — Responsabilidad civilDaños a terceros" [ref=e68]
+          - strong [ref=e69]: RC — Responsabilidad civil
+          - text: Daños a terceros
+        - generic [ref=e70]:
+          - radio "Terceros completoRC + robo e incendio totales y parciales + destrucción total + granizo + cristales" [checked] [ref=e71]
+          - strong [ref=e72]: Terceros completo
+          - text: RC + robo e incendio totales y parciales + destrucción total + granizo + cristales
+        - generic [ref=e73]:
+          - radio "Todo riesgoTerceros completo + daños parciales al propio vehículo" [ref=e74]
+          - strong [ref=e75]: Todo riesgo
+          - text: Terceros completo + daños parciales al propio vehículo
+        - paragraph [ref=e98]: "Mínimo: $ 8.640.000 · Máximo: $ 12.960.000"
+        - generic [ref=e76]: Suma asegurada
+        - spinbutton "Suma asegurada" [ref=e77]: "10800000"
+      - button "Cotizar" [ref=e78]
+    - region "Resultado" [ref=e99]:
+      - heading "Resultado" [level=3] [ref=e100]
+      - table [ref=e101]:
+        - rowgroup [ref=e102]:
+          - row [ref=e103]:
+            - columnheader "Concepto" [ref=e104]
+            - columnheader "Factor" [ref=e105]
+            - columnheader "Importe" [ref=e106]
+        - rowgroup [ref=e107]:
+          - row [ref=e108]:
+            - cell "Base del plan" [ref=e109]
+            - cell [ref=e110]
+            - cell "$ 27.000,00" [ref=e111]
+          - row [ref=e112]:
+            - cell "Factor geográfico" [ref=e113]
+            - cell "1,20" [ref=e114]
+            - cell "$ 32.400,00" [ref=e115]
+          - row [ref=e116]:
+            - cell "Factor de uso" [ref=e117]
+            - cell "1,00" [ref=e118]
+            - cell "$ 32.400,00" [ref=e119]
+          - row [ref=e120]:
+            - cell "Factor de antigüedad" [ref=e121]
+            - cell "1,10" [ref=e122]
+            - cell "$ 35.640,00" [ref=e123]
+          - row [ref=e124]:
+            - cell "Factor de edad" [ref=e125]
+            - cell "1,30" [ref=e126]
+            - cell "$ 46.332,00" [ref=e127]
+      - generic [ref=e128]:
+        - term [ref=e129]: Prima mensual
+        - definition [ref=e130]: $ 46.332,00
+        - term [ref=e131]: Impuestos
+        - definition [ref=e132]: $ 9.729,72
+        - term [ref=e133]: Total mensual
+        - definition [ref=e134]: $ 56.061,72
+      - button "Guardar cotización" [ref=e135]

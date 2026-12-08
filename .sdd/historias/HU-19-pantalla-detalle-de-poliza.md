@@ -2,7 +2,7 @@
 
 **Reglas del manual que cubre:** E6, Manual 5.4, 8.2
 **Tipo:** Frontend
-**Estado:** borrador
+**Estado:** implementada (etapa 9)
 **Ejemplo / referencia de prueba:** CA-FE-26
 
 ## Objetivo

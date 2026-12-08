@@ -1,0 +1,2 @@
+[     190ms] [LOG] Angular is running in development mode. @ http://localhost:4200/@fs/C:/Users/ABSTI/Desktop/Equipo%20IA/marco_de_trabajo/frontend/.angular/cache/20.3.43/frontend/vite/deps/chunk-COVQXED3.js?v=f7fb011e:14956
+[   11721ms] [ERROR] Failed to load resource: the server responded with a status of 401 () @ http://localhost:8080/api/auth/login:1

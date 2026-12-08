@@ -8,6 +8,41 @@ Control: toda entrada responde a una instrucción del usuario, que tiene control
 
 ---
 
+## 2026-12-08 — Mensaje de lista vacía en Mis cotizaciones (DEC-076)
+- **Documentos:** relevamiento #45; manual 5.5 y sección 9 (v1.3); HU-14; nuevo CA-FE-28 en `criterios-de-aceptacion.md`; PEN-60 resuelta.
+- **Frontend:** `cotizaciones.html` muestra el mensaje y oculta tabla y paginador cuando `totalElementos` es 0; test `FE: showsEmptyListMessage_5_5`. `ng test` 39 de 39; `ng build` sin avisos.
+
+## 2026-12-08 — Rediseño visual (DEC-075)
+- **Frontend:** nuevo sistema visual en `styles.css` y en las 6 pantallas (avisos con color, tarjetas, tabla, selects sin superposición, enlace y diálogo). `ng test` 39 de 39; `ng build` sin avisos, bundle inicial 478 kB. Sin revisión visual en navegador. Hallazgos previos de `qa-e2e`: A y B son del entorno de desarrollo, no del código. PEN-60 abierta.
+
+## 2026-12-08 — Skill de diseño `design-taste-frontend` (DEC-074)
+- Instalada con `npx skills add Leonxlnx/taste-skill` en `.agents/skills/design-taste-frontend/` (con enlace en `.claude/skills/`). Son unos 3.300 archivos de terceros, no del proyecto. Sin cambios de código. Pendiente: rediseño visual tras el informe de `qa-e2e`.
+
+## 2026-12-08 — Tema claro, rutas lazy y marco sin `<main>` anidado (DEC-073)
+- **Frontend:** `styles.css` con tema claro; `app.routes.ts` con `loadComponent` (bundle inicial 484 kB); `app.html` con `<div class="marco">`. `ng test` 39 de 39; `ng build` sin avisos. Sin revisión visual en navegador.
+
+## 2026-12-08 — UI con ng-aquila (DEC-071, DEC-072)
+- **Frontend:** las 6 pantallas (marco, login, Mis cotizaciones, nueva, detalle de cotización, detalle de póliza) usan `ng-aquila` 20.7.0 con `aquila.css` + `normalize.css`. Se conservaron ids, `<dialog>`, textos y mensajes de la API. `ng test`: 39 de 39, sin ajustar tests. `ng build` compila con aviso de presupuesto. Sin revisión visual en navegador.
+- Archivos: `package.json`, `package-lock.json`, `angular.json`, `app.config.ts`, `app.{ts,html,css}`, `login/`, `cotizaciones/`, `nueva/`, `detalle/detalle.ts`, `polizas/poliza.ts`.
+
+## 2026-12-08 — Brand Kit: decisión de tema (sin código)
+- Solo documentación: el usuario eligió el tema A1 en todas las pantallas y reemplazar los estilos pantalla por pantalla. Se registra DEC-070 y PEN-59 (registry Nexus y compatibilidad con Angular 20). No se instaló nada. El usuario eligió después usar `ng-aquila` 20.x con tema `aposin` (DEC-071, reemplaza a DEC-070). `decisiones.md`, `pendientes.md`.
+
+## 2026-12-08 — Mis cotizaciones en español (corrección tras la etapa de cierre)
+- **Frontend:** el listado muestra el estado (Calculada / Vencida / Emitida) y el tipo de vehículo (Auto / Moto / Camioneta / Camión) en español. Etiquetas compartidas en `shared/presentacion.ts` (el detalle las reutiliza). `cotizaciones.{ts,html}`, `cotizaciones.spec.ts` (`FE: showsFirstPage_5_5`), `detalle/detalle.ts`. `ng test`: 39 de 39 pasan.
+- Cierre E2E-01…06: los 6 escenarios pasan (capturas en `e2e-capturas/`).
+- Decisiones: DEC-069 (vigente; reemplaza parte de DEC-064). PEN-56 queda solo con los tamaños de página.
+
+## 2026-12-08 — Etapa 9: pólizas (`policies`, HU-09, 10, 18, 19)
+- **Backend:** `POST /api/cotizaciones/{id}/poliza` (un método transaccional: bloqueo `FOR UPDATE` por id y productor, vencimiento, ya emitida, vencida, fecha en [hoy, hoy+30], número POL, `fecha_fin` = +1 año, cotización a `EMITTED`; el pase a `EXPIRED` se conserva aunque el pedido falle) y `GET /api/polizas/{id}` (aplica el vencimiento; ajena o inexistente = 404). Módulo `poliza` (web, service, repository, domain). La póliza no copia datos: se leen de la cotización (E6).
+- **Frontend:** `/cotizaciones/:id` completo (detalle, desglose, botón Emitir póliza, diálogo de fecha con envío único y mensaje de la API tal cual) y `/polizas/:id` (`features/polizas`), `PolizaService`, `shared/fechas.ts` y `shared/presentacion.ts`.
+- **Tests (backend 215 y frontend 39, todos en verde):** CA-EMI-01…23 y CA-POL-01…06 con el nombre exacto de la SPEC (`PolizaApiTest`, más `policyEndpointsRequireToken_E10`), CA-EMI-13 con dos hilos reales; CA-FE-17…21, 26 y 27. CA-EMI-24 ya estaba (etapa 8).
+- **SPEC corregida a pedido del usuario:** CA-EMI-17 contradecía E4 (hoy + 42 días); ahora dice cotización guardada el 2026-11-19 y reloj 2026-12-04, como ya probaba el test (DEC-067 vigente, PEN-58 cerrada). Archivo: `.sdd/spec/criterios-de-aceptacion.md`.
+- **Arranque real verificado:** backend y frontend arriba; `curl` a emitir (sin fecha 400, fuera de rango 422, mal formada 400, correcta 201 POL-2026-000001, repetida 409, cotización inexistente 404) y a `GET /polizas/{id}` (200, 404, sin token 401) coincide con `api.md`. Se detuvieron con `detener.py`. Quedó la póliza POL-2026-000001 (cotización 1) en la base local.
+- **Revisión (`revisor-spec`):** sin bloqueantes de código; todos los criterios de la etapa tienen test. Menores sin cambios: el "30 días" fijo en el mensaje de `PolizaService` y en `detalle.ts` (el límite real sale de `INICIO_MAX_DIAS`). Los agentes escribieron código y tests en la misma pasada (no se vio fallar cada test antes).
+- Archivos: `backend/src/main/java/.../poliza/`, `backend/src/test/java/.../poliza/PolizaApiTest.java`, `frontend/src/app/{core/api,shared,features/polizas,features/cotizaciones/detalle}/`, `frontend/src/app/app.routes.ts`, `.sdd/historias/HU-09, 10, 18, 19`, `.sdd/decisiones.md`, `.sdd/pendientes.md`.
+- Decisiones: DEC-066, DEC-067 y DEC-068 (vigentes). PEN-58 cerrada.
+
 ## 2026-12-08 — Etapa 8: cotizaciones (`quotes`, HU-06, 07, 08, 14, 17)
 - **Backend:** `POST /api/cotizaciones` (recalcula, numera `COT-AAAA-NNNNNN` con UPSERT en la misma transacción y guarda con todos los valores usados), `GET /api/cotizaciones/{id}` (valores guardados, aplica vencimiento, `poliza` nulo o `{id,numero}`) y `GET /api/cotizaciones?page=&size=` (paginado, vence todas las del productor antes de listar). Módulos `numeracion` y `cotizacion` (repository, service, DTO). `ClienteConEdad` pasa a `cliente/domain` (DEC-065).
 - **Frontend:** Bloque 3 de `nueva` (plan, suma con rango, Cotizar, Guardar cotización), `/cotizaciones` con tabla y paginador (hasta 100), pantalla mínima `/cotizaciones/:id` (DEC-062), servicios `valuacion` y `cotizacion`, formato de pesos en `shared/importes.ts`.

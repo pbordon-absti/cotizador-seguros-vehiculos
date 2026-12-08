@@ -2,7 +2,7 @@
 
 **Reglas del manual que cubre:** Manual 5.5
 **Tipo:** Frontend
-**Estado:** implementada (etapa 8)
+**Estado:** implementada (etapa 8 y CA-FE-28)
 **Ejemplo / referencia de prueba:** CA-FE-22
 
 ## Objetivo
@@ -23,7 +23,7 @@ Construir `/cotizaciones`: el listado paginado de las cotizaciones del productor
 
 ## Respuestas posibles
 - Éxito: tabla con paginador
-- Sin cotizaciones: tabla vacía
+- Sin cotizaciones: mensaje "Todavía no tenés cotizaciones" y sin paginador (Relev. #45)
 - 401: vuelve a `/login`
 
 ## Consideraciones
@@ -34,5 +34,6 @@ Construir `/cotizaciones`: el listado paginado de las cotizaciones del productor
 
 ## Criterios de aceptación
 - **Listado y paginador:** CA-FE-22, CA-FE-23, CA-FE-24
+- **Sin cotizaciones:** CA-FE-28
 - Los textos que muestra la pantalla son los del manual (sección 9), sin reescribirlos.
 - Los criterios listados están definidos con datos y fechas fijos en `../spec/criterios-de-aceptacion.md`; cada uno es un test automático y esta historia se da por hecha cuando pasan todos.

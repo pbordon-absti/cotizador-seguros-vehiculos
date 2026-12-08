@@ -4,27 +4,171 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { Detalle } from './detalle';
+import { PolizaDetalle } from '../../polizas/poliza';
+import { HOY } from '../../../shared/fechas';
 import { environment } from '../../../../environments/environment';
 
-describe('Detalle de cotización (versión mínima)', () => {
-  it('FE: showsSavedMessageAndNumber', async () => {
+const API = environment.apiUrl;
+
+/** Cotización de CA-COT-24 (tras CA-COT-01), con la forma de api.md. */
+function cotizacion(estado: string, poliza: { id: number; numero: string } | null = null) {
+  return {
+    id: 1,
+    numero: 'COT-2026-000001',
+    estado,
+    creadaEn: '2026-11-19T10:00:00-03:00',
+    venceEl: '2026-12-04',
+    poliza,
+    cliente: {
+      id: 1, tipoDocumento: 'DNI', numeroDocumento: '30123456',
+      nombre: 'Lucía', apellido: 'Fernández', razonSocial: null,
+    },
+    vehiculo: {
+      tipo: 'AUTO', marca: 'Volkswagen', modelo: 'Gol', version: '1.6 Trendline',
+      anioFabricacion: 2020, antiguedad: 6, patente: 'AB123CD', tipoUso: 'PARTICULAR',
+    },
+    plan: { codigo: 'TERCEROS_COMPLETO', nombre: 'Terceros completo', tasaMensual: 0.0025 },
+    suma: { asegurada: 10800000, sugerida: 10800000, minima: 8640000, maxima: 12960000 },
+    desglose: [
+      { concepto: 'Base del plan', factor: null, importe: 27000.0 },
+      { concepto: 'Factor geográfico', factor: 1.2, importe: 32400.0 },
+      { concepto: 'Factor de uso', factor: 1.0, importe: 32400.0 },
+      { concepto: 'Factor de antigüedad', factor: 1.1, importe: 35640.0 },
+      { concepto: 'Factor de edad', factor: 1.3, importe: 46332.0 },
+    ],
+    primaMensual: 46332.0,
+    porcentajeImpuesto: 0.21,
+    impuestos: 9729.72,
+    totalMensual: 56061.72,
+  };
+}
+
+describe('Detalle de cotización', () => {
+  let harness: RouterTestingHarness;
+  let http: HttpTestingController;
+
+  async function abrir(
+    estado: string,
+    poliza: { id: number; numero: string } | null = null,
+    state?: Record<string, string>,
+  ) {
     TestBed.configureTestingModule({
       providers: [
-        provideRouter([{ path: 'cotizaciones/:id', component: Detalle }]),
+        provideRouter([
+          { path: 'cotizaciones/:id', component: Detalle },
+          { path: 'polizas/:id', component: PolizaDetalle },
+        ]),
         provideHttpClient(),
         provideHttpClientTesting(),
+        { provide: HOY, useValue: () => '2026-11-19' },
       ],
     });
-    const harness = await RouterTestingHarness.create();
-    await TestBed.inject(Router).navigate(['/cotizaciones', 1], {
-      state: { mensaje: 'Cotización COT-2026-000001 guardada' },
-    });
-    TestBed.inject(HttpTestingController)
-      .expectOne(`${environment.apiUrl}/api/cotizaciones/1`)
-      .flush({ id: 1, numero: 'COT-2026-000001', estado: 'CALCULATED' });
+    harness = await RouterTestingHarness.create();
+    http = TestBed.inject(HttpTestingController);
+    await TestBed.inject(Router).navigate(['/cotizaciones', 1], { state });
+    http.expectOne(`${API}/api/cotizaciones/1`).flush(cotizacion(estado, poliza));
     harness.detectChanges();
-    const texto = (harness.routeNativeElement as HTMLElement).textContent ?? '';
-    expect(texto).toContain('Cotización COT-2026-000001 guardada');
-    expect(texto).toContain('COT-2026-000001');
+  }
+
+  const el = () => harness.routeNativeElement as HTMLElement;
+  const boton = () => el().querySelector('#emitir') as HTMLButtonElement;
+
+  it('FE: showsSavedMessageAndNumber', async () => {
+    await abrir('CALCULATED', null, { mensaje: 'Cotización COT-2026-000001 guardada' });
+    expect(el().textContent).toContain('Cotización COT-2026-000001 guardada');
+    expect(el().textContent).toContain('COT-2026-000001');
+  });
+
+  // CA-FE-27
+  it('FE: showsQuoteDetail_5_3', async () => {
+    await abrir('CALCULATED');
+    const t = el().textContent ?? '';
+    expect(t).toContain('COT-2026-000001');
+    expect(t).toContain('Calculada');
+    expect(t).toContain('19/11/2026');
+    expect(t).toContain('04/12/2026');
+    expect(t).toContain('Lucía Fernández');
+    expect(t).toContain('Volkswagen Gol');
+    expect(t).toContain('Terceros completo');
+    expect(t).toContain('$ 10.800.000,00');
+    for (const c of ['Base del plan', 'Factor geográfico', 'Factor de uso', 'Factor de antigüedad', 'Factor de edad']) {
+      expect(t).toContain(c);
+    }
+    expect(t).toContain('1,20');
+    expect(t).toContain('1,30');
+    expect(t).toContain('$ 46.332,00');
+    expect(t).toContain('$ 9.729,72');
+    expect(t).toContain('$ 56.061,72');
+    expect(el().querySelectorAll('input:not(dialog input), textarea, select').length).toBe(0);
+  });
+
+  // CA-FE-17
+  it('FE: emitEnabledWhenCalculated', async () => {
+    await abrir('CALCULATED');
+    expect(boton().disabled).toBeFalse();
+  });
+
+  // CA-FE-18
+  it('FE: emitDisabledWhenNotCalculated', async () => {
+    await abrir('EXPIRED');
+    expect(boton().disabled).toBeTrue();
+    TestBed.resetTestingModule();
+    await abrir('EMITTED', { id: 9, numero: 'POL-2026-000001' });
+    expect(boton().disabled).toBeTrue();
+    const enlace = el().querySelector('a[href="/polizas/9"]');
+    expect(enlace?.textContent).toContain('POL-2026-000001');
+  });
+
+  // CA-FE-19
+  it('FE: startDateDialogLimits_E4', async () => {
+    await abrir('CALCULATED');
+    boton().click();
+    harness.detectChanges();
+    const dialogo = el().querySelector('dialog') as HTMLDialogElement;
+    const fecha = dialogo.querySelector('input[type=date]') as HTMLInputElement;
+    expect(dialogo.open).toBeTrue();
+    expect(fecha.value).toBe('2026-11-19');
+    expect(fecha.min).toBe('2026-11-19');
+    expect(fecha.max).toBe('2026-12-19');
+    dialogo.close();
+  });
+
+  // CA-FE-20
+  it('FE: emitSendsSingleRequest_E2', async () => {
+    await abrir('CALCULATED');
+    boton().click();
+    harness.detectChanges();
+    const confirmar = el().querySelector('#confirmar-emision') as HTMLButtonElement;
+    confirmar.click();
+    confirmar.click();
+    harness.detectChanges();
+    expect(confirmar.disabled).toBeTrue();
+    const req = http.expectOne(`${API}/api/cotizaciones/1/poliza`);
+    expect(req.request.body).toEqual({ fechaInicio: '2026-11-19' });
+    req.flush({ id: 9, numero: 'POL-2026-000001' }, { status: 201, statusText: 'Created' });
+    await harness.fixture.whenStable();
+    http.expectOne(`${API}/api/polizas/9`).flush({
+      ...cotizacion('EMITTED'), id: 9, numero: 'POL-2026-000001', estado: 'ACTIVE',
+      fechaInicio: '2026-11-19', fechaFin: '2027-11-19', cotizacion: { id: 1, numero: 'COT-2026-000001' },
+    } as object);
+    expect(TestBed.inject(Router).url).toBe('/polizas/9');
+  });
+
+  // CA-FE-21
+  it('FE: showsApiMessageAsIs', async () => {
+    await abrir('CALCULATED');
+    boton().click();
+    harness.detectChanges();
+    (el().querySelector('#confirmar-emision') as HTMLButtonElement).click();
+    http.expectOne(`${API}/api/cotizaciones/1/poliza`).flush(
+      { codigo: 'COTIZACION_VENCIDA', mensaje: 'La cotización está vencida. Generá una nueva' },
+      { status: 409, statusText: 'Conflict' },
+    );
+    harness.detectChanges();
+    expect(el().querySelector('dialog [role=alert]')?.textContent).toContain(
+      'La cotización está vencida. Generá una nueva',
+    );
+    expect((el().querySelector('#confirmar-emision') as HTMLButtonElement).disabled).toBeFalse();
+    (el().querySelector('dialog') as HTMLDialogElement).close();
   });
 });

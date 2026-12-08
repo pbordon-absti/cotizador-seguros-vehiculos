@@ -1,0 +1,47 @@
+- generic [ref=f11e3]:
+  - heading "Cotizador de seguros" [level=1] [ref=f11e4]
+  - main [ref=f11e6]:
+    - heading "Mis cotizaciones" [level=2] [ref=f11e7]
+    - link "Nueva cotización" [ref=f11e8] [cursor=pointer]:
+      - /url: /cotizaciones/nueva
+    - table [ref=f11e11]:
+      - rowgroup [ref=f11e12]:
+        - row [ref=f11e13]:
+          - columnheader "Número" [ref=f11e14]
+          - columnheader "Fecha" [ref=f11e15]
+          - columnheader "Cliente" [ref=f11e16]
+          - columnheader "Vehículo" [ref=f11e17]
+          - columnheader "Plan" [ref=f11e18]
+          - columnheader "Total mensual" [ref=f11e19]
+          - columnheader "Estado" [ref=f11e20]
+      - rowgroup [ref=f11e21]:
+        - row [ref=f11e22]:
+          - cell [ref=f11e23]:
+            - link "COT-2026-000002" [ref=f11e24] [cursor=pointer]:
+              - /url: /cotizaciones/2
+          - cell "08/12/2026" [ref=f11e25]
+          - cell "Lucía Fernández" [ref=f11e26]
+          - cell "Auto Volkswagen Gol" [ref=f11e27]
+          - cell "Terceros completo" [ref=f11e28]
+          - cell "$ 56.061,72" [ref=f11e29]
+          - cell "Calculada" [ref=f11e30]
+        - row [ref=f11e31]:
+          - cell [ref=f11e32]:
+            - link "COT-2026-000001" [ref=f11e33] [cursor=pointer]:
+              - /url: /cotizaciones/1
+          - cell "08/12/2026" [ref=f11e34]
+          - cell "Lucía Fernández" [ref=f11e35]
+          - cell "Auto Volkswagen Gol" [ref=f11e36]
+          - cell "Terceros completo" [ref=f11e37]
+          - cell "$ 56.061,72" [ref=f11e38]
+          - cell "Calculada" [ref=f11e39]
+    - generic [ref=f11e40]:
+      - button "Anterior" [disabled] [ref=f11e41]
+      - generic [ref=f11e44]: Página 1 de 1
+      - button "Siguiente" [disabled] [ref=f11e45]
+      - generic [ref=f11e53]:
+        - generic: Por página
+        - combobox "Por página" [ref=f11e54]:
+          - option "20" [selected]
+          - option "50"
+          - option "100"
