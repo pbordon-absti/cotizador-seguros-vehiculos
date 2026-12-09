@@ -10,6 +10,7 @@ Control: toda entrada responde a una instrucción del usuario, que tiene control
 
 ## 2026-12-09 — README del proyecto con el video del cotizador (DEC-088)
 - Nuevo `README.md` en la raíz: descripción, video insertado (`motor-video-voz/salida/cotizador.mp4`, 386 s, con enlace de respaldo), stack, cómo levantar y probar, estructura, mapa de `.sdd/` y metodología. Sin cambios de código ni de SPEC.
+- Video incrustado: se usó una copia comprimida (720p, 7,7 MB) subida como adjunto de GitHub (`user-attachments`) desde el editor de "New issue" (sin crear el issue); el README lo enlaza en su propia línea y apunta al original 1080p del repositorio.
 
 ## 2026-12-08 — Enlace "Volver a Mis cotizaciones" como botón tipo pill (DEC-086)
 - Solo presentación: el enlace `a.volver` pasa de texto subrayado con "←" a un botón tipo pill con ícono de flecha en SVG, borde fino, sombra suave y estado hover/foco (`frontend/src/styles.css`, `detalle.ts`, `poliza.ts`, `nueva.html`). Los tests de CA-FE-42 verifican ahora el texto "Volver a Mis cotizaciones" (sin la flecha). `ng test` 58 de 58; `ng build` sin errores.

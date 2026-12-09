@@ -6,9 +6,9 @@ Aplicación web para que los productores coticen seguros de vehículos, comparen
 
 Recorrido completo de la aplicación funcionando, con locución (6 min 27 s): ingreso, cliente, vehículo, comparación de planes, cotización, PDF, emisión y póliza.
 
-<video src="motor-video-voz/salida/cotizador.mp4" controls width="100%"></video>
+https://github.com/user-attachments/assets/ba567163-0798-4565-b39c-b11d3820a4a6
 
-> Si el reproductor no se ve en tu visor de Markdown, abrí el video directamente: [`motor-video-voz/salida/cotizador.mp4`](motor-video-voz/salida/cotizador.mp4) (21 MB).
+> El reproductor de arriba usa una copia liviana (720p, 7,7 MB). El video en calidad completa (1080p, 21 MB) está en [`motor-video-voz/salida/cotizador.mp4`](motor-video-voz/salida/cotizador.mp4).
 
 ## Qué hace
 
