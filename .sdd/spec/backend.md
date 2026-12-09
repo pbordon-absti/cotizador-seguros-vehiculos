@@ -73,7 +73,7 @@ Los códigos de error, el HTTP y el mensaje de cada regla están en `api.md` (se
 
 - **Comparar [D-25].** `POST /cotizaciones/comparar` lee los datos una sola vez, valida con D-25 y calcula los tres planes con las funciones de `pricing` ya existentes (no hay una fórmula nueva). No escribe en la base.
 - **Coberturas [D-26].** El catálogo de planes devuelve, por plan, las 7 coberturas con `incluida`; la matriz está en las tablas `cobertura` y `plan_cobertura` (`modelo-de-datos.md`), no en el código.
-- **PDF [D-27].** Paquete `documento`: genera el PDF a partir del detalle ya leído (el mismo que devuelven `GET /cotizaciones/{id}` y `GET /polizas/{id}`, con vencimiento aplicado); no accede a datos. Librería: OpenPDF. Contenido: encabezado con el nombre de la empresa (solo texto), título (Cotización o Póliza) con su número y estado, los datos de la pantalla de detalle (5.3 o 5.4) y el desglose con importes en formato argentino. Solo lectura (`readOnly`): descargar no cambia nada (PD4). Acceso: mismas reglas que el detalle (404 si es ajeno o no existe).
+- **PDF [D-27].** Paquete `documento`: genera el PDF a partir del detalle ya leído (el mismo que devuelven `GET /cotizaciones/{id}` y `GET /polizas/{id}`, con vencimiento aplicado); no accede a datos. Librería: OpenPDF. Contenido: encabezado con el nombre de la empresa (solo texto), título (Cotización o Póliza) con su número y estado, los datos de la pantalla de detalle (5.3 o 5.4) y el desglose con importes en formato argentino. Descargar no cambia nada por sí mismo (PD4): hereda el vencimiento del detalle, que es el único cambio posible (el pase de la cotización a `EXPIRED`, E3), por eso no es `readOnly`. Acceso: mismas reglas que el detalle (404 si es ajeno o no existe).
 
 ## 4. Cálculos
 

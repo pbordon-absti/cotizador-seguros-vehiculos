@@ -130,6 +130,8 @@ Cada capítulo tiene `kicker`, `titulo` y `pasos`. Cada paso lleva una frase (`d
 | `{"ir": "/ruta"}` | Abre una página de la aplicación. |
 | `{"clic": "selector"}` | Mueve el cursor y hace clic. |
 | `{"escribir": "selector", "texto": "...", "demora": 85}` | Escribe tecla por tecla. |
+| `{"limpiar": "selector"}` | Vacía un campo (antes de volver a escribir en él). |
+| `{"fecha": "selector", "dias": -1}` | Pone en un campo de fecha el día de hoy más `dias` (puede ser negativo). |
 | `{"elegir": "selector", "etiqueta": "..."}` | Elige una opción de una lista (o `"valor"`). |
 | `{"mover": "selector"}` | Lleva el cursor sin hacer clic. |
 | `{"resaltar": "selector", "ms": 2000}` | Marca un elemento con un recuadro naranja. |

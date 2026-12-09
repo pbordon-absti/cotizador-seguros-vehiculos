@@ -1,8 +1,9 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { DatePipe } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
-import { Router } from '@angular/router';
+import { Component, computed, effect, inject, signal } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 import { NxButtonModule } from '@allianz/ng-aquila/button';
+import { NxDropdownModule } from '@allianz/ng-aquila/dropdown';
 import { NxFormfieldModule } from '@allianz/ng-aquila/formfield';
 import { NxHeadlineModule } from '@allianz/ng-aquila/headline';
 import { NxInputModule } from '@allianz/ng-aquila/input';
@@ -24,6 +25,7 @@ import {
 } from '../../../core/api/cotizacion.service';
 import { Valuacion, ValuacionService } from '../../../core/api/valuacion.service';
 import { formatearNumero, formatearPesos, PesosPipe } from '../../../shared/importes';
+import { PesosInput } from '../../../shared/pesos-input';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Cliente, ClienteService, TipoDocumento } from '../../../core/api/cliente.service';
 
@@ -33,7 +35,10 @@ import { Cliente, ClienteService, TipoDocumento } from '../../../core/api/client
     ReactiveFormsModule,
     DatePipe,
     PesosPipe,
+    PesosInput,
+    RouterLink,
     NxButtonModule,
+    NxDropdownModule,
     NxFormfieldModule,
     NxHeadlineModule,
     NxInputModule,
@@ -86,6 +91,28 @@ export class Nueva {
   protected readonly errorVehiculo = signal<string | null>(null);
   private readonly cargas: Record<string, Subscription | undefined> = {};
 
+  /** CA-FE-40: un campo se habilita solo con todos los anteriores completos (tipo → … → patente). */
+  private static readonly ORDEN = ['tipo', 'anio', 'marca', 'modelo', 'version', 'uso', 'patente'] as const;
+  protected readonly habilitado = computed(() => {
+    this.cambios();
+    const v = this.vehiculo.getRawValue();
+    const mapa = {} as Record<(typeof Nueva.ORDEN)[number], boolean>;
+    let anterioresCompletos = true;
+    for (const campo of Nueva.ORDEN) {
+      mapa[campo] = anterioresCompletos;
+      anterioresCompletos = anterioresCompletos && v[campo] !== '';
+    }
+    return mapa;
+  });
+
+  /** CA-FE-41: el bloque 3 se habilita con el vehículo completo (los 7 campos válidos). */
+  protected readonly vehiculoCompleto = computed(() => {
+    this.cambios();
+    const v = this.vehiculo.getRawValue();
+    // Los campos pueden estar deshabilitados (CA-FE-40): se mira el valor, no el estado del grupo.
+    return Nueva.ORDEN.every((c) => v[c] !== '') && /^[A-Z]{3}[0-9]{3}$/.test(v.patente);
+  });
+
   constructor() {
     const c = this.vehiculo.controls;
     // V4: al cambiar un campo se vacían solo sus dependientes; la patente nunca.
@@ -107,6 +134,15 @@ export class Nueva {
       this.cargarVersiones();
     });
     this.inicializarBloque3();
+    // CA-FE-40: se deshabilitan los controles de verdad (el campo de Aquila lee su estado del control).
+    effect(() => {
+      const h = this.habilitado();
+      for (const campo of Nueva.ORDEN) {
+        const control = this.vehiculo.controls[campo];
+        if (h[campo] && control.disabled) control.enable({ emitEvent: false });
+        else if (!h[campo] && control.enabled) control.disable({ emitEvent: false });
+      }
+    });
   }
 
   // Bloque 3: plan y suma (S3, S5). Cotizar y Guardar (Q1, Manual 7.1).
@@ -114,7 +150,7 @@ export class Nueva {
   private readonly cotizaciones = inject(CotizacionService);
   private readonly router = inject(Router);
   protected readonly datosPlan = inject(FormBuilder).group({
-    plan: ['', Validators.required],
+    plan: [{ value: '', disabled: true }],
     suma: [null as number | null, Validators.required],
   });
   protected readonly planes = signal<Plan[]>([]);
@@ -122,7 +158,8 @@ export class Nueva {
   protected readonly resultado = signal<ResultadoCalculo | null>(null);
   protected readonly errorBloque3 = signal<string | null>(null);
   protected readonly errorCotizar = signal<string | null>(null);
-  protected readonly cotizando = signal(false);
+  protected readonly comparando = signal(false);
+  protected readonly calculando = signal(false);
   protected readonly guardando = signal(false);
   // Avisa a los computed que algún formulario cambió (los controles no son signals).
   private readonly cambios = signal(0);
@@ -137,15 +174,16 @@ export class Nueva {
     return `La suma asegurada debe estar entre ${formatearPesos(v.minima, 0)} y ${formatearPesos(v.maxima, 0)}`;
   });
 
+  /** CA-FE-12: Cotizar pide cliente, vehículo y suma válida; ya no exige plan elegido. */
   protected readonly puedeCotizar = computed(() => {
     this.cambios();
     return (
       !!this.cliente() &&
-      this.vehiculo.valid &&
-      this.datosPlan.valid &&
+      this.vehiculoCompleto() &&
+      this.datosPlan.controls.suma.valid &&
       !!this.valuacion() &&
       !this.errorSuma() &&
-      !this.cotizando()
+      !this.comparando()
     );
   });
 
@@ -155,14 +193,15 @@ export class Nueva {
       error: (e: HttpErrorResponse) => this.errorBloque3.set(this.mensajeDe(e)),
     });
     this.vehiculo.controls.version.valueChanges.subscribe(() => this.cargarValuacion());
-    // Q1: cualquier cambio, en cualquier bloque, borra el resultado.
-    merge(this.form.valueChanges, this.vehiculo.valueChanges, this.datosPlan.valueChanges).subscribe(
+    // CA-FE-14: cualquier cambio de cliente, vehículo o suma borra precios y resultado.
+    merge(this.form.valueChanges, this.vehiculo.valueChanges, this.datosPlan.controls.suma.valueChanges).subscribe(
       () => {
         this.invalidar();
         this.cambios.update((n) => n + 1);
-        this.actualizarComparacion();
       },
     );
+    // CA-FE-13 / CA-FE-33: elegir (o cambiar) el plan pide el cálculo de ese plan.
+    this.datosPlan.controls.plan.valueChanges.subscribe(() => this.calcularPlan());
   }
 
   private mensajeDe(e: HttpErrorResponse): string {
@@ -188,7 +227,6 @@ export class Nueva {
   protected readonly precios = signal<Record<string, PrecioPlan> | null>(null);
   private hayErrorComparar = false;
   private comparacion: Subscription | undefined;
-  private clavePedida: string | null = null;
 
   /** Borra solo el error que vino de comparar, no el de la valuación. */
   private limpiarErrorComparar(): void {
@@ -197,45 +235,19 @@ export class Nueva {
     this.errorBloque3.set(null);
   }
 
-  /** P6: pide los precios solo con cliente, vehículo y suma completos y válidos. */
-  private actualizarComparacion(): void {
-    const v = this.valuacion();
-    const suma = this.datosPlan.controls.suma.value;
-    const completo =
-      !!this.cliente() && this.vehiculo.valid && !!v && suma !== null && !this.errorSuma();
-    if (!completo) {
-      this.comparacion?.unsubscribe();
-      this.clavePedida = null;
-      this.precios.set(null);
-      return;
-    }
-    const pedido = this.pedidoSinPlan();
-    const clave = JSON.stringify(pedido);
-    if (clave === this.clavePedida) return; // elegir plan no cambia los precios
-    this.comparacion?.unsubscribe();
-    this.clavePedida = clave;
-    this.precios.set(null);
-    this.limpiarErrorComparar();
-    this.comparacion = this.cotizaciones.comparar(pedido).subscribe({
-      next: (r) => {
-        this.limpiarErrorComparar();
-        const mapa: Record<string, PrecioPlan> = {};
-        for (const p of r.planes) mapa[p.plan.codigo] = p;
-        this.precios.set(mapa);
-      },
-      error: (e: HttpErrorResponse) => {
-        this.clavePedida = null;
-        this.hayErrorComparar = true;
-        this.errorBloque3.set(this.mensajeDe(e));
-      },
-    });
-  }
-
+  /** Borra precios, resultado, plan elegido y todo pedido en vuelo (hay que volver a pulsar Cotizar). */
   private invalidar(): void {
+    this.comparacion?.unsubscribe();
     this.calculo?.unsubscribe();
-    this.cotizando.set(false);
+    this.comparando.set(false);
+    this.calculando.set(false);
+    this.precios.set(null);
     this.resultado.set(null);
     this.errorCotizar.set(null);
+    this.limpiarErrorComparar();
+    const plan = this.datosPlan.controls.plan;
+    plan.setValue('', { emitEvent: false });
+    plan.disable({ emitEvent: false });
   }
 
   /** V4: cambiar la versión recarga el rango y la suma sugerida. */
@@ -279,17 +291,41 @@ export class Nueva {
     return { ...this.pedidoSinPlan(), plan: this.datosPlan.getRawValue().plan ?? '' };
   }
 
+  /** P6: Cotizar pide los precios de los tres planes (comparar) y recién ahí se habilita elegir plan. */
   protected cotizar(): void {
     if (!this.puedeCotizar()) return;
+    this.invalidar();
+    this.comparando.set(true);
+    this.comparacion = this.cotizaciones.comparar(this.pedidoSinPlan()).subscribe({
+      next: (r) => {
+        this.comparando.set(false);
+        const mapa: Record<string, PrecioPlan> = {};
+        for (const p of r.planes) mapa[p.plan.codigo] = p;
+        this.precios.set(mapa);
+        this.datosPlan.controls.plan.enable({ emitEvent: false });
+      },
+      error: (e: HttpErrorResponse) => {
+        this.comparando.set(false);
+        this.hayErrorComparar = true;
+        this.errorBloque3.set(this.mensajeDe(e));
+      },
+    });
+  }
+
+  /** Q1: con precios visibles, elegir un plan pide el cálculo (el desglose lo arma el servidor). */
+  private calcularPlan(): void {
+    if (!this.precios() || !this.datosPlan.controls.plan.value) return;
+    this.calculo?.unsubscribe();
+    this.resultado.set(null);
     this.errorCotizar.set(null);
-    this.cotizando.set(true);
+    this.calculando.set(true);
     this.calculo = this.cotizaciones.calcular(this.pedido()).subscribe({
       next: (r) => {
-        this.cotizando.set(false);
+        this.calculando.set(false);
         this.resultado.set(r);
       },
       error: (e: HttpErrorResponse) => {
-        this.cotizando.set(false);
+        this.calculando.set(false);
         this.errorCotizar.set(this.mensajeDe(e));
       },
     });
@@ -386,7 +422,6 @@ export class Nueva {
     // C1: al buscar de nuevo se limpian datos y error previos.
     this.cliente.set(null);
     this.invalidar();
-    this.actualizarComparacion();
     this.error.set(null);
     this.buscando.set(true);
     const { tipoDocumento, numero } = this.form.getRawValue();
@@ -394,7 +429,6 @@ export class Nueva {
       next: (c) => {
         this.buscando.set(false);
         this.cliente.set(c);
-        this.actualizarComparacion();
       },
       error: (e: HttpErrorResponse) => {
         this.buscando.set(false);

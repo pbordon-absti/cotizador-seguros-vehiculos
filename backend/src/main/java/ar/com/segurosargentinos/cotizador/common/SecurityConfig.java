@@ -48,6 +48,7 @@ public class SecurityConfig {
         cfg.setAllowedOrigins(List.of(origen));
         cfg.setAllowedMethods(List.of("GET", "POST", "OPTIONS"));
         cfg.setAllowedHeaders(List.of("Authorization", "Content-Type", "Accept"));
+        cfg.setExposedHeaders(List.of("Content-Disposition")); // PD1: nombre del archivo PDF
         cfg.setMaxAge(Duration.ofHours(1));
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", cfg);

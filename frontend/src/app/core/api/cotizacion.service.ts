@@ -116,11 +116,11 @@ export class CotizacionService {
     return this.http.get<Cotizacion>(`${this.base}/${id}`);
   }
 
-  /** PD1: PDF del detalle, con el nombre que indica el servidor. */
-  descargarPdf(id: number): Observable<ArchivoDescargado> {
+  /** PD1: PDF del detalle, con el nombre del Content-Disposition; si no llega, `<numero>.pdf`. */
+  descargarPdf(id: number, numero: string): Observable<ArchivoDescargado> {
     return this.http
       .get(`${this.base}/${id}/pdf`, { responseType: 'blob', observe: 'response' })
-      .pipe(map((r) => aArchivo(r, `cotizacion-${id}.pdf`)));
+      .pipe(map((r) => aArchivo(r, `${numero}.pdf`)));
   }
 
   /** Emite la póliza; `fechaInicio` va como AAAA-MM-DD (api.md 2). */

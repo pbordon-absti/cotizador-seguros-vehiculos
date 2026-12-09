@@ -266,9 +266,9 @@ Pruebas de componente con la API simulada. Los textos son los del manual.
 | CA-FE-09 | V5 | Tipo CAMIÓN | Abre la lista de usos | 5 opciones: Particular, Comercial, Transporte de carga, Transporte de pasajeros, Agrícola | `FE: usesFilteredByType_V5` |
 | CA-FE-10 | S3, S5 | Elige la versión Gol Base, año 2018 | Termina la carga de la valuación | Muestra mínimo 8.640.000, máximo 12.960.000 y carga 10.800.000 como suma | `FE: loadsSuggestedSumAndRange_S3` |
 | CA-FE-11 | S5 | Suma cargada | Escribe 8.639.999 | Muestra "La suma asegurada debe estar entre $ 8.640.000 y $ 12.960.000" y **Cotizar** queda deshabilitado | `FE: rejectsSumOutsideRange_S5` |
-| CA-FE-12 | Manual 5.2 | Todo completo salvo la patente | Mira el botón | **Cotizar** deshabilitado; al completar la patente, habilitado | `FE: quoteButtonNeedsAllFields` |
-| CA-FE-13 | Manual 7.1 | Formulario con **B1** | Pulsa **Cotizar** (la API devuelve el resultado del CA-PRE-01) | Muestra desglose y "$ 46.332,00" de prima, "$ 9.729,72" de impuestos y "$ 56.061,72" de total; aparece **Guardar cotización** | `FE: showsBreakdownAfterQuote` |
-| CA-FE-14 | Manual 5.2 | Resultado mostrado | Cambia cualquier dato (por ejemplo el plan) | El resultado y **Guardar cotización** desaparecen | `FE: changeClearsResult` |
+| CA-FE-12 | Manual 5.2, UX6 | Cliente y vehículo completos | Mira el botón **Cotizar** con la suma vacía o fuera de rango y luego con la suma válida | **Cotizar** deshabilitado mientras falte cliente, vehículo o suma válida; habilitado al completarlos (no exige elegir plan) | `FE: quoteButtonNeedsAllFields` |
+| CA-FE-13 | Manual 7.1, UX6 | Precios mostrados tras **Cotizar** con **B1** | Elige el plan Terceros completo (la API devuelve el resultado del CA-PRE-01) | Pide `calcular` y muestra el desglose y "$ 46.332,00" de prima, "$ 9.729,72" de impuestos y "$ 56.061,72" de total; aparece **Guardar cotización** | `FE: showsBreakdownAfterChoosingPlan` |
+| CA-FE-14 | Manual 5.2, UX6 | Precios y resultado mostrados | Cambia cualquier dato del cliente, del vehículo o la suma | Los precios, el resultado y **Guardar cotización** desaparecen y hay que pulsar **Cotizar** de nuevo | `FE: changeClearsResult` |
 | CA-FE-15 | Manual 7.1 | La API simulada devuelve `primaMensual` 1.00 | Pulsa **Cotizar** | La pantalla muestra "$ 1,00": **no** recalcula nada | `FE: neverComputesPrice` |
 | CA-FE-16 | Manual 5.2, 9 | Resultado mostrado | Pulsa **Guardar cotización** | Va a `/cotizaciones/:id` y muestra "Cotización COT-2026-000001 guardada" | `FE: savesAndGoesToDetail` |
 | CA-FE-17 | Manual 5.3 | Detalle de una cotización `CALCULATED` | Mira el botón | **Emitir póliza** habilitado | `FE: emitEnabledWhenCalculated` |
@@ -284,13 +284,20 @@ Pruebas de componente con la API simulada. Los textos son los del manual.
 | CA-FE-27 | Manual 5.3 | Detalle de cotización | Abre `/cotizaciones/1` (la API devuelve la cotización de CA-COT-24) | Muestra número, estado, fecha de creación 19/11/2026, vencimiento 04/12/2026, cliente, vehículo, plan, suma y el desglose completo con cada factor; todo en solo lectura | `FE: showsQuoteDetail_5_3` |
 | CA-FE-28 | Manual 5.5, 9 | La API devuelve `contenido` vacío y `totalElementos` 0 | Abre Mis cotizaciones | Muestra "Todavía no tenés cotizaciones"; no muestra tabla ni paginador; el botón **Nueva cotización** sigue visible | `FE: showsEmptyListMessage_5_5` |
 | CA-FE-29 | P4, P5 | La API de planes devuelve la matriz de CA-CAT-17 | Abre el bloque 3 | Muestra 3 columnas (RC, Terceros completo, Todo riesgo) y 7 filas de coberturas, con ✓ o ✗ según la matriz | `FE: showsPlanComparisonTable_P4` |
-| CA-FE-30 | P6 | Cliente, vehículo (**B1**) y suma completos; la API devuelve el resultado de CA-PRE-14 | Termina de completar el formulario | Pide `POST /cotizaciones/comparar` y muestra "$ 22.424,69", "$ 56.061,72" y "$ 100.911,10" de total mensual, uno por plan | `FE: showsPricePerPlan_P6` |
-| CA-FE-31 | P6 | Falta un dato (por ejemplo la patente) | Mira la tabla | Muestra las coberturas, no muestra precios y no pide `comparar` | `FE: noPricesUntilComplete_P6` |
-| CA-FE-32 | P6 | Precios mostrados | Cambia la suma a otro valor válido | Vuelve a pedir `comparar` con la nueva suma y actualiza los precios | `FE: repricesWhenSumChanges_P6` |
-| CA-FE-33 | P1 | Tabla con precios | Elige Todo riesgo y pulsa **Cotizar** | Queda marcado solo ese plan y `calcular` se pide con `plan` TODO_RIESGO | `FE: selectsSinglePlan_P1` |
+| CA-FE-30 | P6, UX6 | Cliente, vehículo (**B1**) y suma completos; la API devuelve el resultado de CA-PRE-14 | Pulsa **Cotizar** | Pide `POST /cotizaciones/comparar` y muestra "$ 22.424,69", "$ 56.061,72" y "$ 100.911,10" de total mensual, uno por plan, y habilita la elección de plan | `FE: showsPricePerPlan_P6` |
+| CA-FE-31 | P6, UX6 | Cualquier momento antes de pulsar **Cotizar** (con o sin todos los datos) | Mira la tabla | Muestra las coberturas, no muestra precios, no pide `comparar` y los radios de plan están deshabilitados | `FE: noPricesBeforeQuote_P6` |
+| CA-FE-32 | P6, UX6 | Precios mostrados | Cambia la suma a otro valor válido | Los precios y el resultado desaparecen, los radios vuelven a deshabilitarse y no se pide `comparar` hasta pulsar **Cotizar** de nuevo | `FE: sumChangeClearsPrices_P6` |
+| CA-FE-33 | P1, UX6 | Tabla con precios | Elige Todo riesgo | Queda marcado solo ese plan y `calcular` se pide con `plan` TODO_RIESGO | `FE: selectsSinglePlan_P1` |
 | CA-FE-34 | PD1 | Detalle de la cotización 1 (cualquier estado) | Pulsa **Descargar PDF** | Pide `GET /cotizaciones/1/pdf` con el token y descarga el archivo; el botón está habilitado también si está vencida o emitida | `FE: downloadsQuotePdf_PD1` |
 | CA-FE-35 | PD1 | Detalle de la póliza 1 | Pulsa **Descargar PDF** | Pide `GET /polizas/1/pdf` con el token y descarga el archivo | `FE: downloadsPolicyPdf_PD1` |
 | CA-FE-36 | PD3 | La API responde 404 `COTIZACION_NO_ENCONTRADA` al pedir el PDF | Pulsa **Descargar PDF** | Muestra el mensaje de la API sin reescribirlo | `FE: showsPdfErrorAsIs_PD3` |
+| CA-FE-37 | UX1 | Bloque 3 con la suma cargada (10.800.000) | Mira y edita el campo Suma asegurada | Se muestra "$ 10.800.000" (símbolo y separador de miles); acepta solo dígitos; el valor validado y enviado es el número 10800000; el rango (CA-FE-11) se valida igual | `FE: formatsSumWithThousandsSeparator_UX1` |
+| CA-FE-38 | PD1, UX2 | Detalle de la cotización 1 y de la póliza 1; la API responde `Content-Disposition` con `COT-2026-000001.pdf` / `POL-2026-000001.pdf` | Pulsa **Descargar PDF** | El archivo se guarda con ese nombre | `FE: savesPdfWithServerFileName_UX2` |
+| CA-FE-39 | E4, UX3 | Diálogo de emisión abierto | Pone una fecha anterior a hoy, posterior a hoy + 30 días, o vacía/inválida (también escrita a mano) | **Confirmar** queda deshabilitado, muestra "La fecha de inicio debe estar entre hoy y los próximos 30 días" y no se envía ningún pedido; hoy y hoy + 30 son válidas | `FE: rejectsStartDateOutsideRange_UX3` |
+| CA-FE-40 | V4, UX4 | Bloque 2, cliente encontrado | Mira los campos y los va completando | Cada campo queda deshabilitado hasta completar el anterior, en el orden tipo → año → marca → modelo → versión → uso → patente; si se vacía uno, los siguientes se vacían y se deshabilitan | `FE: vehicleFieldsFollowOrder_UX4` |
+| CA-FE-41 | UX4, UX6 | Cliente encontrado y vehículo incompleto | Mira el bloque 3 | La tabla de coberturas se ve (sin precios), pero la suma y **Cotizar** están deshabilitados hasta completar el vehículo | `FE: planBlockNeedsCompleteVehicle_UX4` |
+| CA-FE-42 | UX5 | Detalle de cotización, detalle de póliza y Nueva cotización | Mira la parte superior | Hay un enlace "Volver a Mis cotizaciones" que lleva a `/cotizaciones` | `FE: linksBackToQuoteList_UX5` |
+| CA-FE-43 | UX7 | Pantalla Nueva cotización y Mis cotizaciones | Abre cualquier lista desplegable (tipo de documento, tipo, año, marca, modelo, versión, uso, tamaño de página) | Es un componente de lista de Aquila (no un `select` nativo) con sus opciones visibles en un panel; elegir una opción la selecciona | `FE: usesAquilaDropdowns_UX7` |
 
 ## 12. Datos iniciales
 
@@ -340,6 +347,13 @@ Generada a partir de las columnas **Regla** de este archivo. Toda regla del manu
 | PD2 | CA-PDF-02, CA-PDF-03, CA-PDF-05 |
 | PD3 | CA-PDF-06, CA-PDF-07, CA-FE-36 |
 | PD4 | CA-PDF-08 |
+| UX1 | CA-FE-37 |
+| UX2 | CA-FE-38 |
+| UX3 | CA-FE-39 |
+| UX4 | CA-FE-40, CA-FE-41 |
+| UX5 | CA-FE-42 |
+| UX6 | CA-FE-12, CA-FE-13, CA-FE-14, CA-FE-30, CA-FE-31, CA-FE-32, CA-FE-33, CA-FE-41 |
+| UX7 | CA-FE-43 |
 | Q1 | CA-COT-01, CA-COT-06, CA-COT-07 |
 | Q2 | CA-COT-08 |
 | Q3 | CA-COT-09, CA-COT-10, CA-COT-11 |

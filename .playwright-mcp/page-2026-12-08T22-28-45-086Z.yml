@@ -1,0 +1,9 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - heading "Cotizador de seguros" [level=1] [ref=e5]
+  - main [ref=e32]:
+    - generic [ref=e33]:
+      - heading "Mis cotizaciones" [level=2] [ref=e34]
+      - link "Nueva cotización" [ref=e35] [cursor=pointer]:
+        - /url: /cotizaciones/nueva
+    - status [ref=e38]: Todavía no tenés cotizaciones

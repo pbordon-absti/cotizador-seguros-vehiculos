@@ -1,6 +1,15 @@
 .encabezado { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); }
 .numero { white-space: nowrap; font-weight: 600; }
 td, th { padding-inline: var(--space-4); }
-#paginador { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; }
-#paginador span { color: var(--texto-suave); }
+/* Plan y Total con aire; Estado separado del Total y del borde derecho */
+th.num, td.num { padding-left: var(--space-6); }
+th:last-child, td:last-child { padding-left: var(--space-6); padding-right: var(--space-5); }
+th:first-child, td:first-child { padding-left: var(--space-5); }
+/* Paginador integrado a la tarjeta de la tabla */
+#paginador {
+  padding-block: var(--space-2);
+  display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center;
+  padding: var(--space-3) var(--space-5); border-top: 1px solid var(--borde); background: #f9fbfd;
+}
+#paginador span { color: var(--texto-suave); font-size: 0.9375rem; }
 .tamanio-campo { width: 8rem; margin-left: auto; }

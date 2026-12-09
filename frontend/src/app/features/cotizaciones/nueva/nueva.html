@@ -1,22 +1,25 @@
 <main class="nueva pagina">
+  <a class="volver" routerLink="/cotizaciones"><svg class="volver__icono" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Volver a Mis cotizaciones</span></a>
   <h2 nxHeadline="subsection-large">Nueva cotización</h2>
 
   <section class="tarjeta" aria-labelledby="titulo-cliente">
     <h3 id="titulo-cliente" nxHeadline="subsection-medium">1. Cliente</h3>
-    <form class="form-grid" [formGroup]="form" (ngSubmit)="buscar()" novalidate>
+    <form class="form-grid form-grid--buscar" [formGroup]="form" (ngSubmit)="buscar()" novalidate>
       <nx-formfield label="Tipo de documento" floatLabel="always">
-        <select nxInput id="tipoDocumento" name="tipoDocumento" formControlName="tipoDocumento" required>
-          <option value="DNI">DNI</option>
-          <option value="CUIT">CUIT</option>
-        </select>
+        <nx-dropdown id="tipoDocumento" formControlName="tipoDocumento">
+          <nx-dropdown-item value="DNI">DNI</nx-dropdown-item>
+          <nx-dropdown-item value="CUIT">CUIT</nx-dropdown-item>
+        </nx-dropdown>
       </nx-formfield>
 
-      <nx-formfield label="Número de documento">
-        <input nxInput id="numero" name="numero" type="text" formControlName="numero" required />
-      </nx-formfield>
-      @if (form.controls.numero.touched && form.controls.numero.hasError('required')) {
-        <small class="campo-error">Completá este campo</small>
-      }
+      <div class="campo">
+        <nx-formfield label="Número de documento">
+          <input nxInput id="numero" name="numero" type="text" formControlName="numero" required />
+        </nx-formfield>
+        @if (form.controls.numero.touched && form.controls.numero.hasError('required')) {
+          <small class="campo-error">Completá este campo</small>
+        }
+      </div>
 
       <button nxButton="primary" type="submit" [disabled]="buscando()">Buscar</button>
     </form>
@@ -26,128 +29,142 @@
     }
 
     @if (cliente(); as c) {
-      <dl class="datos" id="datos-cliente">
+      <dl class="datos datos--grilla" id="datos-cliente">
         @if (c.razonSocial) {
-          <dt>Razón social</dt>
-          <dd>{{ c.razonSocial }}</dd>
+          <div><dt>Razón social</dt><dd>{{ c.razonSocial }}</dd></div>
         } @else {
-          <dt>Nombre</dt>
-          <dd>{{ c.nombre }}</dd>
-          <dt>Apellido</dt>
-          <dd>{{ c.apellido }}</dd>
-          <dt>Nacimiento</dt>
-          <dd>{{ c.fechaNacimiento | date: 'dd/MM/yyyy' }}</dd>
-          <dt>Edad</dt>
-          <dd>{{ c.edad }}</dd>
+          <div><dt>Nombre</dt><dd>{{ c.nombre }}</dd></div>
+          <div><dt>Apellido</dt><dd>{{ c.apellido }}</dd></div>
+          <div><dt>Nacimiento</dt><dd>{{ c.fechaNacimiento | date: 'dd/MM/yyyy' }}</dd></div>
+          <div><dt>Edad</dt><dd>{{ c.edad }}</dd></div>
         }
-        <dt>Email</dt>
-        <dd>{{ c.email }}</dd>
-        <dt>Teléfono</dt>
-        <dd>{{ c.telefono }}</dd>
-        <dt>Domicilio</dt>
-        <dd>{{ c.domicilio }}</dd>
-        <dt>Localidad</dt>
-        <dd>{{ c.localidad }}</dd>
-        <dt>Provincia</dt>
-        <dd>{{ c.provincia }}</dd>
+        <div><dt>Email</dt><dd>{{ c.email }}</dd></div>
+        <div><dt>Teléfono</dt><dd>{{ c.telefono }}</dd></div>
+        <div><dt>Domicilio</dt><dd>{{ c.domicilio }}</dd></div>
+        <div><dt>Localidad</dt><dd>{{ c.localidad }}</dd></div>
+        <div><dt>Provincia</dt><dd>{{ c.provincia }}</dd></div>
       </dl>
     }
   </section>
 
   <fieldset class="tarjeta" id="bloque-vehiculo" [disabled]="!cliente()">
     <legend nxHeadline="subsection-small">2. Vehículo</legend>
-    <form class="form-grid" [formGroup]="vehiculo" novalidate>
-      <nx-formfield label="Tipo de vehículo" floatLabel="always">
-        <select nxInput id="tipo" name="tipo" formControlName="tipo" required>
-          <option value="">Seleccioná</option>
-          @for (t of tipos; track t.valor) {
-            <option [value]="t.valor">{{ t.etiqueta }}</option>
-          }
-        </select>
-      </nx-formfield>
-      @if (visible('tipo', 'required')) {
-        <small class="campo-error" role="alert">Completá este campo</small>
-      }
+    <form class="form-grid form-grid--auto" [formGroup]="vehiculo" novalidate>
+      <div class="campo">
+        <nx-formfield label="Tipo de vehículo" floatLabel="always">
+          <nx-dropdown id="tipo" formControlName="tipo" placeholder="Seleccioná">
+            @for (t of tipos; track t.valor) {
+              <nx-dropdown-item [value]="t.valor">{{ t.etiqueta }}</nx-dropdown-item>
+            }
+          </nx-dropdown>
+        </nx-formfield>
+        @if (visible('tipo', 'required')) {
+          <small class="campo-error" role="alert">Completá este campo</small>
+        }
+      </div>
 
-      <nx-formfield label="Año" floatLabel="always">
-        <select nxInput id="anio" name="anio" formControlName="anio" required>
-          <option value="">Seleccioná</option>
-          @for (a of anios; track a) {
-            <option [value]="a">{{ a }}</option>
-          }
-        </select>
-      </nx-formfield>
-      @if (visible('anio', 'required')) {
-        <small class="campo-error" role="alert">Completá este campo</small>
-      }
+      <div class="campo">
+        <nx-formfield label="Año" floatLabel="always">
+          <nx-dropdown id="anio" formControlName="anio" placeholder="Seleccioná">
+            @for (a of anios; track a) {
+              <nx-dropdown-item [value]="'' + a">{{ a }}</nx-dropdown-item>
+            }
+          </nx-dropdown>
+        </nx-formfield>
+        @if (visible('anio', 'required')) {
+          <small class="campo-error" role="alert">Completá este campo</small>
+        }
+      </div>
 
-      <nx-formfield label="Marca" floatLabel="always">
-        <select nxInput id="marca" name="marca" formControlName="marca" required>
-          <option value="">Seleccioná</option>
-          @for (i of marcas(); track i.id) {
-            <option [value]="i.id">{{ i.nombre }}</option>
-          }
-        </select>
-      </nx-formfield>
-      @if (visible('marca', 'required')) {
-        <small class="campo-error" role="alert">Completá este campo</small>
-      }
+      <div class="campo">
+        <nx-formfield label="Marca" floatLabel="always">
+          <nx-dropdown id="marca" formControlName="marca" placeholder="Seleccioná">
+            @for (i of marcas(); track i.id) {
+              <nx-dropdown-item [value]="'' + i.id">{{ i.nombre }}</nx-dropdown-item>
+            }
+          </nx-dropdown>
+        </nx-formfield>
+        @if (visible('marca', 'required')) {
+          <small class="campo-error" role="alert">Completá este campo</small>
+        }
+      </div>
 
-      <nx-formfield label="Modelo" floatLabel="always">
-        <select nxInput id="modelo" name="modelo" formControlName="modelo" required>
-          <option value="">Seleccioná</option>
-          @for (i of modelos(); track i.id) {
-            <option [value]="i.id">{{ i.nombre }}</option>
-          }
-        </select>
-      </nx-formfield>
-      @if (visible('modelo', 'required')) {
-        <small class="campo-error" role="alert">Completá este campo</small>
-      }
+      <div class="campo">
+        <nx-formfield label="Modelo" floatLabel="always">
+          <nx-dropdown id="modelo" formControlName="modelo" placeholder="Seleccioná">
+            @for (i of modelos(); track i.id) {
+              <nx-dropdown-item [value]="'' + i.id">{{ i.nombre }}</nx-dropdown-item>
+            }
+          </nx-dropdown>
+        </nx-formfield>
+        @if (visible('modelo', 'required')) {
+          <small class="campo-error" role="alert">Completá este campo</small>
+        }
+      </div>
 
-      <nx-formfield label="Versión" floatLabel="always">
-        <select nxInput id="version" name="version" formControlName="version" required>
-          <option value="">Seleccioná</option>
-          @for (i of versiones(); track i.id) {
-            <option [value]="i.id">{{ i.nombre }}</option>
-          }
-        </select>
-      </nx-formfield>
-      @if (visible('version', 'required')) {
-        <small class="campo-error" role="alert">Completá este campo</small>
-      }
+      <div class="campo">
+        <nx-formfield label="Versión" floatLabel="always">
+          <nx-dropdown id="version" formControlName="version" placeholder="Seleccioná">
+            @for (i of versiones(); track i.id) {
+              <nx-dropdown-item [value]="'' + i.id">{{ i.nombre }}</nx-dropdown-item>
+            }
+          </nx-dropdown>
+        </nx-formfield>
+        @if (visible('version', 'required')) {
+          <small class="campo-error" role="alert">Completá este campo</small>
+        }
+      </div>
 
-      <nx-formfield label="Uso" floatLabel="always">
-        <select nxInput id="uso" name="uso" formControlName="uso" required>
-          <option value="">Seleccioná</option>
-          @for (u of usos(); track u.codigo) {
-            <option [value]="u.codigo">{{ u.nombre }}</option>
-          }
-        </select>
-      </nx-formfield>
-      @if (visible('uso', 'required')) {
-        <small class="campo-error" role="alert">Completá este campo</small>
-      }
+      <div class="campo">
+        <nx-formfield label="Uso" floatLabel="always">
+          <nx-dropdown id="uso" formControlName="uso" placeholder="Seleccioná">
+            @for (u of usos(); track u.codigo) {
+              <nx-dropdown-item [value]="u.codigo">{{ u.nombre }}</nx-dropdown-item>
+            }
+          </nx-dropdown>
+        </nx-formfield>
+        @if (visible('uso', 'required')) {
+          <small class="campo-error" role="alert">Completá este campo</small>
+        }
+      </div>
 
-      <nx-formfield label="Patente">
-        <input nxInput id="patente" name="patente" type="text" maxlength="6" formControlName="patente"
-          (input)="mayusculas()" required />
-      </nx-formfield>
-      @if (visible('patente', 'required')) {
-        <small class="campo-error" role="alert">Completá este campo</small>
-      } @else if (visible('patente', 'pattern')) {
-        <small class="campo-error" role="alert">La patente debe tener el formato ABC123</small>
-      }
+      <div class="campo">
+        <nx-formfield label="Patente">
+          <input nxInput id="patente" name="patente" type="text" maxlength="6" formControlName="patente"
+            (input)="mayusculas()" required />
+        </nx-formfield>
+        @if (visible('patente', 'required')) {
+          <small class="campo-error" role="alert">Completá este campo</small>
+        } @else if (visible('patente', 'pattern')) {
+          <small class="campo-error" role="alert">La patente debe tener el formato ABC123</small>
+        }
+      </div>
     </form>
     @if (errorVehiculo(); as mensaje) {
       <p role="alert" class="aviso aviso--error">{{ mensaje }}</p>
     }
   </fieldset>
 
-  <fieldset class="tarjeta" id="bloque-plan" [disabled]="!cliente()">
-    <legend nxHeadline="subsection-small">3. Plan y suma asegurada</legend>
+  <fieldset class="tarjeta" id="bloque-plan" [disabled]="!cliente() || !vehiculoCompleto()">
+    <legend nxHeadline="subsection-small">3. Suma asegurada y plan</legend>
     <form class="form-grid" [formGroup]="datosPlan" novalidate>
-      <p id="titulo-plan">Plan</p>
+      @if (valuacion(); as v) {
+        <p id="rango" class="rango">Mínimo: {{ v.minima | pesos: 0 }} · Máximo: {{ v.maxima | pesos: 0 }}</p>
+      }
+      <nx-formfield label="Suma asegurada">
+        <input nxInput appPesosInput id="suma" name="suma" type="text" inputmode="numeric" formControlName="suma" required />
+      </nx-formfield>
+      @if (errorSuma(); as mensaje) {
+        <small class="campo-error" role="alert">{{ mensaje }}</small>
+      }
+      @if (errorBloque3(); as mensaje) {
+        <p role="alert" class="aviso aviso--error">{{ mensaje }}</p>
+      }
+      <button nxButton="primary" type="button" id="cotizar" [disabled]="!puedeCotizar()" (click)="cotizar()">
+        Cotizar
+      </button>
+
+      <h4 id="titulo-plan">Plan</h4>
       <div class="comparativa-wrap">
         <table class="comparativa">
           <caption class="sr-only">Comparación de planes</caption>
@@ -155,7 +172,7 @@
             <tr>
               <th scope="col" class="sr-only">Cobertura</th>
               @for (p of planes(); track p.codigo) {
-                <th scope="col">
+                <th scope="col" [class.elegido]="datosPlan.controls.plan.value === p.codigo">
                   <label class="plan">
                     <input type="radio" name="plan" formControlName="plan" [value]="p.codigo" />
                     <strong>{{ p.nombre }}</strong>
@@ -172,9 +189,9 @@
                 @for (incluida of f.celdas; track $index) {
                   <td>
                     @if (incluida) {
-                      <span role="img" aria-label="Incluida" class="si">✓</span>
+                      <span role="img" aria-label="Incluida" class="si pill pill--ok pill--sin-punto">✓</span>
                     } @else {
-                      <span role="img" aria-label="No incluida" class="no">✗</span>
+                      <span role="img" aria-label="No incluida" class="no pill pill--neutro pill--sin-punto">✗</span>
                     }
                   </td>
                 }
@@ -184,7 +201,7 @@
               <tr class="precios">
                 <th scope="row">Total mensual</th>
                 @for (p of planes(); track p.codigo) {
-                  <td>{{ pr[p.codigo].totalMensual | pesos }}</td>
+                  <td [class.elegido]="datosPlan.controls.plan.value === p.codigo">{{ pr[p.codigo].totalMensual | pesos }}</td>
                 }
               </tr>
               <tr class="detalle-precio prima">
@@ -204,22 +221,7 @@
         </table>
       </div>
 
-      @if (valuacion(); as v) {
-        <p id="rango">Mínimo: {{ v.minima | pesos: 0 }} · Máximo: {{ v.maxima | pesos: 0 }}</p>
-      }
-      <nx-formfield label="Suma asegurada">
-        <input nxInput id="suma" name="suma" type="number" formControlName="suma" required />
-      </nx-formfield>
-      @if (errorSuma(); as mensaje) {
-        <small class="campo-error" role="alert">{{ mensaje }}</small>
-      }
     </form>
-    @if (errorBloque3(); as mensaje) {
-      <p role="alert" class="aviso aviso--error">{{ mensaje }}</p>
-    }
-    <button nxButton="primary" type="button" id="cotizar" [disabled]="!puedeCotizar()" (click)="cotizar()">
-      Cotizar
-    </button>
   </fieldset>
 
   @if (errorCotizar(); as mensaje) {
@@ -227,14 +229,14 @@
   }
 
   @if (resultado(); as r) {
-    <section class="tarjeta" id="resultado" aria-labelledby="titulo-resultado">
+    <section class="tarjeta tarjeta--resultado" id="resultado" aria-labelledby="titulo-resultado">
       <h3 id="titulo-resultado" nxHeadline="subsection-medium">Resultado</h3>
-      <div class="tabla-wrap">
+      <div class="tabla-wrap tabla-desglose">
       <table nxTable>
         <thead>
           <tr nxTableRow>
             <th nxHeaderCell>Concepto</th>
-            <th nxHeaderCell>Factor</th>
+            <th nxHeaderCell class="col-factor">Factor</th>
             <th nxHeaderCell class="num">Importe</th>
           </tr>
         </thead>
@@ -242,24 +244,23 @@
           @for (l of r.desglose; track $index) {
             <tr nxTableRow>
               <td nxTableCell>{{ l.concepto }}</td>
-              <td nxTableCell>{{ factor(l.factor) }}</td>
+              <td nxTableCell class="col-factor">{{ factor(l.factor) }}</td>
               <td nxTableCell class="num">{{ l.importe | pesos }}</td>
             </tr>
           }
         </tbody>
       </table>
       </div>
-      <dl class="datos">
-        <dt>Prima mensual</dt>
-        <dd>{{ r.primaMensual | pesos }}</dd>
-        <dt>Impuestos</dt>
-        <dd>{{ r.impuestos | pesos }}</dd>
-        <dt>Total mensual</dt>
-        <dd>{{ r.totalMensual | pesos }}</dd>
+      <dl class="resumen-precio">
+        <div><dt>Prima mensual</dt><dd>{{ r.primaMensual | pesos }}</dd></div>
+        <div><dt>Impuestos</dt><dd>{{ r.impuestos | pesos }}</dd></div>
+        <div class="resumen-total"><dt>Total mensual</dt><dd>{{ r.totalMensual | pesos }}</dd></div>
       </dl>
-      <button nxButton="primary" type="button" id="guardar" [disabled]="guardando()" (click)="guardar()">
-        Guardar cotización
-      </button>
+      <div class="tarjeta-pie">
+        <button nxButton="primary" type="button" id="guardar" [disabled]="guardando()" (click)="guardar()">
+          Guardar cotización
+        </button>
+      </div>
     </section>
   }
 </main>

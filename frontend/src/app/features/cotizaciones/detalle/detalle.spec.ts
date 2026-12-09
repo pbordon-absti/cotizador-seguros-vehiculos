@@ -72,6 +72,7 @@ describe('Detalle de cotización', () => {
 
   const el = () => harness.routeNativeElement as HTMLElement;
   const boton = () => el().querySelector('#emitir') as HTMLButtonElement;
+  const botonPdf = () => el().querySelector('#descargar-pdf') as HTMLButtonElement;
 
   it('FE: showsSavedMessageAndNumber', async () => {
     await abrir('CALCULATED', null, { mensaje: 'Cotización COT-2026-000001 guardada' });
@@ -133,6 +134,61 @@ describe('Detalle de cotización', () => {
     dialogo.close();
   });
 
+  // CA-FE-39
+  it('FE: blocksInvalidStartDate (CA-FE-39)', async () => {
+    await abrir('CALCULATED');
+    boton().click();
+    harness.detectChanges();
+    const fecha = el().querySelector('#fecha-inicio') as HTMLInputElement;
+    const confirmar = el().querySelector('#confirmar-emision') as HTMLButtonElement;
+    const poner = (v: string) => {
+      fecha.value = v;
+      fecha.dispatchEvent(new Event('input'));
+      harness.detectChanges();
+    };
+    const mensaje = 'La fecha de inicio debe estar entre hoy y los próximos 30 días';
+    for (const invalida of ['2026-11-18', '2026-12-20', '']) {
+      poner(invalida);
+      expect(confirmar.disabled).withContext(invalida).toBeTrue();
+      expect(el().querySelector('dialog [role=alert]')?.textContent).toContain(mensaje);
+      confirmar.click();
+      http.expectNone(`${API}/api/cotizaciones/1/poliza`);
+    }
+    // Los bordes (hoy y hoy + 30) son válidos.
+    for (const valida of ['2026-11-19', '2026-12-19']) {
+      poner(valida);
+      expect(confirmar.disabled).withContext(valida).toBeFalse();
+      expect(el().querySelector('dialog [role=alert]')).toBeNull();
+    }
+    (el().querySelector('dialog') as HTMLDialogElement).close();
+  });
+
+  // CA-FE-42
+  it('FE: showsBackLinkToQuotes (CA-FE-42)', async () => {
+    await abrir('CALCULATED');
+    const enlace = el().querySelector('a.volver') as HTMLAnchorElement;
+    expect(enlace.getAttribute('href')).toBe('/cotizaciones');
+    expect(enlace.textContent).toContain('Volver a Mis cotizaciones');
+    const titulo = el().querySelector('h2') as HTMLElement;
+    expect(enlace.compareDocumentPosition(titulo) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    // Visual: el total mensual va último (a la derecha).
+    expect(el().querySelector('.resumen-precio')?.lastElementChild?.classList.contains('resumen-total')).toBeTrue();
+  });
+
+  // CA-FE-38: si el navegador no ve Content-Disposition (CORS), el nombre es el número de la cotización
+  it('FE: pdfNameFallsBackToQuoteNumber (CA-FE-38)', async () => {
+    await abrir('CALCULATED');
+    spyOn(URL, 'createObjectURL').and.returnValue('blob:x');
+    spyOn(URL, 'revokeObjectURL');
+    let nombre = '';
+    spyOn(HTMLAnchorElement.prototype, 'click').and.callFake(function (this: HTMLAnchorElement) {
+      nombre = this.download;
+    });
+    botonPdf().click();
+    http.expectOne(`${API}/api/cotizaciones/1/pdf`).flush(new Blob(['%PDF'], { type: 'application/pdf' }));
+    expect(nombre).toBe('COT-2026-000001.pdf');
+  });
+
   // CA-FE-20
   it('FE: emitSendsSingleRequest_E2', async () => {
     await abrir('CALCULATED');
@@ -171,8 +227,6 @@ describe('Detalle de cotización', () => {
     expect((el().querySelector('#confirmar-emision') as HTMLButtonElement).disabled).toBeFalse();
     (el().querySelector('dialog') as HTMLDialogElement).close();
   });
-
-  const botonPdf = () => el().querySelector('#descargar-pdf') as HTMLButtonElement;
 
   // CA-FE-34: habilitado en cualquier estado (también vencida o emitida)
   it('FE: downloadsQuotePdf_PD1', async () => {

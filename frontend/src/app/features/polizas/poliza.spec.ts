@@ -98,6 +98,33 @@ describe('Detalle de póliza', () => {
     expect(boton.disabled).toBeFalse();
   });
 
+  // CA-FE-38: sin Content-Disposition visible (CORS), el nombre es el número de la póliza
+  it('FE: pdfNameFallsBackToPolicyNumber (CA-FE-38)', async () => {
+    const { harness, http } = await abrirPoliza();
+    const el = harness.routeNativeElement as HTMLElement;
+    spyOn(URL, 'createObjectURL').and.returnValue('blob:x');
+    spyOn(URL, 'revokeObjectURL');
+    let nombre = '';
+    spyOn(HTMLAnchorElement.prototype, 'click').and.callFake(function (this: HTMLAnchorElement) {
+      nombre = this.download;
+    });
+    (el.querySelector('#descargar-pdf') as HTMLButtonElement).click();
+    http.expectOne(`${environment.apiUrl}/api/polizas/1/pdf`).flush(new Blob(['%PDF'], { type: 'application/pdf' }));
+    expect(nombre).toBe('POL-2026-000001.pdf');
+  });
+
+  // CA-FE-42
+  it('FE: showsBackLinkToQuotes (CA-FE-42)', async () => {
+    const { harness } = await abrirPoliza();
+    const el = harness.routeNativeElement as HTMLElement;
+    const enlace = el.querySelector('a.volver') as HTMLAnchorElement;
+    expect(enlace.getAttribute('href')).toBe('/cotizaciones');
+    expect(enlace.textContent).toContain('Volver a Mis cotizaciones');
+    const titulo = el.querySelector('h2') as HTMLElement;
+    expect(enlace.compareDocumentPosition(titulo) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(el.querySelector('.resumen-precio')?.lastElementChild?.classList.contains('resumen-total')).toBeTrue();
+  });
+
   it('FE: showsPdfErrorAsIs_PD3 (póliza)', async () => {
     const { harness, http } = await abrirPoliza();
     const el = harness.routeNativeElement as HTMLElement;

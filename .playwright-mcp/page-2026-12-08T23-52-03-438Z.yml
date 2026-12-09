@@ -1,0 +1,80 @@
+- generic [ref=f2e2]:
+  - banner [ref=f2e3]:
+    - heading "Cotizador de seguros" [level=1] [ref=f2e5]
+  - main [ref=f2e8]:
+    - heading "Nueva cotización" [level=2] [ref=f2e9]
+    - region "1. Cliente" [ref=f2e10]:
+      - heading "1. Cliente" [level=3] [ref=f2e11]
+      - generic [ref=f2e12]:
+        - generic [ref=f2e18]:
+          - generic: Tipo de documento
+          - combobox "Tipo de documento" [ref=f2e19]:
+            - option "DNI" [selected]
+            - option "CUIT"
+        - generic [ref=f2e25]:
+          - generic: Número de documento
+          - textbox "Número de documento" [ref=f2e27]
+        - button "Buscar" [ref=f2e28] [cursor=pointer]
+    - group "2. Vehículo" [ref=f2e31]:
+      - generic [ref=f2e33]:
+        - generic [ref=f2e39]:
+          - generic: Tipo de vehículo
+          - combobox "Tipo de vehículo" [disabled] [ref=f2e40]:
+            - option "Seleccioná" [disabled] [selected]
+            - option "Auto" [disabled]
+            - option "Moto" [disabled]
+            - option "Camioneta" [disabled]
+            - option "Camión" [disabled]
+        - generic [ref=f2e46]:
+          - generic: Año
+          - combobox "Año" [disabled] [ref=f2e47]:
+            - option "Seleccioná" [disabled] [selected]
+            - option "2010" [disabled]
+            - option "2011" [disabled]
+            - option "2012" [disabled]
+            - option "2013" [disabled]
+            - option "2014" [disabled]
+            - option "2015" [disabled]
+            - option "2016" [disabled]
+            - option "2017" [disabled]
+            - option "2018" [disabled]
+            - option "2019" [disabled]
+            - option "2020" [disabled]
+            - option "2021" [disabled]
+            - option "2022" [disabled]
+            - option "2023" [disabled]
+            - option "2024" [disabled]
+            - option "2025" [disabled]
+            - option "2026" [disabled]
+        - generic [ref=f2e53]:
+          - generic: Marca
+          - combobox "Marca" [disabled] [ref=f2e54]:
+            - option "Seleccioná" [disabled] [selected]
+        - generic [ref=f2e60]:
+          - generic: Modelo
+          - combobox "Modelo" [disabled] [ref=f2e61]:
+            - option "Seleccioná" [disabled] [selected]
+        - generic [ref=f2e67]:
+          - generic: Versión
+          - combobox "Versión" [disabled] [ref=f2e68]:
+            - option "Seleccioná" [disabled] [selected]
+        - generic [ref=f2e74]:
+          - generic: Uso
+          - combobox "Uso" [disabled] [ref=f2e75]:
+            - option "Seleccioná" [disabled] [selected]
+        - generic [ref=f2e81]:
+          - generic: Patente
+          - textbox "Patente" [disabled] [ref=f2e83]
+    - group "3. Plan y suma asegurada" [ref=f2e84]:
+      - generic [ref=f2e86]:
+        - paragraph [ref=f2e87]: Plan
+        - table "Comparación de planes" [ref=f2e89]:
+          - caption [ref=f2e90]: Comparación de planes
+          - rowgroup [ref=f2e91]:
+            - row [ref=f2e92]:
+              - columnheader "Cobertura" [ref=f2e93]
+          - rowgroup
+        - generic [ref=f2e99]:
+          - generic: Suma asegurada
+          - spinbutton "Suma asegurada" [disabled] [ref=f2e101]
+      - button "Cotizar" [disabled] [ref=f2e102]

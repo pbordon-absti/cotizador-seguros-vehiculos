@@ -1,0 +1,44 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - banner [ref=e3]:
+      - heading "Cotizador de seguros" [level=1] [ref=e5]
+    - main [ref=e38]:
+      - generic [ref=e39]:
+        - heading "Mis cotizaciones" [level=2] [ref=e40]
+        - link "Nueva cotización" [ref=e41] [cursor=pointer]:
+          - /url: /cotizaciones/nueva
+      - table [ref=e45]:
+        - rowgroup [ref=e46]:
+          - row [ref=e47]:
+            - columnheader "Número" [ref=e48]
+            - columnheader "Fecha" [ref=e49]
+            - columnheader "Cliente" [ref=e50]
+            - columnheader "Vehículo" [ref=e51]
+            - columnheader "Plan" [ref=e52]
+            - columnheader "Total mensual" [ref=e53]
+            - columnheader "Estado" [ref=e54]
+        - rowgroup [ref=e55]:
+          - row [ref=e56]:
+            - cell [ref=e57]:
+              - link "COT-2026-000001" [ref=e58] [cursor=pointer]:
+                - /url: /cotizaciones/1
+            - cell "08/12/2026" [ref=e59]
+            - cell "Lucía Fernández" [ref=e60]
+            - cell "Auto Volkswagen Gol" [ref=e61]
+            - cell "Terceros completo" [ref=e62]
+            - cell "$ 56.061,72" [ref=e64]
+            - cell "Emitida" [ref=e65]
+      - generic [ref=e67]:
+        - button "Anterior" [disabled] [ref=e68]
+        - generic [ref=e71]: Página 1 de 1
+        - button "Siguiente" [disabled] [ref=e72]
+        - generic [ref=e80]:
+          - generic: Por página
+          - combobox "Por página" [ref=e81]:
+            - option "20" [selected]
+            - option "50"
+            - option "100"
+  - generic [ref=e32]:
+    - generic [ref=e33]: "TS2339: Property 'variante' does not exist on type 'Cotizaciones'."
+    - generic [ref=e34]: src/app/features/cotizaciones/cotizaciones.html:36:55
+    - generic [ref=e36]: Click outside, press Esc key, or fix the code to dismiss.

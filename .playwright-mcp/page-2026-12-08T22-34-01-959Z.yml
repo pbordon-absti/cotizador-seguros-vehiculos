@@ -1,0 +1,13 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - heading "Cotizador de seguros" [level=1] [ref=e5]
+  - main [ref=e8]:
+    - heading "Ingresar" [level=2] [ref=e9]
+    - generic [ref=e10]:
+      - generic [ref=e16]:
+        - generic: Email
+        - textbox "Email" [ref=e18]
+      - generic [ref=e24]:
+        - generic: Contraseña
+        - textbox "Contraseña" [ref=e26]
+      - button "Ingresar" [ref=e27] [cursor=pointer]

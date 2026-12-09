@@ -1,0 +1,39 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - heading "Cotizador de seguros" [level=1] [ref=e5]
+  - main [ref=e31]:
+    - generic [ref=e32]:
+      - heading "Mis cotizaciones" [level=2] [ref=e33]
+      - link "Nueva cotización" [ref=e34] [cursor=pointer]:
+        - /url: /cotizaciones/nueva
+    - table [ref=e38]:
+      - rowgroup [ref=e39]:
+        - row [ref=e40]:
+          - columnheader "Número" [ref=e41]
+          - columnheader "Fecha" [ref=e42]
+          - columnheader "Cliente" [ref=e43]
+          - columnheader "Vehículo" [ref=e44]
+          - columnheader "Plan" [ref=e45]
+          - columnheader "Total mensual" [ref=e46]
+          - columnheader "Estado" [ref=e47]
+      - rowgroup [ref=e48]:
+        - row [ref=e49]:
+          - cell [ref=e50]:
+            - link "COT-2026-000001" [ref=e51] [cursor=pointer]:
+              - /url: /cotizaciones/1
+          - cell "08/12/2026" [ref=e52]
+          - cell "Lucía Fernández" [ref=e53]
+          - cell "Auto Volkswagen Gol" [ref=e54]
+          - cell "Terceros completo" [ref=e55]
+          - cell "$ 56.061,72" [ref=e56]
+          - cell "Emitida" [ref=e57]
+    - generic [ref=e58]:
+      - button "Anterior" [disabled] [ref=e59]
+      - generic [ref=e62]: Página 1 de 1
+      - button "Siguiente" [disabled] [ref=e63]
+      - generic [ref=e71]:
+        - generic: Por página
+        - combobox "Por página" [ref=e72]:
+          - option "20" [selected]
+          - option "50"
+          - option "100"

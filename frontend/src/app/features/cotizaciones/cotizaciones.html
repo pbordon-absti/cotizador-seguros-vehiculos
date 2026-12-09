@@ -31,15 +31,13 @@
             <td nxTableCell>{{ c.creadaEn | date: 'dd/MM/yyyy' : '-0300' }}</td>
             <td nxTableCell>{{ c.cliente }}</td>
             <td nxTableCell>{{ tipo(c.vehiculo.tipo) }} {{ c.vehiculo.marca }} {{ c.vehiculo.modelo }}</td>
-            <td nxTableCell>{{ c.plan }}</td>
+            <td nxTableCell><span class="pill pill--dato pill--plan">{{ c.plan }}</span></td>
             <td nxTableCell class="num">{{ c.totalMensual | pesos }}</td>
-            <td nxTableCell>{{ estado(c.estado) }}</td>
+            <td nxTableCell><span class="pill pill--{{ variante(c.estado) }}">{{ estado(c.estado) }}</span></td>
           </tr>
         }
       </tbody>
     </table>
-    </div>
-
     @if (pagina(); as p) {
       <div id="paginador">
         <button nxButton="secondary small" type="button" id="anterior" [disabled]="p.page <= 0" (click)="cargar(p.page - 1)">
@@ -56,18 +54,14 @@
           Siguiente
         </button>
         <nx-formfield label="Por página" floatLabel="always" class="tamanio-campo">
-          <select
-            nxInput
-            id="tamanio"
-            [value]="size()"
-            (change)="cambiarTamanio($any($event.target).value)"
-          >
+          <nx-dropdown id="tamanio" [value]="size()" (valueChange)="cambiarTamanio($event)">
             @for (t of tamanos; track t) {
-              <option [value]="t" [selected]="t === size()">{{ t }}</option>
+              <nx-dropdown-item [value]="t">{{ t }}</nx-dropdown-item>
             }
-          </select>
+          </nx-dropdown>
         </nx-formfield>
       </div>
     }
+    </div>
   }
 </main>

@@ -30,10 +30,10 @@ export class PolizaService {
     return this.http.get<Poliza>(`${environment.apiUrl}/api/polizas/${id}`);
   }
 
-  /** PD1: PDF del detalle, con el nombre que indica el servidor. */
-  descargarPdf(id: number): Observable<ArchivoDescargado> {
+  /** PD1: PDF del detalle, con el nombre del Content-Disposition; si no llega, `<numero>.pdf`. */
+  descargarPdf(id: number, numero: string): Observable<ArchivoDescargado> {
     return this.http
       .get(`${environment.apiUrl}/api/polizas/${id}/pdf`, { responseType: 'blob', observe: 'response' })
-      .pipe(map((r) => aArchivo(r, `poliza-${id}.pdf`)));
+      .pipe(map((r) => aArchivo(r, `${numero}.pdf`)));
   }
 }

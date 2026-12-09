@@ -1,0 +1,18 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - banner [ref=e3]:
+      - heading "Cotizador de seguros" [level=1] [ref=e5]
+    - main [ref=e8]:
+      - heading "Ingresar" [level=2] [ref=e9]
+      - generic [ref=e10]:
+        - generic [ref=e16]:
+          - generic: Email
+          - textbox "Email" [ref=e18]
+        - generic [ref=e24]:
+          - generic: Contraseña
+          - textbox "Contraseña" [ref=e26]
+        - button "Ingresar" [ref=e27] [cursor=pointer]
+  - generic [ref=e32]:
+    - generic [ref=e33]: "TS2339: Property 'variante' does not exist on type 'Cotizaciones'."
+    - generic [ref=e34]: src/app/features/cotizaciones/cotizaciones.html:36:55
+    - generic [ref=e36]: Click outside, press Esc key, or fix the code to dismiss.

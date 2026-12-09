@@ -34,3 +34,18 @@ export function etiquetaEstadoCotizacion(estado: string): string {
 export function etiquetaTipoVehiculo(tipo: string): string {
   return TIPOS_VEHICULO[tipo] ?? tipo;
 }
+
+/** Variante visual (solo color de la pill) según el código de estado de cotización o póliza. */
+export function variantePill(estado: string): 'ok' | 'info' | 'warn' | 'danger' | 'neutro' {
+  switch (estado) {
+    case 'CALCULATED':
+      return 'info';
+    case 'EMITTED':
+    case 'ACTIVE':
+      return 'ok';
+    case 'EXPIRED':
+      return 'neutro';
+    default:
+      return 'neutro';
+  }
+}

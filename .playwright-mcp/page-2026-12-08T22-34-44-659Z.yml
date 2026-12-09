@@ -1,0 +1,151 @@
+- generic [ref=f4e2]:
+  - banner [ref=f4e3]:
+    - heading "Cotizador de seguros" [level=1] [ref=f4e5]
+  - main [ref=f4e8]:
+    - heading "Nueva cotización" [level=2] [ref=f4e9]
+    - region "1. Cliente" [ref=f4e10]:
+      - heading "1. Cliente" [level=3] [ref=f4e11]
+      - generic [ref=f4e12]:
+        - generic [ref=f4e18]:
+          - generic: Tipo de documento
+          - combobox "Tipo de documento" [ref=f4e19]:
+            - option "DNI" [selected]
+            - option "CUIT"
+        - generic [ref=f4e25]:
+          - generic: Número de documento
+          - textbox "Número de documento" [ref=f4e27]
+        - button "Buscar" [ref=f4e28] [cursor=pointer]
+    - group "2. Vehículo" [ref=f4e31]:
+      - generic [ref=f4e33]:
+        - generic [ref=f4e39]:
+          - generic: Tipo de vehículo
+          - combobox "Tipo de vehículo" [disabled] [ref=f4e40]:
+            - option "Seleccioná" [disabled] [selected]
+            - option "Auto" [disabled]
+            - option "Moto" [disabled]
+            - option "Camioneta" [disabled]
+            - option "Camión" [disabled]
+        - generic [ref=f4e46]:
+          - generic: Año
+          - combobox "Año" [disabled] [ref=f4e47]:
+            - option "Seleccioná" [disabled] [selected]
+            - option "2010" [disabled]
+            - option "2011" [disabled]
+            - option "2012" [disabled]
+            - option "2013" [disabled]
+            - option "2014" [disabled]
+            - option "2015" [disabled]
+            - option "2016" [disabled]
+            - option "2017" [disabled]
+            - option "2018" [disabled]
+            - option "2019" [disabled]
+            - option "2020" [disabled]
+            - option "2021" [disabled]
+            - option "2022" [disabled]
+            - option "2023" [disabled]
+            - option "2024" [disabled]
+            - option "2025" [disabled]
+            - option "2026" [disabled]
+        - generic [ref=f4e53]:
+          - generic: Marca
+          - combobox "Marca" [disabled] [ref=f4e54]:
+            - option "Seleccioná" [disabled] [selected]
+        - generic [ref=f4e60]:
+          - generic: Modelo
+          - combobox "Modelo" [disabled] [ref=f4e61]:
+            - option "Seleccioná" [disabled] [selected]
+        - generic [ref=f4e67]:
+          - generic: Versión
+          - combobox "Versión" [disabled] [ref=f4e68]:
+            - option "Seleccioná" [disabled] [selected]
+        - generic [ref=f4e74]:
+          - generic: Uso
+          - combobox "Uso" [disabled] [ref=f4e75]:
+            - option "Seleccioná" [disabled] [selected]
+        - generic [ref=f4e81]:
+          - generic: Patente
+          - textbox "Patente" [disabled] [ref=f4e83]
+    - group "3. Plan y suma asegurada" [ref=f4e84]:
+      - generic [ref=f4e86]:
+        - paragraph [ref=f4e87]: Plan
+        - table "Comparación de planes" [ref=f4e89]:
+          - caption [ref=f4e90]: Comparación de planes
+          - rowgroup [ref=f4e91]:
+            - row [ref=f4e92]:
+              - columnheader "Cobertura" [ref=f4e93]
+              - columnheader "RC — Responsabilidad civil Daños a terceros" [ref=f4e94]:
+                - generic [ref=f4e95] [cursor=pointer]:
+                  - radio "RC — Responsabilidad civil Daños a terceros" [disabled] [ref=f4e96]
+                  - strong [ref=f4e97]: RC — Responsabilidad civil
+                  - generic [ref=f4e98]: Daños a terceros
+              - columnheader "Terceros completo RC + robo e incendio totales y parciales + destrucción total + granizo + cristales" [ref=f4e99]:
+                - generic [ref=f4e100] [cursor=pointer]:
+                  - radio "Terceros completo RC + robo e incendio totales y parciales + destrucción total + granizo + cristales" [disabled] [ref=f4e101]
+                  - strong [ref=f4e102]: Terceros completo
+                  - generic [ref=f4e103]: RC + robo e incendio totales y parciales + destrucción total + granizo + cristales
+              - columnheader "Todo riesgo Terceros completo + daños parciales al propio vehículo" [ref=f4e104]:
+                - generic [ref=f4e105] [cursor=pointer]:
+                  - radio "Todo riesgo Terceros completo + daños parciales al propio vehículo" [disabled] [ref=f4e106]
+                  - strong [ref=f4e107]: Todo riesgo
+                  - generic [ref=f4e108]: Terceros completo + daños parciales al propio vehículo
+          - rowgroup [ref=f4e109]:
+            - row [ref=f4e110]:
+              - rowheader "Responsabilidad civil" [ref=f4e111]
+              - cell [ref=f4e112]:
+                - img "Incluida" [ref=f4e113]: ✓
+              - cell [ref=f4e114]:
+                - img "Incluida" [ref=f4e115]: ✓
+              - cell [ref=f4e116]:
+                - img "Incluida" [ref=f4e117]: ✓
+            - row [ref=f4e118]:
+              - rowheader "Robo o hurto, total y parcial" [ref=f4e119]
+              - cell [ref=f4e120]:
+                - img "No incluida" [ref=f4e121]: ✗
+              - cell [ref=f4e122]:
+                - img "Incluida" [ref=f4e123]: ✓
+              - cell [ref=f4e124]:
+                - img "Incluida" [ref=f4e125]: ✓
+            - row [ref=f4e126]:
+              - rowheader "Incendio, total y parcial" [ref=f4e127]
+              - cell [ref=f4e128]:
+                - img "No incluida" [ref=f4e129]: ✗
+              - cell [ref=f4e130]:
+                - img "Incluida" [ref=f4e131]: ✓
+              - cell [ref=f4e132]:
+                - img "Incluida" [ref=f4e133]: ✓
+            - row [ref=f4e134]:
+              - rowheader "Destrucción total" [ref=f4e135]
+              - cell [ref=f4e136]:
+                - img "No incluida" [ref=f4e137]: ✗
+              - cell [ref=f4e138]:
+                - img "Incluida" [ref=f4e139]: ✓
+              - cell [ref=f4e140]:
+                - img "Incluida" [ref=f4e141]: ✓
+            - row [ref=f4e142]:
+              - rowheader "Granizo" [ref=f4e143]
+              - cell [ref=f4e144]:
+                - img "No incluida" [ref=f4e145]: ✗
+              - cell [ref=f4e146]:
+                - img "Incluida" [ref=f4e147]: ✓
+              - cell [ref=f4e148]:
+                - img "Incluida" [ref=f4e149]: ✓
+            - row [ref=f4e150]:
+              - rowheader "Cristales" [ref=f4e151]
+              - cell [ref=f4e152]:
+                - img "No incluida" [ref=f4e153]: ✗
+              - cell [ref=f4e154]:
+                - img "Incluida" [ref=f4e155]: ✓
+              - cell [ref=f4e156]:
+                - img "Incluida" [ref=f4e157]: ✓
+            - row [ref=f4e158]:
+              - rowheader "Daños parciales al propio vehículo" [ref=f4e159]
+              - cell [ref=f4e160]:
+                - img "No incluida" [ref=f4e161]: ✗
+              - cell [ref=f4e162]:
+                - img "No incluida" [ref=f4e163]: ✗
+              - cell [ref=f4e164]:
+                - img "Incluida" [ref=f4e165]: ✓
+        - generic [ref=f4e171]:
+          - generic: Suma asegurada
+          - spinbutton "Suma asegurada" [disabled] [ref=f4e173]
+      - button "Cotizar" [disabled] [ref=f4e174]

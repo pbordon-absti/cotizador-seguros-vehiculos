@@ -4,6 +4,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { provideRouter } from '@angular/router';
 import { Cotizaciones } from './cotizaciones';
 import { environment } from '../../../environments/environment';
+import { elegirOpcion, textosDeOpciones } from '../../testing/dropdown';
 
 describe('Cotizaciones (Mis cotizaciones)', () => {
   const url = `${environment.apiUrl}/api/cotizaciones`;
@@ -76,14 +77,12 @@ describe('Cotizaciones (Mis cotizaciones)', () => {
 
   it('FE: pageSizeCappedAt100_5_5', () => {
     const { fixture, http, el } = abrir();
-    const tamanos = Array.from(el.querySelectorAll('#tamanio option')).map((o) => Number((o as HTMLOptionElement).value));
+    const tamanos = textosDeOpciones(fixture, el.querySelector('#tamanio') as HTMLElement).map(Number);
     expect(Math.max(...tamanos)).toBe(100);
     (el.querySelector('#siguiente') as HTMLButtonElement).click();
     pedido(http, 1, 20).flush(pagina(1, 20));
     fixture.detectChanges();
-    const sel = el.querySelector('#tamanio') as HTMLSelectElement;
-    sel.value = '100';
-    sel.dispatchEvent(new Event('change'));
+    elegirOpcion(fixture, el.querySelector('#tamanio') as HTMLElement, '100');
     pedido(http, 0, 100).flush(pagina(0, 100));
     fixture.detectChanges();
     expect(filas(el).length).toBe(25);

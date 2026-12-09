@@ -559,12 +559,44 @@ async function sesionEnVivo(escena, index, subtitulos) {
       await dormir(180);
       await loc.click();
       await dormir(250);
+    } else if (paso.fecha !== undefined) {
+      // Pone una fecha relativa a hoy (en días) en un campo de tipo fecha.
+      const { loc, x, y } = await centro(page, paso.fecha);
+      await moverCursor(page, x, y);
+      await loc.click();
+      await dormir(200);
+      const d = new Date();
+      d.setDate(d.getDate() + Number(paso.dias ?? 0));
+      const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      await loc.fill(iso);
+      await dormir(450);
+    } else if (paso.limpiar !== undefined) {
+      const { loc, x, y } = await centro(page, paso.limpiar);
+      await moverCursor(page, x, y);
+      await loc.click();
+      await dormir(200);
+      await loc.fill('');
+      await dormir(250);
     } else if (paso.escribir !== undefined) {
       const { loc, x, y } = await centro(page, paso.escribir);
       await moverCursor(page, x, y);
       await loc.click();
       await dormir(200);
       await loc.pressSequentially(String(paso.texto), { delay: Number(paso.demora ?? 85) });
+    } else if (paso.elegir !== undefined && (await page.locator(paso.elegir).first().evaluate((el) => el.tagName)) === 'NX-DROPDOWN') {
+      // Lista desplegable de Aquila: se abre el panel, se ve la lista y se hace clic en la opción.
+      const { loc, x, y } = await centro(page, paso.elegir);
+      await moverCursor(page, x, y);
+      await dormir(250);
+      await loc.click();
+      await dormir(900);
+      const opcion = page.getByRole('option', { name: String(paso.etiqueta ?? paso.valor), exact: true });
+      await opcion.waitFor({ state: 'visible' });
+      const caja = await opcion.boundingBox();
+      if (caja) await moverCursor(page, caja.x + caja.width / 2, caja.y + caja.height / 2);
+      await dormir(700);
+      await opcion.click();
+      await dormir(600);
     } else if (paso.elegir !== undefined) {
       const { loc, x, y } = await centro(page, paso.elegir);
       await moverCursor(page, x, y);
@@ -636,7 +668,9 @@ async function sesionEnVivo(escena, index, subtitulos) {
   const ctx = await browser.newContext({ ...contextoOpciones, recordVideo: { dir: dirVideo, size: { width: ancho, height: alto } } });
   await ctx.addInitScript(CURSOR_JS);
   if (zoom !== 1) {
-    await ctx.addInitScript(`(() => { const z = () => { const e = document.createElement('style'); e.textContent = 'body { zoom: ${zoom}; }'; (document.head || document.documentElement).appendChild(e); }; if (document.head) z(); else addEventListener('DOMContentLoaded', z); })();`);
+    // Los paneles flotantes (listas de Aquila) cuelgan de <body>: se compensa el zoom del contenedor y se
+    // agranda el panel por dentro, para que queden alineados con su campo y con el mismo tamaño de letra.
+    await ctx.addInitScript(`(() => { const z = () => { const e = document.createElement('style'); e.textContent = 'body { zoom: ${zoom}; } .cdk-overlay-container { zoom: ${1 / zoom}; } .cdk-overlay-pane .nx-dropdown__panel { zoom: ${zoom}; width: calc(100% / ${zoom}); }'; (document.head || document.documentElement).appendChild(e); }; if (document.head) z(); else addEventListener('DOMContentLoaded', z); })();`);
   }
   const antes = Date.now();
   const page = await ctx.newPage();

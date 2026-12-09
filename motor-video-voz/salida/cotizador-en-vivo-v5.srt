@@ -1,0 +1,179 @@
+1
+00:00:00,700 --> 00:00:02,572
+¡Hola!
+
+2
+00:00:03,022 --> 00:00:17,230
+En este video te muestro, en vivo, todo lo que puede hacer el cotizador de seguros de vehículos: ingresar, buscar clientes, cargar el vehículo, comparar planes, cotizar, guardar, emitir la póliza y descargar los PDF.
+
+3
+00:00:17,680 --> 00:00:19,552
+¡Empecemos!
+
+4
+00:00:21,749 --> 00:00:28,589
+Para empezar, ingresamos con el correo del productor. Probemos primero con una contraseña equivocada.
+
+5
+00:00:31,551 --> 00:00:37,455
+El sistema nos avisa que el usuario o la contraseña son incorrectos, sin dar más pistas.
+
+6
+00:00:37,906 --> 00:00:43,954
+Ahora sí, con la contraseña correcta. Entramos directo a Mis cotizaciones.
+
+7
+00:00:44,418 --> 00:00:53,538
+Acá aparecen todas las cotizaciones del productor, de la más reciente a la más antigua. Como todavía no hay ninguna, la pantalla nos lo avisa.
+
+8
+00:00:53,996 --> 00:00:57,644
+Para empezar una nueva, tocamos Nueva cotización.
+
+9
+00:00:58,108 --> 00:01:06,964
+Primero, el cliente. Si buscamos un documento que no existe, el sistema lo dice, y los bloques siguientes quedan deshabilitados.
+
+10
+00:01:07,429 --> 00:01:14,989
+También se pueden buscar empresas por CUIT. Acá vemos la razón social, y no se pide fecha de nacimiento ni edad.
+
+11
+00:01:19,815 --> 00:01:24,135
+Ahora sí, volvemos a DNI y buscamos a nuestra clienta.
+
+12
+00:01:29,428 --> 00:01:37,204
+El sistema trae sus datos: nombre, fecha de nacimiento, edad y provincia. Todo en solo lectura.
+
+13
+00:01:37,667 --> 00:01:51,827
+Ahora el vehículo. Los campos se habilitan en orden: no se puede elegir el siguiente sin completar el anterior. Elegimos el tipo, el año, la marca, el modelo y la versión, y cada opción filtra la siguiente.
+
+14
+00:02:00,562 --> 00:02:09,514
+Y si cambiamos el año, se vacían marca, modelo y versión, porque dependen de él. Así no queda ninguna combinación inválida.
+
+15
+00:02:09,976 --> 00:02:13,792
+Volvemos al dos mil dieciocho y completamos otra vez.
+
+16
+00:02:27,451 --> 00:02:30,643
+Después, el uso del auto y la patente.
+
+17
+00:02:34,665 --> 00:02:50,745
+En el tercer bloque pedimos primero la suma asegurada. El sistema calcula la sugerida y la muestra con signo pesos y separador de miles. Debajo vemos el rango permitido, de ocho millones seiscientos cuarenta mil a doce millones novecientos sesenta mil pesos.
+
+18
+00:02:51,194 --> 00:02:57,026
+Si ponemos una suma fuera de ese rango, la pantalla lo avisa y Cotizar queda deshabilitado.
+
+19
+00:02:57,477 --> 00:03:00,045
+Volvemos a una suma válida.
+
+20
+00:03:02,227 --> 00:03:10,363
+Todavía no hay precios: la tabla de coberturas se ve, pero los planes no se pueden elegir. Primero tocamos Cotizar.
+
+21
+00:03:10,821 --> 00:03:18,909
+Y ahora sí: la tabla comparativa muestra el precio mensual de cada plan, con las coberturas que incluye, y se habilita la elección.
+
+22
+00:03:19,374 --> 00:03:26,814
+Fijate que Terceros completo suma robo, incendio, granizo y cristales. Es el que vamos a elegir.
+
+23
+00:03:27,266 --> 00:03:33,122
+Al elegir el plan aparece el resultado: el desglose con cada factor que influyó en el precio.
+
+24
+00:03:33,582 --> 00:03:44,310
+La prima mensual es de $ 46.332,00. Con impuestos, el total mensual es de $ 56.061,72.
+
+25
+00:03:44,759 --> 00:03:48,719
+Si el cliente está de acuerdo, guardamos la cotización.
+
+26
+00:03:51,874 --> 00:03:58,666
+El sistema le asigna un número y nos avisa que quedó guardada. La cotización vale quince días.
+
+27
+00:04:00,933 --> 00:04:09,477
+En el detalle vemos todo en solo lectura: número, estado, vencimiento, cliente, vehículo, plan y el desglose completo.
+
+28
+00:04:09,933 --> 00:04:15,477
+Desde acá también podemos descargar la cotización en PDF, para enviársela al cliente.
+
+29
+00:04:16,076 --> 00:04:18,692
+Ahora tocamos Emitir póliza.
+
+30
+00:04:19,149 --> 00:04:28,245
+Elegimos la fecha de inicio. Por defecto es hoy. Si ponemos una fecha de ayer, el sistema nos avisa y no deja confirmar.
+
+31
+00:04:28,699 --> 00:04:34,387
+La fecha puede ser desde hoy y hasta dentro de treinta días. Volvemos a hoy.
+
+32
+00:04:34,850 --> 00:04:38,138
+Confirmamos, y la póliza queda emitida.
+
+33
+00:04:41,352 --> 00:04:46,944
+Acá está la póliza, con su número, el estado Activa, y la vigencia de un año.
+
+34
+00:04:47,402 --> 00:04:53,546
+También vemos la cotización de origen, el cliente, el vehículo, el plan y los importes.
+
+35
+00:04:54,000 --> 00:04:57,360
+Y la póliza también se descarga en PDF.
+
+36
+00:04:59,898 --> 00:05:12,090
+Desde cualquier detalle, el enlace Volver a Mis cotizaciones nos lleva al listado. La cotización ya figura como emitida, y abajo está el paginador, con el tamaño de página que se puede elegir hasta cien.
+
+37
+00:05:12,553 --> 00:05:20,257
+Entramos otra vez a la cotización: ahora Emitir póliza aparece deshabilitado, y en su lugar vemos el enlace a la póliza.
+
+38
+00:05:22,020 --> 00:05:35,460
+Así se ve el PDF de la cotización: con su cabecera, el número, el estado, el vencimiento, los datos del cliente y del vehículo, el plan elegido, el desglose del cálculo y el total mensual bien destacado.
+
+39
+00:05:35,910 --> 00:05:39,918
+Y al pie, la fecha de emisión y el número de página.
+
+40
+00:05:41,218 --> 00:05:53,770
+Y este es el PDF de la póliza: con el estado Activa, el inicio y el fin de la vigencia, la cotización de origen, el detalle de lo que paga el cliente, y el mismo pie de página con la fecha en que se generó.
+
+41
+00:05:55,070 --> 00:05:57,734
+Y todo esto, con seguridad.
+
+42
+00:05:58,184 --> 00:06:08,960
+Cada productor ve únicamente sus propias cotizaciones y pólizas, el acceso se protege con una sesión que vence sola, y si algo no se encuentra, el sistema no revela nada que no deba.
+
+43
+00:06:10,260 --> 00:06:12,156
+¡Y eso es todo!
+
+44
+00:06:12,606 --> 00:06:22,950
+Ingreso, clientes, vehículos, comparación de planes, precio, cotización, póliza y PDF, en un solo flujo y en pocos minutos.
+
+45
+00:06:23,400 --> 00:06:25,320
+¡Gracias por mirar!

@@ -1,36 +1,117 @@
 .nueva h2 { margin-bottom: 0; }
-form { max-width: 28rem; }
 .aviso { margin-top: var(--space-4); }
-#datos-cliente { margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--borde); }
-.plan {
-  display: grid; grid-template-columns: auto 1fr; gap: 0 var(--space-3); align-items: baseline;
-  padding: var(--space-3) var(--space-4); border: 1px solid var(--borde); border-radius: var(--radius-s);
-  cursor: pointer; transition: border-color var(--transicion), background-color var(--transicion);
+
+/* Cliente y vehículo: grilla de 2 columnas (3 en pantallas anchas) */
+.form-grid--auto { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; row-gap: 0; }
+.form-grid--buscar { grid-template-columns: minmax(10rem, 13rem) minmax(12rem, 20rem) auto; align-items: start; }
+.form-grid--buscar button[nxButton] { align-self: start; margin-top: 0.5rem; }
+.campo { display: grid; gap: var(--space-2); min-width: 0; }
+.campo .campo-error { margin-top: 0; }
+@media (min-width: 1100px) {
+  .form-grid--auto { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-.plan:hover { border-color: var(--interactive-primary); background: #f3f8fd; }
-.plan:has(input:checked) { border-color: var(--interactive-primary); background: #eaf2fb; }
-.plan span { grid-column: 2; color: var(--texto-suave); font-size: 0.9375rem; }
+@media (max-width: 700px) {
+  .form-grid--auto, .form-grid--buscar { grid-template-columns: 1fr; }
+}
+#datos-cliente { margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--borde); }
+
+/* Plan elegible (cabecera de la tabla comparativa) */
+.plan {
+  display: grid; grid-template-columns: auto 1fr; gap: var(--space-1) var(--space-3); align-items: start;
+  box-sizing: border-box; min-height: 7rem; padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--borde); border-radius: var(--radius-m);
+  background: var(--ui-02); text-align: left; font-weight: 400;
+  cursor: pointer; transition: border-color var(--transicion), background-color var(--transicion), box-shadow var(--transicion);
+}
+.plan:hover { border-color: var(--interactive-primary); background: #f3f8fd; box-shadow: var(--elev-1); }
+.plan:has(input:checked) { border-color: var(--interactive-primary); background: #eaf2fb; box-shadow: 0 0 0 1px var(--interactive-primary), var(--elev-2); }
+.plan strong { font-size: 1rem; font-weight: 700; line-height: 1.3; text-wrap: balance; }
+.plan span { grid-column: 2; color: var(--texto-suave); font-size: 0.8125rem; font-weight: 400; line-height: 1.35; }
+/* Radio propio: borde oscuro visible sin seleccionar */
+.plan input {
+  appearance: none; -webkit-appearance: none; box-sizing: border-box; margin: 0.1rem 0 0;
+  width: 1.15rem; height: 1.15rem; border: 2px solid #566575; border-radius: 50%; background: #ffffff;
+  cursor: pointer; transition: border-color var(--transicion), box-shadow var(--transicion);
+}
+.plan:hover input:not(:checked) { border-color: var(--interactive-primary); }
+.plan input:checked { border-color: var(--interactive-primary); box-shadow: inset 0 0 0 3px #ffffff; background: var(--interactive-primary); }
+
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
   clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
 }
-.comparativa .detalle-precio th, .comparativa .detalle-precio td { font-size: 0.875rem; color: var(--texto-suave); }
 #bloque-plan form { max-width: none; }
 #bloque-plan nx-formfield { max-width: 28rem; }
-.comparativa-wrap { overflow-x: auto; max-width: 100%; }
-.comparativa { border-collapse: separate; border-spacing: var(--space-2); width: 100%; min-width: 36rem; }
-.comparativa th[scope="row"] { text-align: left; font-weight: 500; padding: var(--space-2); }
-.comparativa td { text-align: center; padding: var(--space-2); }
-.comparativa .plan:focus-within { outline: 2px solid var(--interactive-primary); outline-offset: 2px; }
-.comparativa .si { color: #1a7f37; font-weight: 700; }
-.comparativa .no { color: var(--texto-suave); }
-.comparativa .precios th, .comparativa .precios td { font-weight: 700; border-top: 1px solid var(--borde); }
-#titulo-plan { margin: 0 0 var(--space-2); font-weight: 600; }
-#rango { margin: var(--space-2) 0 0; color: var(--texto-suave); }
-#cotizar, #guardar { margin-top: var(--space-4); }
+
+/* Tabla comparativa de planes */
+.comparativa-wrap {
+  overflow-x: auto; max-width: 100%; border: 1px solid var(--borde); border-radius: var(--radius-m);
+  background: var(--ui-02); box-shadow: var(--elev-1);
+}
+.comparativa { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 58rem; table-layout: fixed; }
+.comparativa thead th {
+  background: var(--ui-03); padding: var(--space-3); vertical-align: top;
+  border-bottom: 1px solid var(--borde); transition: background-color var(--transicion);
+}
+.comparativa thead th.elegido { background: #dcebfa; }
+/* La primera columna ("Cobertura") tiene ancho fijo, así cada etiqueta queda en una línea */
+.comparativa thead th:first-child, .comparativa th[scope="row"] { width: 19rem; min-width: 19rem; }
+/* Título visible de la columna (conserva la clase sr-only que usan los tests) */
+.comparativa thead th.sr-only {
+  position: static; clip: auto; overflow: visible; margin: 0; height: auto;
+  padding: var(--space-3) var(--space-4); text-align: left; vertical-align: bottom;
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--texto-suave);
+}
+.comparativa th[scope="row"] {
+  text-align: left; font-weight: 500; padding: 0 var(--space-4); white-space: normal; line-height: 1.3;
+  background: transparent;
+}
+.comparativa td { text-align: center; padding: 0 var(--space-3); font-variant-numeric: tabular-nums; }
+/* Filas de cobertura: altura fija y fondo en la fila (no en la celda), así el hover es parejo */
+.comparativa tbody tr.cobertura > th, .comparativa tbody tr.cobertura > td { height: 52px; box-sizing: border-box; }
+.comparativa tbody tr { background: #ffffff; transition: background-color var(--transicion); }
+.comparativa tbody tr:nth-child(even) { background: #f7f9fc; }
+.comparativa tbody tr.cobertura:hover { background: #edf3f9; }
+.comparativa tbody td { background: transparent; }
+.comparativa td.elegido { background: rgba(11, 92, 173, 0.07); box-shadow: inset 2px 0 0 #b8d3ee, inset -2px 0 0 #b8d3ee; }
+.comparativa .plan:focus-within { outline: 3px solid var(--interactive-primary); outline-offset: 2px; }
+.comparativa .pill { width: 1.75rem; height: 1.75rem; padding: 0; justify-content: center; box-sizing: border-box; }
+.comparativa .no { opacity: 0.85; }
+
+/* Precios: total protagonista; prima e impuestos legibles pero secundarios */
+.comparativa tbody tr.precios, .comparativa tbody tr.detalle-precio { background: #ffffff; }
+.comparativa tbody tr.detalle-precio:nth-child(even) { background: #f7f9fc; }
+.comparativa .precios th, .comparativa .precios td {
+  height: 60px; border-top: 2px solid var(--borde); font-weight: 700; font-size: 1.25rem; color: var(--interactive-primary);
+}
+.comparativa .precios th { color: var(--text-01); font-size: 1rem; }
+.comparativa .detalle-precio th, .comparativa .detalle-precio td {
+  height: 44px; font-size: 0.9375rem; color: #36424f; font-weight: 500;
+}
+.comparativa .detalle-precio td { font-weight: 600; }
+
+/* Título de sección "Plan" */
+#titulo-plan {
+  margin: var(--space-2) 0 calc(var(--space-2) * -1); font-size: 0.8125rem; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--texto-suave);
+  display: flex; align-items: center; gap: var(--space-3);
+}
+#titulo-plan::after { content: ''; flex: 1; height: 1px; background: var(--borde); }
+#rango {
+  margin: var(--space-2) 0 0; padding: var(--space-2) var(--space-3); max-width: 28rem;
+  background: var(--ui-background); border: 1px solid var(--borde); border-radius: var(--radius-s);
+  color: var(--text-01); font-size: 1rem; font-weight: 600; font-variant-numeric: tabular-nums;
+}
+#cotizar { margin-top: 0; }
 #resultado h3 { margin-bottom: var(--space-4); }
-#resultado dl { margin-top: var(--space-5); }
+.tarjeta--resultado { border-top: 4px solid var(--interactive-primary); box-shadow: var(--elev-2); }
+#guardar { font-size: 1rem; margin-top: 0; min-width: 14rem; }
 #resultado .tabla-wrap { margin: 0; }
 fieldset { border: 1px solid var(--borde); }
 fieldset:disabled { opacity: 0.6; }
 form button[nxButton] { justify-self: start; }
+
+/* Antes de Cotizar los planes no se pueden elegir */
+.plan:has(input:disabled) { cursor: not-allowed; background: var(--ui-03); border-style: dashed; opacity: 0.75; box-shadow: none; }
+.plan:has(input:disabled):hover { border-color: var(--borde); background: var(--ui-03); box-shadow: none; }
+.plan input:disabled { cursor: not-allowed; border-color: var(--ui-04); background: var(--ui-03); }

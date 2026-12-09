@@ -8,6 +8,64 @@ Control: toda entrada responde a una instrucción del usuario, que tiene control
 
 ---
 
+## 2026-12-08 — Enlace "Volver a Mis cotizaciones" como botón tipo pill (DEC-086)
+- Solo presentación: el enlace `a.volver` pasa de texto subrayado con "←" a un botón tipo pill con ícono de flecha en SVG, borde fino, sombra suave y estado hover/foco (`frontend/src/styles.css`, `detalle.ts`, `poliza.ts`, `nueva.html`). Los tests de CA-FE-42 verifican ahora el texto "Volver a Mis cotizaciones" (sin la flecha). `ng test` 58 de 58; `ng build` sin errores.
+- Corrección: la regla global de enlaces (`a:not([nxButton]):not(.nx-button)`) le ganaba a `a.volver` y el texto seguía azul y subrayado en reposo; se igualó la prioridad de los selectores en `styles.css`. El video `-v5` salió con ese defecto y no sirve; el `-v6` lo corrige: `motor-video-voz/salida/cotizador-en-vivo-v6.mp4` (20,8 MB, 387 s) y `.srt`, con cuadros verificados (botón pill con texto oscuro, sin subrayado).
+
+## 2026-12-08 — Motor de video: paneles de Aquila alineados con el zoom (sin decisiones)
+- `motor-video-voz/build-video.mjs`: se mantiene `body { zoom: 1.3 }` y se compensa el panel de las listas desplegables (el contenedor `.cdk-overlay-container` con zoom inverso y `.nx-dropdown__panel` con zoom y ancho ajustado), porque el panel salía desplazado. Un intento intermedio (viewport más chico con `deviceScaleFactor`) dejó un marco gris en el video y se descartó. `proyecto.cotizador.json` pasa a guardar en `salida/cotizador-en-vivo-v4.mp4`.
+- Video v8 generado sin errores: `motor-video-voz/salida/cotizador-en-vivo-v4.mp4` (20,7 MB, 387 s) y `.srt`. Se verificaron cuadros del video terminado (sin marco gris, panel alineado). El `-v3` tiene el marco gris y no sirve.
+
+## 2026-12-08 — Nuevo flujo de Cotizar y listas desplegables de Aquila (DEC-087)
+- SPEC: `spec/frontend.md` (Bloque 3, Cotizar y listas desplegables) y `spec/criterios-de-aceptacion.md`: se ajustan CA-FE-12, 13, 14, 30, 31, 32, 33 y 41; se agrega CA-FE-43; reglas UX6 y UX7 en la matriz §13.
+- Flujo: la suma asegurada va primero y después Cotizar; antes de Cotizar la tabla muestra solo coberturas, sin precios y con los radios deshabilitados; Cotizar pide `comparar` y habilita elegir plan; elegir plan calcula el desglose.
+- Código: `nueva.ts`, `nueva.html`, `nueva.css`, `cotizaciones.ts`, `cotizaciones.html`, `styles.css` (tema del panel de Aquila) y el helper de tests `app/testing/dropdown.ts`. Todos los `select` pasan a `nx-dropdown` (`@allianz/ng-aquila` 20.7). El bloque 3 queda: suma, Cotizar, y debajo la tabla de planes; el título pasa a "3. Suma asegurada y plan". Tests ajustados en `nueva.spec.ts` y `cotizaciones.spec.ts` (se fusionaron `noPricesUntilComplete_P6` y `repricesWhenSumChanges_P6` en CA-FE-31 y 32; se eliminó `changeClearsResult`, reemplazado por CA-FE-14 y 33). `ng test` 58 de 58; `./mvnw test` 232 de 232; `ng build` sin errores (aviso: `nueva.css` 5,71 kB sobre el presupuesto de 4 kB).
+- Video v6: `motor-video-voz/salida/cotizador-en-vivo-v2.mp4` (21,2 MB, 389 s) y `.srt`, con el flujo nuevo y las listas de Aquila. Se guardó con otro nombre porque `cotizador-en-vivo.mp4` (versión anterior) estaba abierto en el reproductor y ffmpeg no pudo sobrescribirlo; `proyecto.cotizador.json` ahora apunta a `-v2`.
+- Motor de video: la acción `elegir` soporta `nx-dropdown` (abre el panel, mueve el cursor a la opción y hace clic); guion ajustado al flujo nuevo.
+
+## 2026-12-08 — Cambios de comportamiento del frontend y del PDF (DEC-086)
+- SPEC: `spec/frontend.md` (reglas UX1 a UX5 y total a la derecha) y `spec/criterios-de-aceptacion.md` (CA-FE-37 a 42 y matriz §13).
+- Backend: `GeneradorPdf.java` (Prima e Impuestos a la izquierda y Total mensual a la derecha en el resumen); `SecurityConfig.java` expone `Content-Disposition` por CORS, con el test `exposesContentDispositionToBrowser_PD1` en `PdfApiTest` (no corresponde a ningún CA-PDF existente). La validación de la fecha de emisión (E4, CA-EMI-05 a 08) ya existía y no cambió. `./mvnw test`: 232 de 232.
+- Frontend: directiva nueva `shared/pesos-input.ts` (suma con `$` y separador de miles, CA-FE-37); `descargarPdf(id, numero)` en `cotizacion.service.ts` y `poliza.service.ts` (nombre del servidor, con el número como respaldo, CA-FE-38); `fechaValida` en `detalle.ts` (CA-FE-39); orden de carga en `nueva.ts` y `nueva.html` (CA-FE-40 y 41); enlace `a.volver` en `detalle.ts`, `poliza.ts` y `nueva.html` (CA-FE-42); total a la derecha en `styles.css`. Tests nuevos y ajustados en `nueva.spec.ts`, `detalle.spec.ts` y `poliza.spec.ts`; ajustados `showsClientReadOnly_C6`, `loadsSuggestedSumAndRange_S3` y `quoteButtonNeedsAllFields`. `ng test` 57 de 57; `ng build` sin errores (aviso de presupuesto de `nueva.css`).
+- Punto abierto: con el orden de carga (CA-FE-40), si se vacía la versión, uso y patente quedan deshabilitados pero conservan su valor (CA-FE-07 y 08 dicen que se conservan). Cotizar queda bloqueado igual. Si se prefiere que se vacíen, hay que cambiar CA-FE-07 y 08.
+- Video v5 generado sin errores ni avisos de pasos fallidos: `motor-video-voz/salida/cotizador-en-vivo.mp4` (19,6 MB, 357 s) y `.srt`. Las placas de PDF se regeneraron con el backend nuevo (total a la derecha, fecha de hoy).
+- Motor de video: acción nueva `fecha` (`build-video.mjs`, documentada en el README); el guion muestra la fecha de ayer rechazada y usa el enlace Volver.
+
+## 2026-12-08 — PDF estéticos y guion completo del video (DEC-085)
+- Backend: `documento/GeneradorPdf.java` rediseñado (cabecera y pie con "Página X de Y" en todas las páginas, estado como pill, bloques de datos, desglose con cabecera azul y filas alternadas, total mensual destacado). Sin cambios en `DocumentoService`, endpoints, headers ni datos. `./mvnw test` 231 de 231; `ng test` en verde. Muestras: `e2e-capturas/pdf-estetica/`.
+- Motor de video: nueva acción `limpiar` en `motor-video-voz/build-video.mjs` (documentada en su `README.md`).
+- Guion `motor-video-voz/proyecto.cotizador.json` ampliado a 11 capítulos en vivo: login inválido y válido, lista vacía, cliente inexistente, CUIT y DNI, dependencias del vehículo, tabla comparativa, suma fuera de rango, precio, guardado, PDF de la cotización, emisión con límites de fecha, póliza y su PDF, listado con paginador y enlace a la póliza; más placas de los PDF nuevos y de seguridad. Copia del guion anterior: `e2e-capturas/proyecto.cotizador.v3.bak.json`.
+- Video v4 generado sin errores: `motor-video-voz/salida/cotizador-en-vivo.mp4` (18,7 MB, 341 s) y `.srt`. La base se reinició antes de grabar.
+- Placas de PDF generadas con el backend nuevo (`motor-video-voz/capturas/pdf-*-recorte.png`).
+
+## 2026-12-08 — Rediseño visual del frontend (DEC-084)
+- Pills de estado (Calculada, Emitida, Activa, Vencida) y de plan; tarjeta de resultados con total mensual destacado y desglose en tabla; tabla comparativa de coberturas con cabecera tipo tarjeta, plan elegido resaltado y ✓/✗ en pills. Mismo bloque de total y desglose en los detalles de cotización y póliza.
+- Archivos: `frontend/src/styles.css`, `app/shared/presentacion.ts` (`variantePill`), `cotizaciones.html` y `.ts`, `detalle.ts`, `poliza.ts`, `nueva.html`, `nueva.css`. Sin cambios de selectores, textos de negocio ni SPEC. `ng test` 48 de 48; `ng build` sin errores.
+- Segunda pasada tras revisión con capturas (`e2e-capturas/estetica/` y `estetica2/`): tabla de planes con columna Cobertura de ancho fijo, filas parejas y hover por fila; resultados con columnas alineadas y botón Guardar en una barra inferior de la tarjeta; detalles de cotización y póliza con grilla de datos y mismo ancho en tarjetas; estado en pill sólida y plan en pill de contorno; paginador integrado a la tabla del listado; formulario del vehículo en 2 o 3 columnas. Archivos: `styles.css`, `nueva.html`, `nueva.css`, `cotizaciones.html`, `cotizaciones.css`, `detalle.ts`, `poliza.ts`. `ng test` 48 de 48; `ng build` sin errores (aviso: `nueva.css` pasa el presupuesto de 4 kB, 5,42 kB).
+- Voz del video: `proyecto.cotizador.json` con Elena a +8 % de velocidad y +4 Hz de tono, y saludo y cierre reescritos con exclamaciones.
+- Video regenerado con la interfaz nueva y la voz animada: `motor-video-voz/salida/cotizador-en-vivo.mp4` (9,4 MB, 177 s) y `.srt`. La base se reinició antes de grabar.
+- Video v3 (`proyecto.cotizador.json`): la cámara baja a la tabla comparativa de planes y la resalta antes de elegir plan; clic en Descargar PDF en el detalle de la cotización y de la póliza; dos placas nuevas con el aspecto de los PDF (`motor-video-voz/capturas/pdf-cotizacion-recorte.png` y `pdf-poliza-recorte.png`, renderizadas de los PDF de la corrida E2E con `pypdfium2`, instalado con pip en el usuario). Resultado: 225 s, 12,7 MB.
+- Pendiente: decidir el formato de la suma asegurada y el presupuesto de CSS.
+
+## 2026-12-08 — Cierre: video narrado con `motor-video-voz` (sin cambios de código ni SPEC; sin decisiones)
+- `node build-video.mjs proyecto.cotizador.json`: video en vivo con voz sintetizada (es-AR-ElenaNeural), música y subtítulos. Salida: `motor-video-voz/salida/cotizador-en-vivo.mp4` (9,6 MB, 190 s) y `.srt`. Intermedios en `motor-video-voz/.trabajo/`.
+- El paso `antes` reinició la base (`docker compose down -v`): se borraron las cotizaciones y pólizas de las pruebas E2E anteriores. Quedó en la base lo que creó la grabación (una cotización y una póliza).
+
+## 2026-12-08 — Cierre: PDF, límites de fecha y video (sin cambios de código ni SPEC; sin decisiones)
+- `qa-e2e` probó Descargar PDF en cotización y póliza (CA-FE-34, 35; CA-PDF-01 y 04), los límites de fecha de emisión (CA-FE-19) y el doble clic (CA-FE-20): pasan. No probados: CA-PDF-03, 06, 07, 08 y CA-FE-36.
+- Video del recorrido completo: `e2e-capturas/video/cotizador-recorrido-completo.webm` (WebM, 1440x900, ~60 s) y script `grabar-recorrido.js`. PDFs descargados en `e2e-capturas/pdf-descargas/`.
+- Quedaron en la base COT-2026-000002 a 000005 y POL-2026-000002 a 000005.
+- Dudas para el usuario (no resueltas, sin entrada en `pendientes.md` todavía): sin validación previa de fecha en el frontend, nombre del PDF descargado desde la UI (`cotizacion-1.pdf`, no el del `Content-Disposition`) y falta de enlace de vuelta al listado desde los detalles.
+
+## 2026-12-08 — Cierre: prueba exploratoria E2E (sin cambios de código ni SPEC; sin decisiones)
+- `qa-e2e` recorrió E2E-01 a E2E-06 con Playwright sobre base limpia: los 6 pasan (CA-FE-01, 02, 04, 13, 16, 17, 19, 20, 26, 27, 29, 30). Caso B1: prima $ 46.332,00, total $ 56.061,72; quedaron COT-2026-000001 y POL-2026-000001 en la base.
+- Archivos generados (no son de la SPEC): capturas en `e2e-capturas/` y registros de Playwright en `.playwright-mcp/`.
+- No probado por no estar en E2E-01…06: límites de fecha del diálogo de emisión (CA-FE-19), doble clic (CA-FE-20) y Descargar PDF (CA-FE-34 y 35).
+- La app quedó corriendo (backend 8080, frontend 4200).
+
+## 2026-12-08 — D-27 corregido: el PDF hereda el vencimiento del detalle (DEC-083, PEN-63)
+- `spec/backend.md` 3.1 (D-27): se quita `readOnly`. PEN-63 resuelto en `pendientes.md`.
+
 ## 2026-12-08 — Etapa 11: pdf-documents (HU-22, HU-23; DEC-082, PEN-63)
 - Backend: `GET /api/cotizaciones/{id}/pdf` y `GET /api/polizas/{id}/pdf` (OpenPDF 3.0.7). Nuevos `documento/GeneradorPdf`, `documento/service/DocumentoService`, `common/PdfRespuesta`; cambios en `CotizacionController`, `PolizaController`, `ArchitectureTest`, `pom.xml`. Tests: `PdfApiTest` (CA-PDF-01 a 08).
 - Frontend: botón Descargar PDF en el detalle de cotización y de póliza (`detalle.ts`, `poliza.ts`), `descargarPdf` en `cotizacion.service.ts` y `poliza.service.ts`, nuevo `shared/descarga.ts`, `auth.interceptor.ts` (errores Blob), specs (CA-FE-34 a 36).

@@ -1,13 +1,16 @@
 {
-  "salida": "salida/cotizador-en-vivo.mp4",
+  "salida": "salida/cotizador-en-vivo-v6.mp4",
   "voz": "es-AR-ElenaNeural",
-  "velocidadVoz": "-4%",
-  "tonoVoz": "+0Hz",
+  "velocidadVoz": "+8%",
+  "tonoVoz": "+4Hz",
   "musica": "music.wav",
   "volumenMusica": 0.3,
   "pausaSegundos": 1.2,
   "pausaFraseSegundos": 0.45,
-  "marca": { "nombre": "Seguros Argentinos", "bajada": "COTIZADOR DE VEHÍCULOS" },
+  "marca": {
+    "nombre": "Seguros Argentinos",
+    "bajada": "COTIZADOR DE VEHÍCULOS"
+  },
   "colores": {
     "fondoPlaca": "#eef2f7",
     "fondoA": "#0a2540",
@@ -17,7 +20,14 @@
     "acentoClaro": "#a8d1ff",
     "acentoTexto": "#dbeafe"
   },
-  "antes": [{ "cmd": "python", "args": ["reiniciar-cotizador.py"] }],
+  "antes": [
+    {
+      "cmd": "python",
+      "args": [
+        "reiniciar-cotizador.py"
+      ]
+    }
+  ],
   "pronunciaciones": {
     "DNI": "de ene i",
     "COT-": "cotización "
@@ -26,9 +36,9 @@
     {
       "tipo": "portada",
       "kicker": "Uso en vivo",
-      "titulo": "Cotizá y emití una póliza en minutos",
-      "bajada": "Recorrido real del cotizador de seguros de vehículos, paso a paso.",
-      "narracion": "Hola. En este video te muestro, en vivo, cómo se usa el cotizador de seguros de vehículos. Vamos a ingresar, cotizar un auto, guardar la cotización y emitir la póliza. Todo en pocos minutos."
+      "titulo": "Todo el cotizador, de punta a punta",
+      "bajada": "Recorrido completo del cotizador de seguros de vehículos, paso a paso.",
+      "narracion": "¡Hola! En este video te muestro, en vivo, todo lo que puede hacer el cotizador de seguros de vehículos: ingresar, buscar clientes, cargar el vehículo, comparar planes, cotizar, guardar, emitir la póliza y descargar los PDF. ¡Empecemos!"
     },
     {
       "tipo": "sesion",
@@ -36,15 +46,37 @@
       "inicio": "/login",
       "velocidad": 1.1,
       "precalentar": [
-        { "ir": "/login" },
-        { "escribir": "#email", "texto": "ana.torres@aseguradora.test", "demora": 5 },
-        { "escribir": "#password", "texto": "Demo2026!", "demora": 5 },
-        { "clic": "button:has-text('Ingresar')" },
-        { "esperar": 1500 },
-        { "ir": "/cotizaciones/nueva" },
-        { "ir": "/cotizaciones/1" },
-        { "ir": "/polizas/1" },
-        { "ir": "/cotizaciones" }
+        {
+          "ir": "/login"
+        },
+        {
+          "escribir": "#email",
+          "texto": "ana.torres@aseguradora.test",
+          "demora": 5
+        },
+        {
+          "escribir": "#password",
+          "texto": "Demo2026!",
+          "demora": 5
+        },
+        {
+          "clic": "button:has-text('Ingresar')"
+        },
+        {
+          "esperar": 1500
+        },
+        {
+          "ir": "/cotizaciones/nueva"
+        },
+        {
+          "ir": "/cotizaciones/1"
+        },
+        {
+          "ir": "/polizas/1"
+        },
+        {
+          "ir": "/cotizaciones"
+        }
       ],
       "capitulos": [
         {
@@ -52,17 +84,53 @@
           "titulo": "Ingresá con tu usuario",
           "pasos": [
             {
-              "dice": "Para empezar, entramos con el correo y la contraseña del productor.",
+              "dice": "Para empezar, ingresamos con el correo del productor. Probemos primero con una contraseña equivocada.",
               "haz": [
-                { "escribir": "#email", "texto": "ana.torres@aseguradora.test", "demora": 70 },
-                { "escribir": "#password", "texto": "Demo2026!", "demora": 90 }
+                {
+                  "escribir": "#email",
+                  "texto": "ana.torres@aseguradora.test",
+                  "demora": 60
+                },
+                {
+                  "escribir": "#password",
+                  "texto": "Clave2026!",
+                  "demora": 80
+                },
+                {
+                  "clic": "button:has-text('Ingresar')"
+                },
+                {
+                  "esperarTexto": "incorrectos"
+                }
               ]
             },
             {
-              "dice": "Tocamos Ingresar, y llegamos a Mis cotizaciones.",
+              "dice": "El sistema nos avisa que el usuario o la contraseña son incorrectos, sin dar más pistas.",
               "haz": [
-                { "clic": "button:has-text('Ingresar')" },
-                { "esperarTexto": "Mis cotizaciones" }
+                {
+                  "resaltar": "[role='alert']",
+                  "ms": 2200
+                }
+              ],
+              "orden": "acciones-primero"
+            },
+            {
+              "dice": "Ahora sí, con la contraseña correcta. Entramos directo a Mis cotizaciones.",
+              "haz": [
+                {
+                  "limpiar": "#password"
+                },
+                {
+                  "escribir": "#password",
+                  "texto": "Demo2026!",
+                  "demora": 80
+                },
+                {
+                  "clic": "button:has-text('Ingresar')"
+                },
+                {
+                  "esperarTexto": "Mis cotizaciones"
+                }
               ]
             }
           ]
@@ -73,13 +141,22 @@
           "pasos": [
             {
               "dice": "Acá aparecen todas las cotizaciones del productor, de la más reciente a la más antigua. Como todavía no hay ninguna, la pantalla nos lo avisa.",
-              "haz": [{ "resaltar": "p.vacio", "ms": 2200 }]
+              "haz": [
+                {
+                  "resaltar": "p.vacio",
+                  "ms": 2200
+                }
+              ]
             },
             {
               "dice": "Para empezar una nueva, tocamos Nueva cotización.",
               "haz": [
-                { "clic": "a[href='/cotizaciones/nueva']" },
-                { "esperarVisible": "#numero" }
+                {
+                  "clic": "a[href='/cotizaciones/nueva']"
+                },
+                {
+                  "esperarVisible": "#numero"
+                }
               ]
             }
           ]
@@ -89,19 +166,82 @@
           "titulo": "El cliente",
           "pasos": [
             {
-              "dice": "Primero, el cliente. Elegimos el tipo de documento y escribimos el número.",
-              "lee": "Primero, el cliente. Elegimos el tipo de documento y escribimos el número.",
+              "dice": "Primero, el cliente. Si buscamos un documento que no existe, el sistema lo dice, y los bloques siguientes quedan deshabilitados.",
               "haz": [
-                { "mover": "#tipoDocumento" },
-                { "escribir": "#numero", "texto": "30123456", "demora": 110 }
+                {
+                  "escribir": "#numero",
+                  "texto": "99999999",
+                  "demora": 100
+                },
+                {
+                  "clic": "button:has-text('Buscar')"
+                },
+                {
+                  "esperarTexto": "Cliente no encontrado"
+                },
+                {
+                  "resaltar": "[role='alert']",
+                  "ms": 2200
+                }
               ]
             },
             {
-              "dice": "Al buscar, el sistema trae sus datos: nombre, fecha de nacimiento, edad y provincia. Todo en solo lectura.",
+              "dice": "También se pueden buscar empresas por CUIT. Acá vemos la razón social, y no se pide fecha de nacimiento ni edad.",
               "haz": [
-                { "clic": "button:has-text('Buscar')" },
-                { "esperarVisible": "#datos-cliente" },
-                { "resaltar": "#datos-cliente", "ms": 2600 }
+                {
+                  "elegir": "#tipoDocumento",
+                  "etiqueta": "CUIT"
+                },
+                {
+                  "limpiar": "#numero"
+                },
+                {
+                  "escribir": "#numero",
+                  "texto": "30712345671",
+                  "demora": 80
+                },
+                {
+                  "clic": "button:has-text('Buscar')"
+                },
+                {
+                  "esperarVisible": "#datos-cliente"
+                },
+                {
+                  "resaltar": "#datos-cliente",
+                  "ms": 2600
+                }
+              ]
+            },
+            {
+              "dice": "Ahora sí, volvemos a DNI y buscamos a nuestra clienta.",
+              "haz": [
+                {
+                  "elegir": "#tipoDocumento",
+                  "etiqueta": "DNI"
+                },
+                {
+                  "limpiar": "#numero"
+                },
+                {
+                  "escribir": "#numero",
+                  "texto": "30123456",
+                  "demora": 110
+                },
+                {
+                  "clic": "button:has-text('Buscar')"
+                },
+                {
+                  "esperarVisible": "#datos-cliente"
+                }
+              ]
+            },
+            {
+              "dice": "El sistema trae sus datos: nombre, fecha de nacimiento, edad y provincia. Todo en solo lectura.",
+              "haz": [
+                {
+                  "resaltar": "#datos-cliente",
+                  "ms": 2800
+                }
               ]
             }
           ]
@@ -111,38 +251,181 @@
           "titulo": "El vehículo",
           "pasos": [
             {
-              "dice": "Ahora el vehículo. Elegimos el tipo, el año, la marca y el modelo. Cada opción filtra la siguiente.",
+              "dice": "Ahora el vehículo. Los campos se habilitan en orden: no se puede elegir el siguiente sin completar el anterior. Elegimos el tipo, el año, la marca, el modelo y la versión, y cada opción filtra la siguiente.",
               "haz": [
-                { "elegir": "#tipo", "etiqueta": "Auto" },
-                { "elegir": "#anio", "etiqueta": "2018" },
-                { "elegir": "#marca", "etiqueta": "Volkswagen" },
-                { "elegir": "#modelo", "etiqueta": "Gol" }
+                {
+                  "elegir": "#tipo",
+                  "etiqueta": "Auto"
+                },
+                {
+                  "elegir": "#anio",
+                  "etiqueta": "2018"
+                },
+                {
+                  "elegir": "#marca",
+                  "etiqueta": "Volkswagen"
+                },
+                {
+                  "elegir": "#modelo",
+                  "etiqueta": "Gol"
+                },
+                {
+                  "elegir": "#version",
+                  "etiqueta": "Base"
+                }
               ]
             },
             {
-              "dice": "Después, la versión, el uso del auto y la patente.",
+              "dice": "Y si cambiamos el año, se vacían marca, modelo y versión, porque dependen de él. Así no queda ninguna combinación inválida.",
               "haz": [
-                { "elegir": "#version", "etiqueta": "Base" },
-                { "elegir": "#uso", "etiqueta": "Particular" },
-                { "escribir": "#patente", "texto": "abc123", "demora": 120 }
+                {
+                  "elegir": "#anio",
+                  "etiqueta": "2017"
+                },
+                {
+                  "resaltar": "#bloque-vehiculo",
+                  "ms": 2400
+                }
+              ]
+            },
+            {
+              "dice": "Volvemos al dos mil dieciocho y completamos otra vez.",
+              "haz": [
+                {
+                  "elegir": "#anio",
+                  "etiqueta": "2018"
+                },
+                {
+                  "elegir": "#marca",
+                  "etiqueta": "Volkswagen"
+                },
+                {
+                  "elegir": "#modelo",
+                  "etiqueta": "Gol"
+                },
+                {
+                  "elegir": "#version",
+                  "etiqueta": "Base"
+                }
+              ]
+            },
+            {
+              "dice": "Después, el uso del auto y la patente.",
+              "haz": [
+                {
+                  "elegir": "#uso",
+                  "etiqueta": "Particular"
+                },
+                {
+                  "escribir": "#patente",
+                  "texto": "abc123",
+                  "demora": 120
+                }
               ]
             }
           ]
         },
         {
           "kicker": "Paso 3 · Bloque 3",
-          "titulo": "Plan y suma asegurada",
+          "titulo": "Suma asegurada y precios",
           "pasos": [
             {
-              "dice": "En el tercer bloque elegimos el plan. Por ejemplo, Terceros completo.",
-              "haz": [{ "clic": "label.plan:has-text('Terceros completo')" }]
+              "dice": "En el tercer bloque pedimos primero la suma asegurada. El sistema calcula la sugerida y la muestra con signo pesos y separador de miles. Debajo vemos el rango permitido, de ocho millones seiscientos cuarenta mil a doce millones novecientos sesenta mil pesos.",
+              "haz": [
+                {
+                  "scroll": "#suma"
+                },
+                {
+                  "esperarVisible": "#rango"
+                },
+                {
+                  "resaltar": "#rango",
+                  "ms": 2200
+                },
+                {
+                  "resaltar": "#suma",
+                  "ms": 1500
+                }
+              ]
             },
             {
-              "dice": "El sistema calcula la suma asegurada sugerida y nos muestra el rango permitido, de ocho millones seiscientos cuarenta mil a doce millones novecientos sesenta mil pesos.",
+              "dice": "Si ponemos una suma fuera de ese rango, la pantalla lo avisa y Cotizar queda deshabilitado.",
               "haz": [
-                { "esperarVisible": "#rango" },
-                { "resaltar": "#rango", "ms": 2200 },
-                { "resaltar": "#suma", "ms": 1500 }
+                {
+                  "limpiar": "#suma"
+                },
+                {
+                  "escribir": "#suma",
+                  "texto": "8639999",
+                  "demora": 90
+                },
+                {
+                  "esperarTexto": "debe estar entre"
+                },
+                {
+                  "resaltar": "#cotizar",
+                  "ms": 2200
+                }
+              ]
+            },
+            {
+              "dice": "Volvemos a una suma válida.",
+              "haz": [
+                {
+                  "limpiar": "#suma"
+                },
+                {
+                  "escribir": "#suma",
+                  "texto": "10800000",
+                  "demora": 90
+                },
+                {
+                  "esperar": 1200
+                }
+              ]
+            },
+            {
+              "dice": "Todavía no hay precios: la tabla de coberturas se ve, pero los planes no se pueden elegir. Primero tocamos Cotizar.",
+              "haz": [
+                {
+                  "scroll": "table.comparativa"
+                },
+                {
+                  "resaltar": "table.comparativa",
+                  "ms": 2600
+                },
+                {
+                  "clic": "#cotizar"
+                },
+                {
+                  "esperarVisible": "tr.precios"
+                }
+              ]
+            },
+            {
+              "dice": "Y ahora sí: la tabla comparativa muestra el precio mensual de cada plan, con las coberturas que incluye, y se habilita la elección.",
+              "haz": [
+                {
+                  "scroll": "table.comparativa"
+                },
+                {
+                  "resaltar": "table.comparativa",
+                  "ms": 4500
+                }
+              ]
+            },
+            {
+              "dice": "Fijate que Terceros completo suma robo, incendio, granizo y cristales. Es el que vamos a elegir.",
+              "haz": [
+                {
+                  "mover": "label.plan:has-text('Terceros completo')"
+                },
+                {
+                  "clic": "label.plan:has-text('Terceros completo')"
+                },
+                {
+                  "esperarVisible": "#resultado"
+                }
               ]
             }
           ]
@@ -152,23 +435,26 @@
           "titulo": "El precio",
           "pasos": [
             {
-              "dice": "Con todo completo, tocamos Cotizar.",
+              "dice": "Al elegir el plan aparece el resultado: el desglose con cada factor que influyó en el precio.",
               "haz": [
-                { "clic": "#cotizar" },
-                { "esperarVisible": "#resultado" }
-              ]
-            },
-            {
-              "dice": "Y acá está el resultado: el desglose con cada factor que influyó en el precio.",
-              "haz": [
-                { "scroll": "#resultado" },
-                { "resaltar": "#resultado table", "ms": 3000 }
+                {
+                  "scroll": "#resultado"
+                },
+                {
+                  "resaltar": "#resultado table",
+                  "ms": 3000
+                }
               ]
             },
             {
               "dice": "La prima mensual es de $ 46.332,00. Con impuestos, el total mensual es de $ 56.061,72.",
-              "lee": "La prima mensual es de cuarenta y seis mil trescientos treinta y dos pesos. Con impuestos, el total mensual es de cincuenta y seis mil sesenta y un pesos con setenta y dos centavos.",
-              "haz": [{ "resaltar": "#resultado", "ms": 3600 }]
+              "haz": [
+                {
+                  "resaltar": "#resultado",
+                  "ms": 3600
+                }
+              ],
+              "lee": "La prima mensual es de cuarenta y seis mil trescientos treinta y dos pesos. Con impuestos, el total mensual es de cincuenta y seis mil sesenta y un pesos con setenta y dos centavos."
             }
           ]
         },
@@ -179,60 +465,190 @@
             {
               "dice": "Si el cliente está de acuerdo, guardamos la cotización.",
               "haz": [
-                { "clic": "#guardar" },
-                { "esperarTexto": "guardada" }
+                {
+                  "clic": "#guardar"
+                },
+                {
+                  "esperarTexto": "guardada"
+                }
               ]
             },
             {
               "dice": "El sistema le asigna un número y nos avisa que quedó guardada. La cotización vale quince días.",
-              "haz": [{ "resaltar": "[role='status']", "ms": 2400 }],
+              "haz": [
+                {
+                  "resaltar": "[role='status']",
+                  "ms": 2400
+                }
+              ],
               "orden": "acciones-primero"
             }
           ]
         },
         {
           "kicker": "Paso 6",
-          "titulo": "Emitir la póliza",
+          "titulo": "Detalle y PDF de la cotización",
           "pasos": [
             {
-              "dice": "Desde el detalle de la cotización, tocamos Emitir póliza.",
+              "dice": "En el detalle vemos todo en solo lectura: número, estado, vencimiento, cliente, vehículo, plan y el desglose completo.",
               "haz": [
-                { "clic": "#emitir" },
-                { "esperarVisible": "#fecha-inicio" }
-              ]
+                {
+                  "resaltar": "#emitir",
+                  "ms": 1500
+                }
+              ],
+              "orden": "acciones-primero"
             },
             {
-              "dice": "Elegimos la fecha de inicio. Por defecto es hoy, y puede ser hasta dentro de treinta días.",
-              "haz": [{ "resaltar": "#fecha-inicio", "ms": 2500 }]
-            },
-            {
-              "dice": "Confirmamos, y la póliza queda emitida.",
+              "dice": "Desde acá también podemos descargar la cotización en PDF, para enviársela al cliente.",
               "haz": [
-                { "clic": "#confirmar-emision" },
-                { "esperarTexto": "emitida correctamente" }
+                {
+                  "resaltar": "#descargar-pdf",
+                  "ms": 1500
+                },
+                {
+                  "clic": "#descargar-pdf"
+                },
+                {
+                  "esperar": 2200
+                }
               ]
             }
           ]
         },
         {
           "kicker": "Paso 7",
+          "titulo": "Emitir la póliza",
+          "pasos": [
+            {
+              "dice": "Ahora tocamos Emitir póliza.",
+              "haz": [
+                {
+                  "clic": "#emitir"
+                },
+                {
+                  "esperarVisible": "#fecha-inicio"
+                }
+              ]
+            },
+            {
+              "dice": "Elegimos la fecha de inicio. Por defecto es hoy. Si ponemos una fecha de ayer, el sistema nos avisa y no deja confirmar.",
+              "haz": [
+                {
+                  "fecha": "#fecha-inicio",
+                  "dias": -1
+                },
+                {
+                  "esperarTexto": "debe estar entre"
+                },
+                {
+                  "resaltar": "#confirmar-emision",
+                  "ms": 2600
+                }
+              ]
+            },
+            {
+              "dice": "La fecha puede ser desde hoy y hasta dentro de treinta días. Volvemos a hoy.",
+              "haz": [
+                {
+                  "fecha": "#fecha-inicio",
+                  "dias": 0
+                },
+                {
+                  "esperar": 1500
+                }
+              ]
+            },
+            {
+              "dice": "Confirmamos, y la póliza queda emitida.",
+              "haz": [
+                {
+                  "clic": "#confirmar-emision"
+                },
+                {
+                  "esperarTexto": "emitida correctamente"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kicker": "Paso 8",
           "titulo": "La póliza",
           "pasos": [
             {
               "dice": "Acá está la póliza, con su número, el estado Activa, y la vigencia de un año.",
-              "haz": [{ "esperar": 2500 }],
+              "haz": [
+                {
+                  "esperar": 2500
+                }
+              ],
               "orden": "acciones-primero"
             },
             {
               "dice": "También vemos la cotización de origen, el cliente, el vehículo, el plan y los importes.",
-              "haz": [{ "scroll": 400 }, { "esperar": 1500 }]
+              "haz": [
+                {
+                  "scroll": 400
+                },
+                {
+                  "esperar": 1500
+                }
+              ]
             },
             {
-              "dice": "Si volvemos a Mis cotizaciones, la cotización ya figura como emitida.",
+              "dice": "Y la póliza también se descarga en PDF.",
               "haz": [
-                { "ir": "/cotizaciones" },
-                { "esperarTexto": "Emitida" },
-                { "resaltar": "tbody tr", "ms": 2500 }
+                {
+                  "resaltar": "#descargar-pdf",
+                  "ms": 1500
+                },
+                {
+                  "clic": "#descargar-pdf"
+                },
+                {
+                  "esperar": 2200
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kicker": "Paso 9",
+          "titulo": "De vuelta en Mis cotizaciones",
+          "pasos": [
+            {
+              "dice": "Desde cualquier detalle, el enlace Volver a Mis cotizaciones nos lleva al listado. La cotización ya figura como emitida, y abajo está el paginador, con el tamaño de página que se puede elegir hasta cien.",
+              "haz": [
+                {
+                  "clic": "a.volver"
+                },
+                {
+                  "esperarTexto": "Emitida"
+                },
+                {
+                  "resaltar": "tbody tr",
+                  "ms": 2200
+                },
+                {
+                  "resaltar": "#paginador",
+                  "ms": 2200
+                }
+              ]
+            },
+            {
+              "dice": "Entramos otra vez a la cotización: ahora Emitir póliza aparece deshabilitado, y en su lugar vemos el enlace a la póliza.",
+              "haz": [
+                {
+                  "clic": "tbody tr a"
+                },
+                {
+                  "esperarVisible": "#emitir"
+                },
+                {
+                  "resaltar": ".poliza-enlace",
+                  "ms": 2600
+                }
               ]
             }
           ]
@@ -240,11 +656,38 @@
       ]
     },
     {
+      "tipo": "placa",
+      "kicker": "Documentos",
+      "titulo": "El PDF de la cotización",
+      "bajada": "Con cabecera, estado, datos del cliente y del vehículo, desglose del precio y pie de página.",
+      "captura": "capturas/pdf-cotizacion-recorte.png",
+      "dispositivo": "desktop",
+      "app": "COT-2026-000001.pdf",
+      "narracion": "Así se ve el PDF de la cotización: con su cabecera, el número, el estado, el vencimiento, los datos del cliente y del vehículo, el plan elegido, el desglose del cálculo y el total mensual bien destacado. Y al pie, la fecha de emisión y el número de página."
+    },
+    {
+      "tipo": "placa",
+      "kicker": "Documentos",
+      "titulo": "El PDF de la póliza",
+      "bajada": "Vigencia de un año, cotización de origen y los mismos importes, listos para entregar.",
+      "captura": "capturas/pdf-poliza-recorte.png",
+      "dispositivo": "desktop",
+      "app": "POL-2026-000001.pdf",
+      "narracion": "Y este es el PDF de la póliza: con el estado Activa, el inicio y el fin de la vigencia, la cotización de origen, el detalle de lo que paga el cliente, y el mismo pie de página con la fecha en que se generó."
+    },
+    {
+      "tipo": "portada",
+      "kicker": "Siempre protegido",
+      "titulo": "Cada productor ve solo lo suyo",
+      "bajada": "Sesión con vencimiento, accesos protegidos y datos aislados por usuario.",
+      "narracion": "Y todo esto, con seguridad. Cada productor ve únicamente sus propias cotizaciones y pólizas, el acceso se protege con una sesión que vence sola, y si algo no se encuentra, el sistema no revela nada que no deba."
+    },
+    {
       "tipo": "portada",
       "kicker": "Listo",
       "titulo": "De la consulta a la póliza, en un solo lugar",
-      "bajada": "Cliente, vehículo, plan, precio y emisión: todo en el mismo flujo.",
-      "narracion": "Y eso es todo. Del primer dato del cliente a la póliza emitida, en un solo flujo y en pocos minutos. Gracias por mirar."
+      "bajada": "Cliente, vehículo, plan, precio, emisión y documentos: todo en el mismo flujo.",
+      "narracion": "¡Y eso es todo! Ingreso, clientes, vehículos, comparación de planes, precio, cotización, póliza y PDF, en un solo flujo y en pocos minutos. ¡Gracias por mirar!"
     }
   ]
 }

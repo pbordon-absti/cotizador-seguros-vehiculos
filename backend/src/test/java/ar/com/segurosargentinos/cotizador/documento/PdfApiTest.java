@@ -136,6 +136,23 @@ class PdfApiTest extends CotizacionTestSupportBase {
             .andExpect(jsonPath("$.codigo").value("NO_AUTENTICADO"));
     }
 
+    /** El navegador (otro origen) debe poder leer el nombre del archivo. */
+    @Test
+    void exposesContentDispositionToBrowser_PD1() throws Exception {
+        long id = guardarYObtenerId(b1());
+        long polizaId = emitir(id);
+        mvc.perform(get("/api/cotizaciones/" + id + "/pdf").header("Authorization", "Bearer " + token)
+                .header("Origin", "http://localhost:4200"))
+            .andExpect(status().isOk())
+            .andExpect(header().string("Access-Control-Expose-Headers",
+                org.hamcrest.Matchers.containsString("Content-Disposition")));
+        mvc.perform(get("/api/polizas/" + polizaId + "/pdf").header("Authorization", "Bearer " + token)
+                .header("Origin", "http://localhost:4200"))
+            .andExpect(status().isOk())
+            .andExpect(header().string("Access-Control-Expose-Headers",
+                org.hamcrest.Matchers.containsString("Content-Disposition")));
+    }
+
     /** CA-PDF-08 */
     @Test
     void pdfChangesNothing_PD4() throws Exception {
