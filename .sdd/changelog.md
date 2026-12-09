@@ -8,6 +8,9 @@ Control: toda entrada responde a una instrucción del usuario, que tiene control
 
 ---
 
+## 2026-12-09 — README del proyecto con el video del cotizador (DEC-088)
+- Nuevo `README.md` en la raíz: descripción, video insertado (`motor-video-voz/salida/cotizador.mp4`, 386 s, con enlace de respaldo), stack, cómo levantar y probar, estructura, mapa de `.sdd/` y metodología. Sin cambios de código ni de SPEC.
+
 ## 2026-12-08 — Enlace "Volver a Mis cotizaciones" como botón tipo pill (DEC-086)
 - Solo presentación: el enlace `a.volver` pasa de texto subrayado con "←" a un botón tipo pill con ícono de flecha en SVG, borde fino, sombra suave y estado hover/foco (`frontend/src/styles.css`, `detalle.ts`, `poliza.ts`, `nueva.html`). Los tests de CA-FE-42 verifican ahora el texto "Volver a Mis cotizaciones" (sin la flecha). `ng test` 58 de 58; `ng build` sin errores.
 - Corrección: la regla global de enlaces (`a:not([nxButton]):not(.nx-button)`) le ganaba a `a.volver` y el texto seguía azul y subrayado en reposo; se igualó la prioridad de los selectores en `styles.css`. El video `-v5` salió con ese defecto y no sirve; el `-v6` lo corrige: `motor-video-voz/salida/cotizador-en-vivo-v6.mp4` (20,8 MB, 387 s) y `.srt`, con cuadros verificados (botón pill con texto oscuro, sin subrayado).
