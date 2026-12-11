@@ -1,0 +1,10 @@
+Evidencia de cierre de sesion real (KAN-4) - 11/12/2026 08:30
+Backend: http://localhost:8080 (token y clave no se imprimen)
+1. POST /auth/login (sesion A)                         -> 200
+2. POST /auth/login (sesion B, otro token)             -> 200
+3. GET /cotizaciones con token A (antes del logout)    -> 200
+4. POST /auth/logout con token A                       -> 204
+5. GET /cotizaciones con token A (despues del logout)  -> 401 {"codigo":"NO_AUTENTICADO","mensaje":"La sesión venció. Ingresá de nuevo","campo":null}
+6. POST /auth/logout con token A otra vez              -> 401
+7. GET /cotizaciones con token B (sesion no cerrada)   -> 200
+8. POST /auth/logout sin token                         -> 401

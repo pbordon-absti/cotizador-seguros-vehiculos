@@ -1,0 +1,80 @@
+{
+  "exportado": "2026-12-11T11:02:36+00:00",
+  "total": 3,
+  "issues": [
+    {
+      "clave": "KAN-1",
+      "id": "10000",
+      "url": "https://abs-ti-team-jogyztdx.atlassian.net/browse/KAN-1",
+      "tipo": "Tarea",
+      "resumen": "Tarea 1",
+      "descripcion": "",
+      "estado": "Por hacer",
+      "categoria_estado": "Por hacer",
+      "prioridad": null,
+      "etiquetas": [],
+      "responsable": null,
+      "informante": "Patricio  Bordón",
+      "creado": "2026-12-10T15:46:55.747-0300",
+      "actualizado": "2026-12-11T08:01:47.058-0300",
+      "vencimiento": "2026-12-15",
+      "padre": null,
+      "subtareas": [],
+      "vinculos": [],
+      "comentarios": [],
+      "adjuntos": [
+        {
+          "id": "10000",
+          "archivo": "Captura de pantalla 2026-02-10 110500.png",
+          "tipo_mime": "image/png",
+          "bytes": 911223,
+          "ruta": "adjuntos/KAN-1/Captura de pantalla 2026-02-10 110500.png"
+        }
+      ]
+    },
+    {
+      "clave": "KAN-2",
+      "id": "10001",
+      "url": "https://abs-ti-team-jogyztdx.atlassian.net/browse/KAN-2",
+      "tipo": "Historia",
+      "resumen": "Tarea 2",
+      "descripcion": "",
+      "estado": "En curso",
+      "categoria_estado": "En curso",
+      "prioridad": null,
+      "etiquetas": [],
+      "responsable": null,
+      "informante": "Patricio  Bordón",
+      "creado": "2026-12-10T15:46:56.535-0300",
+      "actualizado": "2026-12-10T15:46:56.839-0300",
+      "vencimiento": "2026-12-20",
+      "padre": null,
+      "subtareas": [],
+      "vinculos": [],
+      "comentarios": [],
+      "adjuntos": []
+    },
+    {
+      "clave": "KAN-3",
+      "id": "10002",
+      "url": "https://abs-ti-team-jogyztdx.atlassian.net/browse/KAN-3",
+      "tipo": "Subtask",
+      "resumen": "Subtarea 2.1",
+      "descripcion": "",
+      "estado": "Por hacer",
+      "categoria_estado": "Por hacer",
+      "prioridad": null,
+      "etiquetas": [],
+      "responsable": null,
+      "informante": "Patricio  Bordón",
+      "creado": "2026-12-10T15:46:57.079-0300",
+      "actualizado": "2026-12-10T15:46:57.395-0300",
+      "vencimiento": null,
+      "padre": null,
+      "subtareas": [],
+      "vinculos": [],
+      "comentarios": [],
+      "adjuntos": []
+    }
+  ]
+}

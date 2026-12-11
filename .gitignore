@@ -18,3 +18,6 @@ __pycache__/
 
 # Capturas de la prueba exploratoria
 e2e-capturas/
+
+# Archivos temporales del MCP de Playwright
+.playwright-mcp/
