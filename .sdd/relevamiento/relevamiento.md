@@ -82,6 +82,7 @@ Cierran puntos que el material no definía (antes eran las preguntas PEN-14, 15,
 | 45 | Listado sin cotizaciones | Cuando el productor no tiene cotizaciones, "Mis cotizaciones" muestra el mensaje "Todavía no tenés cotizaciones" y no muestra el paginador | PEN-60 |
 | 46 | PDF | Se puede descargar en PDF la cotización (en cualquier estado) y la póliza, con los mismos datos que su detalle en pantalla. El PDF lo genera el sistema; no se envía por email | PEN-61 |
 | 47 | Planes comparativos | Al cotizar, los tres planes se ven lado a lado, con las coberturas que incluye cada uno y su precio mensual calculado para el mismo cliente, vehículo y suma. Se sigue eligiendo **un solo** plan y comparar no guarda nada. Sin franquicias, adicionales, descuentos ni plan "recomendado" | PEN-61 |
+| 48 | Cerrar sesión | El productor debe poder **cerrar su sesión** con un botón "Cerrar sesión" visible en todas las pantallas internas. Al pulsarlo la sesión **termina de verdad**: el sistema deja de aceptar ese token (aunque no haya vencido), el productor vuelve al ingreso y puede entrar con otro usuario. Los demás tokens del productor no se ven afectados. Lo pidió el usuario tras la prueba exploratoria del 11/12/2026 (Jira KAN-4, prioridad máxima) | — |
 
 ---
 

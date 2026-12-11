@@ -1,6 +1,9 @@
 <header class="cabecera">
   <div class="cabecera__in">
     <h1 class="marca">Cotizador de seguros</h1>
+    @if (session.isLoggedIn()) {
+      <button type="button" class="cerrar-sesion" (click)="cerrarSesion()">Cerrar sesión</button>
+    }
   </div>
 </header>
 <div class="marco">

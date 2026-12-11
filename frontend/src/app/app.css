@@ -1,4 +1,7 @@
 .cabecera { background: var(--ui-02); border-bottom: 1px solid var(--borde); box-shadow: var(--elev-1); }
-.cabecera__in { max-width: 72rem; margin: 0 auto; padding: var(--space-4) var(--space-4); border-left: 4px solid var(--interactive-primary); padding-left: var(--space-4); }
+.cabecera__in { max-width: 72rem; margin: 0 auto; padding: var(--space-4) var(--space-4); border-left: 4px solid var(--interactive-primary); padding-left: var(--space-4); display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
 .marca { margin: 0; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; color: var(--text-01); }
 .marco { max-width: 72rem; margin: 0 auto; padding: var(--space-6) var(--space-4) var(--space-7); box-sizing: border-box; }
+.cerrar-sesion { font: inherit; font-size: 0.875rem; font-weight: 600; color: var(--interactive-primary); background: transparent; border: 1px solid var(--interactive-primary); border-radius: 4px; padding: var(--space-2) var(--space-4); cursor: pointer; }
+.cerrar-sesion:hover { background: var(--interactive-primary); color: #fff; }
+.cerrar-sesion:focus-visible { outline: 2px solid var(--interactive-primary); outline-offset: 2px; }

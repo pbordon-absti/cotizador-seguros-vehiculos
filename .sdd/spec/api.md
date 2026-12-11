@@ -12,6 +12,7 @@ Base `/api`. JSON UTF-8. Salvo `POST /auth/login`, todo exige `Authorization: Be
 | Método y ruta | Qué hace | Éxito | Errores |
 |---|---|---|---|
 | `POST /auth/login` | Ingreso | 200 `{token, expiraEn, productor:{nombre}}` | 401 `LOGIN_INVALIDO` |
+| `POST /auth/logout` | Cierra la sesión: revoca el token del pedido (UX8) | 204 sin cuerpo | 401 `NO_AUTENTICADO` |
 | `GET /clientes?tipoDocumento=&numero=` | Busca cliente (C1) | 200 cliente | 400 `DOCUMENTO_INVALIDO`, 404 `CLIENTE_NO_ENCONTRADO` |
 | `GET /catalogo/marcas?tipo=&anio=` | Marcas del tipo con ≥ 1 modelo disponible ese año (V4) | 200 lista | 400 `PARAMETRO_INVALIDO` |
 | `GET /catalogo/modelos?tipo=&anio=&marcaId=` | Modelos con `disponible_desde ≤ anio` | 200 lista | 400 |
@@ -40,6 +41,8 @@ No existe listado de pólizas (Relev. #41), ni ruta que modifique clientes, cat�
 // respuesta 200
 { "token": "eyJ...", "expiraEn": "2026-11-30T20:00:00-03:00", "productor": { "nombre": "Ana Torres" } }
 ```
+
+**`POST /auth/logout`** (UX8, DEC-091): sin cuerpo; lleva `Authorization: Bearer <token>`. Responde 204. Desde ese momento ese token responde 401 `NO_AUTENTICADO` en cualquier ruta protegida. Repetirlo con el mismo token ya revocado responde 401 (el token ya no vale). Los demás tokens del productor siguen valiendo.
 
 **`GET /clientes?tipoDocumento=DNI&numero=30123456`** (el `numero` acepta guiones para CUIT)
 ```json

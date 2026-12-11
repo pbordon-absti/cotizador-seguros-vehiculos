@@ -160,6 +160,7 @@ El bloqueo del paso 1 y `UNIQUE (poliza.cotizacion_id)` garantizan que un doble 
 ## 9. Seguridad
 
 - **[D-18] Token:** JWT firmado (HS256, clave por configuración) en `Authorization: Bearer`. Vence a las `SESION_HORAS` = 8 (Relev. #42). Al vencer o ser inválido ⇒ 401 `NO_AUTENTICADO` y la interfaz lleva a `/login`. Sin bloqueo por intentos fallidos.
+- **Cierre de sesión (UX8, DEC-091):** cada token lleva un identificador único (`jti`). `POST /auth/logout` guarda ese `jti` en la tabla `sesion_revocada`; el validador del token rechaza (401 `NO_AUTENTICADO`) todo `jti` revocado. Al revocar se borran las filas ya vencidas. Un token sin `jti` (emitido antes de este cambio) no se puede revocar: vale hasta que vence.
 - Contraseñas: BCrypt (`modelo-de-datos.md`, sección 3). Mismo mensaje ante usuario inexistente y clave incorrecta.
 - **Autorización por propiedad (Q5, E10):** toda lectura de cotizaciones y pólizas filtra por el productor del token. El id de otro productor responde 404, igual que uno inexistente. Es la única regla de acceso (rol único, Relev. #26).
 - Sin rutas de alta o edición de productores, clientes o catálogos (Relev. #2, #3).

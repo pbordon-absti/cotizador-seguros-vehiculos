@@ -79,6 +79,7 @@ Ingreso → Nueva cotización → [Cotizar] → [Guardar cotización] → Detall
 - Si los datos son incorrectos: *"Usuario o contraseña incorrectos"*.
 - Al ingresar, ve el listado **Mis cotizaciones** y el botón **Nueva cotización**.
 - La sesión dura **8 horas**. Al vencer, el sistema lleva al productor otra vez al ingreso (relevamiento #42). No hay bloqueo por intentos fallidos.
+- Con la sesión iniciada, todas las pantallas muestran el botón **Cerrar sesión**. Al pulsarlo, la sesión termina de verdad: el sistema ya no acepta ese token aunque no haya vencido, y lleva al productor al ingreso, donde puede entrar con otro usuario (relevamiento #48).
 
 ### 5.2. Nueva cotización
 

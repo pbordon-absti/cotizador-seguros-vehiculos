@@ -35,6 +35,7 @@ Cada historia apunta a las **reglas del manual** que cubre y a sus **criterios d
 | [HU-21](HU-21-nueva-cotizacion-selector-comparativo-de-planes.md) | Nueva cotización: selector comparativo de planes | Frontend | P1, P4, P5, P6, Manual 5.2 | implementada (etapa 10) |
 | [HU-22](HU-22-descargar-el-pdf-de-una-cotizacion-o-de-una-poliza.md) | Descargar el PDF de una cotización o de una póliza | Backend | PD1, PD2, PD3, PD4, Manual 5.3, 5.4, 6.7 | implementada (etapa 11) |
 | [HU-23](HU-23-boton-descargar-pdf-en-los-detalles.md) | Botón Descargar PDF en los detalles | Frontend | PD1, PD3, Manual 5.3, 5.4 | implementada (etapa 11) |
+| [HU-24](HU-24-boton-cerrar-sesion.md) | Cerrar sesión | Frontend y Backend | UX8, Manual 5.1 | implementada (etapa 12) |
 
 ## Cobertura: de la regla a la historia
 
@@ -90,4 +91,4 @@ Toda regla del manual (C, V, S, P, Q, E, PD) está cubierta por al menos una his
 | E9 | HU-09 |
 | E10 | HU-09, HU-10, HU-12 |
 
-Cobertura de criterios: los 184 criterios de aceptación de la SPEC pertenecen cada uno a una sola historia.
+Cobertura de criterios: todos los criterios de aceptación de la SPEC pertenecen cada uno a una sola historia.

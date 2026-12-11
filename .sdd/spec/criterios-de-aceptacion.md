@@ -35,6 +35,9 @@ Entrada: `../manual-funcional/manual-funcional.md` (reglas C1…E10) · `datos-i
 | CA-AUT-05 | Manual 5.1 | Token emitido a las 10:00; reloj 17:59:59 | `GET /cotizaciones` | 200 | `tokenStillValidBefore8Hours()` |
 | CA-AUT-06 | Manual 5.1 | Token emitido a las 10:00; reloj 18:00:01 | `GET /cotizaciones` | 401 `NO_AUTENTICADO` | `tokenExpiresAfter8Hours()` |
 | CA-AUT-07 | Manual 5.1 | Token con la firma alterada | `GET /cotizaciones` | 401 `NO_AUTENTICADO` | `rejectsTamperedToken()` |
+| CA-AUT-08 | UX8 | F-0 | Login de Ana, `POST /auth/logout` con ese token y después `GET /cotizaciones` con el mismo token | El logout responde 204; el `GET` responde 401 `NO_AUTENTICADO` con el mensaje de CA-AUT-04 | `revokesTokenOnLogout()` |
+| CA-AUT-09 | UX8 | Sin cabecera `Authorization` | `POST /auth/logout` | 401 `NO_AUTENTICADO` | `rejectsLogoutWithoutToken()` |
+| CA-AUT-10 | UX8 | F-0; Ana ingresa dos veces y tiene dos tokens | Cierra la sesión del primer token | El segundo token sigue respondiendo 200 en una ruta protegida | `logoutRevokesOnlyThatToken()` |
 
 ## 3. Cliente
 
@@ -298,6 +301,10 @@ Pruebas de componente con la API simulada. Los textos son los del manual.
 | CA-FE-41 | UX4, UX6 | Cliente encontrado y vehículo incompleto | Mira el bloque 3 | La tabla de coberturas se ve (sin precios), pero la suma y **Cotizar** están deshabilitados hasta completar el vehículo | `FE: planBlockNeedsCompleteVehicle_UX4` |
 | CA-FE-42 | UX5 | Detalle de cotización, detalle de póliza y Nueva cotización | Mira la parte superior | Hay un enlace "Volver a Mis cotizaciones" que lleva a `/cotizaciones` | `FE: linksBackToQuoteList_UX5` |
 | CA-FE-43 | UX7 | Pantalla Nueva cotización y Mis cotizaciones | Abre cualquier lista desplegable (tipo de documento, tipo, año, marca, modelo, versión, uso, tamaño de página) | Es un componente de lista de Aquila (no un `select` nativo) con sus opciones visibles en un panel; elegir una opción la selecciona | `FE: usesAquilaDropdowns_UX7` |
+| CA-FE-44 | UX8 | Cualquier pantalla interna, con sesión iniciada; y la pantalla de ingreso sin sesión | Mira la cabecera | Con sesión hay un botón "Cerrar sesión"; sin sesión no se muestra | `FE: showsLogoutButtonOnlyWithSession_UX8` |
+| CA-FE-45 | UX8 | Sesión iniciada | Pulsa "Cerrar sesión" | Se pide `POST /api/auth/logout` con el token; al responder se borra la sesión guardada en el navegador y se va a `/login` | `FE: logoutCallsApiClearsSessionAndGoesToLogin_UX8` |
+| CA-FE-46 | UX8 | Sesión recién cerrada | Intenta abrir `/cotizaciones` | Lo lleva a `/login`, donde puede ingresar con otro usuario | `FE: redirectsToLoginAfterLogout_UX8` |
+| CA-FE-47 | UX8 | Sesión iniciada y el servidor no responde o devuelve error al cerrar | Pulsa "Cerrar sesión" | Igual se borra la sesión del navegador y se va a `/login` | `FE: logoutClearsSessionEvenIfServerFails_UX8` |
 
 ## 12. Datos iniciales
 
@@ -354,6 +361,7 @@ Generada a partir de las columnas **Regla** de este archivo. Toda regla del manu
 | UX5 | CA-FE-42 |
 | UX6 | CA-FE-12, CA-FE-13, CA-FE-14, CA-FE-30, CA-FE-31, CA-FE-32, CA-FE-33, CA-FE-41 |
 | UX7 | CA-FE-43 |
+| UX8 | CA-AUT-08, CA-AUT-09, CA-AUT-10, CA-FE-44, CA-FE-45, CA-FE-46, CA-FE-47 |
 | Q1 | CA-COT-01, CA-COT-06, CA-COT-07 |
 | Q2 | CA-COT-08 |
 | Q3 | CA-COT-09, CA-COT-10, CA-COT-11 |

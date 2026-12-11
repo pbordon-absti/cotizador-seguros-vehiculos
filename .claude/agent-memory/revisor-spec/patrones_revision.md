@@ -13,3 +13,4 @@ metadata:
 - Logs CA-SEG-03: el test usa MockMvc, no un servidor real; loggers de Tomcat (org.apache.coyote) no quedan cubiertos. Los niveles se bajan por logger, no hay filtro general.
 - Frontend: los CA solo piden parte de lo que dice frontend.md (p. ej. etapa 10: tabla con total, pero frontend.md pide prima e impuestos debajo); comparar la descripcion del bloque con el HTML, no solo con los CA.
 - Constantes "1.00" para empresa sin edad hardcodeada en el servicio (Manual 7.6); revisar si hay parametro.
+- Revocacion de JWT por jti (UX8): vigilar logout 204 silencioso con token sin jti, falta de test de purga/jti-null, validador que consulta DB en cada request, y manual/relevamiento sin tecnologia.

@@ -33,6 +33,7 @@ Rutas **[D-19]** (todas salvo `/login` exigen sesión):
 - **Descarga de PDF (UX2, DEC-086):** el archivo se guarda con el nombre del encabezado `Content-Disposition` del servidor (el backend lo expone por CORS).
 - **Fecha de inicio de la póliza (UX3, DEC-086):** una fecha anterior a hoy, posterior a hoy + 30 o inválida (también escrita a mano) deshabilita Confirmar y muestra "La fecha de inicio debe estar entre hoy y los próximos 30 días"; no se envía el pedido. El servidor repite la validación (E4).
 - **Volver (UX5, DEC-086):** los detalles de cotización y de póliza y la pantalla Nueva cotización muestran un enlace "Volver a Mis cotizaciones".
+- **Cerrar sesión (UX8, DEC-090, HU-24):** la cabecera común muestra el botón "Cerrar sesión" solo con sesión iniciada. Al pulsarlo pide `POST /api/auth/logout` con el token (revoca el token en el servidor, DEC-091); al responder, o si falla o no hay respuesta, se borra la sesión del navegador (`sessionStorage`) y se navega a `/login`.
 - **Importes (DEC-086):** en los resúmenes de importes (resultado, detalles y PDF) el Total mensual (el premio) va a la derecha de Prima mensual e Impuestos.
 - Los mensajes de error se muestran **tal como llegan** de la API. Si no hay respuesta del servidor o la respuesta no trae mensaje, se muestra el texto del Manual 9: "No pudimos comunicarnos con el servidor. Verificá tu conexión e intentá nuevamente en unos instantes." (DEC-051).
 - **Nunca se calcula en el frontend** (Manual 7.1); solo se formatea. Moneda: ARS con punto de miles y coma decimal.

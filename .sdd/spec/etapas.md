@@ -17,9 +17,10 @@ El sistema se construye **etapa por etapa**, con `/implementar-etapa <n>` (una e
 | 9 | `policies` | HU-09, HU-10, HU-18, HU-19 | los que citan esas historias (CA-EMI, CA-POL, CA-FE) |
 | 10 | `plan-comparison` | HU-20, HU-21 | los que citan esas historias (CA-CAT-17 y 18, CA-PRE-14 a 18, CA-FE-29 a 33) |
 | 11 | `pdf-documents` | HU-22, HU-23 | los que citan esas historias (CA-PDF, CA-FE-34 a 36) |
+| 12 | `logout` | HU-24 | CA-AUT-08 a 10, CA-FE-44 a 47 (UX8) |
 | Cierre | — | — | Escenarios E2E-01…06 (abajo) |
 
-Cada historia cita sus criterios por código; esa lista es la fuente (no se copia acá). Las 23 historias quedan asignadas una sola vez.
+Cada historia cita sus criterios por código; esa lista es la fuente (no se copia acá). Las 24 historias quedan asignadas una sola vez.
 
 ## Etapa 1 — Proyecto base (sin historias)
 

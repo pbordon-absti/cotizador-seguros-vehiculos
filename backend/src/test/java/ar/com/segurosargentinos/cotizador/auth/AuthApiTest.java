@@ -141,4 +141,42 @@ class AuthApiTest {
         mvc.perform(get(PROTEGIDA).header("Authorization", "Bearer " + alterado))
                 .andExpect(status().isUnauthorized());
     }
+
+    /** CA-AUT-08: despues del logout, el mismo token ya no vale aunque no haya vencido. */
+    @Test
+    void revokesTokenOnLogout() throws Exception {
+        String token = tokenDeAna();
+        mvc.perform(get(PROTEGIDA).header("Authorization", "Bearer " + token)).andExpect(status().isOk());
+        mvc.perform(post("/api/auth/logout").header("Authorization", "Bearer " + token))
+                .andExpect(status().isNoContent());
+        mvc.perform(get("/api/cotizaciones").header("Authorization", "Bearer " + token))
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.codigo").value("NO_AUTENTICADO"))
+                .andExpect(jsonPath("$.mensaje").value("La sesión venció. Ingresá de nuevo"));
+        mvc.perform(get(PROTEGIDA).header("Authorization", "Bearer " + token))
+                .andExpect(status().isUnauthorized());
+        mvc.perform(post("/api/auth/logout").header("Authorization", "Bearer " + token))
+                .andExpect(status().isUnauthorized());
+    }
+
+    /** CA-AUT-09 */
+    @Test
+    void rejectsLogoutWithoutToken() throws Exception {
+        mvc.perform(post("/api/auth/logout"))
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.codigo").value("NO_AUTENTICADO"));
+    }
+
+    /** CA-AUT-10: solo se revoca el token del pedido. */
+    @Test
+    void logoutRevokesOnlyThatToken() throws Exception {
+        String primero = tokenDeAna();
+        String segundo = tokenDeAna();
+        mvc.perform(post("/api/auth/logout").header("Authorization", "Bearer " + primero))
+                .andExpect(status().isNoContent());
+        mvc.perform(get(PROTEGIDA).header("Authorization", "Bearer " + primero))
+                .andExpect(status().isUnauthorized());
+        mvc.perform(get(PROTEGIDA).header("Authorization", "Bearer " + segundo))
+                .andExpect(status().isOk());
+    }
 }

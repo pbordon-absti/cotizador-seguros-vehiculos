@@ -2,6 +2,7 @@ package ar.com.segurosargentinos.cotizador.auth.service;
 
 import ar.com.segurosargentinos.cotizador.auth.domain.Productor;
 import ar.com.segurosargentinos.cotizador.auth.repository.ProductorRepository;
+import ar.com.segurosargentinos.cotizador.auth.repository.SesionRevocadaRepository;
 import ar.com.segurosargentinos.cotizador.common.ApiException;
 import ar.com.segurosargentinos.cotizador.common.ParametroRepository;
 import java.nio.charset.StandardCharsets;
@@ -11,9 +12,11 @@ import java.time.OffsetDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.Optional;
+import java.util.UUID;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.jwt.JwsHeader;
 import org.springframework.security.oauth2.jwt.JwtClaimsSet;
 import org.springframework.security.oauth2.jwt.JwtEncoder;
@@ -29,6 +32,7 @@ public class AuthService {
     private static final int BCRYPT_MAX_BYTES = 72;
 
     private final ProductorRepository productores;
+    private final SesionRevocadaRepository revocadas;
     private final ParametroRepository parametros;
     private final PasswordEncoder encoder;
     private final JwtEncoder jwtEncoder;
@@ -36,9 +40,10 @@ public class AuthService {
     /** Hash de relleno: el usuario inexistente tarda lo mismo que la clave mala. */
     private final String hashDeRelleno;
 
-    public AuthService(ProductorRepository productores, ParametroRepository parametros, PasswordEncoder encoder,
+    public AuthService(ProductorRepository productores, SesionRevocadaRepository revocadas, ParametroRepository parametros, PasswordEncoder encoder,
                        JwtEncoder jwtEncoder, Clock clock) {
         this.productores = productores;
+        this.revocadas = revocadas;
         this.parametros = parametros;
         this.encoder = encoder;
         this.jwtEncoder = jwtEncoder;
@@ -70,11 +75,20 @@ public class AuthService {
         return emitir(productor.get());
     }
 
+    /** UX8: revoca el token del pedido. Los demas tokens del productor siguen valiendo. */
+    public void logout(Jwt token) {
+        revocadas.purgarVencidas(clock.instant());
+        if (token.getId() != null && token.getExpiresAt() != null) {
+            revocadas.revocar(token.getId(), token.getExpiresAt());
+        }
+    }
+
     private Sesion emitir(Productor productor) {
         int horas = parametros.getInt("SESION_HORAS");
         Instant emitido = clock.instant().truncatedTo(ChronoUnit.SECONDS);
         Instant vence = emitido.plus(horas, ChronoUnit.HOURS);
         JwtClaimsSet claims = JwtClaimsSet.builder()
+            .id(UUID.randomUUID().toString())
             .subject(String.valueOf(productor.id()))
             .issuedAt(emitido)
             .expiresAt(vence)

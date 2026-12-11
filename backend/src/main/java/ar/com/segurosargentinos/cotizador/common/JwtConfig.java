@@ -13,6 +13,9 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
+import org.springframework.security.oauth2.core.DelegatingOAuth2TokenValidator;
+import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.security.oauth2.core.OAuth2TokenValidator;
 import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.security.oauth2.jwt.JwtEncoder;
 import org.springframework.security.oauth2.jwt.JwtTimestampValidator;
@@ -38,11 +41,11 @@ public class JwtConfig {
     }
 
     @Bean
-    public JwtDecoder jwtDecoder(Clock clock) {
+    public JwtDecoder jwtDecoder(Clock clock, OAuth2TokenValidator<Jwt> sesionRevocada) {
         NimbusJwtDecoder decoder = NimbusJwtDecoder.withSecretKey(key).macAlgorithm(MacAlgorithm.HS256).build();
         JwtTimestampValidator vencimiento = new JwtTimestampValidator(Duration.ZERO); // sin tolerancia
         vencimiento.setClock(clock);
-        decoder.setJwtValidator(vencimiento);
+        decoder.setJwtValidator(new DelegatingOAuth2TokenValidator<>(vencimiento, sesionRevocada)); // UX8: sesion cerrada
         return decoder;
     }
 

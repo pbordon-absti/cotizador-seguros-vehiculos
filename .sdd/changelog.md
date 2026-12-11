@@ -8,6 +8,36 @@ Control: toda entrada responde a una instrucción del usuario, que tiene control
 
 ---
 
+## 2026-12-11 — Cerrar sesión de verdad: el token se invalida en el servidor (HU-24, UX8; DEC-091)
+- Pedido del usuario: que el cierre de sesión sea real y que la evidencia (captura del botón) quede adjunta en KAN-4.
+- SPEC primero: relevamiento #48 (la sesión termina de verdad), manual 5.1, `api.md` (`POST /auth/logout`), `backend.md` 9, `modelo-de-datos.md` (`sesion_revocada`), `criterios-de-aceptacion.md` (CA-AUT-08 a 10, CA-FE-45 ajustado, CA-FE-47 nuevo; matriz UX8), `frontend.md`, `etapas.md` (etapa 12), HU-24 (ahora Frontend y Backend, *en construcción*) y su fila en `historias/README.md`.
+- Backend: migración `V5__sesion_revocada.sql`; `SesionRevocadaRepository`, `SesionRevocadaValidator`; `AuthService` agrega `jti` al token y `logout`; `AuthController` expone `POST /api/auth/logout`; `JwtConfig` suma el validador. Tests nuevos en `AuthApiTest` (vistos fallar antes). `./mvnw test`: 235 de 235.
+- Frontend: `AuthService.logout()` y `app.ts` (`cerrarSesion`); `app.spec.ts` con 4 tests de UX8. `ng test` 62 de 62 y `ng build` sin errores.
+- Evidencia contra la API real en marcha: `evidencia/KAN-4-logout-api.txt` (logout 204; el mismo token después responde 401; otra sesión del mismo usuario sigue valiendo).
+- Jira KAN-4: adjunta la captura del botón (`e2e-capturas/UX8-03-nueva-con-boton.png`).
+- `.gitignore`: se ignora `.playwright-mcp/` (archivos temporales del MCP de Playwright).
+- Verificación: `qa-e2e` aprobó en el navegador real CA-FE-44, 45 y 46 y la parte de pantalla de CA-AUT-08 (POST `/api/auth/logout` con 204; el token viejo, usado a mano, responde 401 `NO_AUTENTICADO`); capturas `e2e-capturas/UX8b-*.png`. CA-FE-47 (servidor caído) se cubre solo con test automático. `revisor-spec`: sin bloqueantes; quedan 3 puntos importantes que decide el usuario (token sin `jti` y 204 silencioso, falta de tests de la purga y del token sin `jti`, consulta a la base en cada pedido protegido).
+- HU-24 pasa a *implementada (etapa 12)*. Jira KAN-4: adjuntas la captura del botón (UX8-03 y UX8b-01) y `KAN-4-logout-api.txt`. Sin commit.
+
+## 2026-12-11 — Botón Cerrar sesión, etapa 12 `logout` (HU-24, UX8; DEC-090)
+- Jira: creada **KAN-4** "Botón de cerrar sesión en el cotizador" (Historia, prioridad Highest) con el MCP de Atlassian.
+- Por el flujo SDD: relevamiento #48, manual 5.1, nueva `historias/HU-24-boton-cerrar-sesion.md` (y `historias/README.md`), `spec/criterios-de-aceptacion.md` (CA-FE-44, 45, 46 y matriz UX8), `spec/frontend.md` (regla UX8) y `spec/etapas.md` (etapa 12, 24 historias).
+- Código: `frontend/src/app/app.ts`, `app.html`, `app.css` (botón en la cabecera, solo con sesión; borra `sessionStorage` y va a `/login`) y `app.spec.ts` (3 tests nuevos, escritos antes y vistos fallar). `ng test` 61 de 61 y `ng build` sin errores.
+- Verificación: `qa-e2e` aprobó CA-FE-44, 45 y 46 en el navegador real (capturas `e2e-capturas/UX8-*.png`); `revisor-spec` sin bloqueantes. Por su revisión: CA-FE-44 redactado solo para "sin sesión" (lo que prueba el test), se quitó la cifra "184" del índice de historias y HU-24 pasa a *implementada (etapa 12)*.
+- KAN-4 pasa a Finalizado en Jira. Sin cambios en el backend; sin commit.
+
+## 2026-12-11 — Adjunto real exportado y formato aprobado (DEC-089)
+- Se bajó con el MCP (`downloadJiraIssueAttachment`) el adjunto de KAN-1: `jira/adjuntos/KAN-1/Captura de pantalla 2026-02-10 110500.png` (911223 bytes, igual al tamaño que informa Jira; PNG 1900x913). `jira/issues.json` regenerado con el adjunto.
+- Formato del JSON aprobado por el usuario; DEC-089 pasa a Vigente.
+- Figma: se creó el FigJam "Cotizador - flujo Jira a repo y SDD" con un diagrama del flujo Jira → MCP → skill → repo (enlace en `jira/notas-clase.md`).
+- Playwright: primero frenado por Docker apagado; con Docker iniciado se levantaron los servicios y se lanzó una pasada corta de `qa-e2e` : E2E-01 y E2E-02 aprobados, capturas en `e2e-capturas/`.
+
+## 2026-12-10 — Skill jira-exportar y primera exportación de KAN (DEC-089)
+- Nueva skill `.claude/skills/jira-exportar/` (`SKILL.md` + `scripts/exportar_jira.py`). Primera corrida real contra `abs-ti-team-jogyztdx.atlassian.net`: `jira/issues.json` con 3 issues (KAN-1, KAN-2, KAN-3), sin adjuntos ni comentarios, por eso `jira/adjuntos/` queda vacía.
+- Limitación conocida: la subtarea KAN-3 no trae `padre` porque la respuesta no lo incluyó; se completa con otra consulta.
+- Nuevo `jira/notas-clase.md`: notas para la clase del viernes con la evidencia de las llamadas MCP, qué funcionó y qué no.
+- Sin cambios de código del cotizador ni de SPEC.
+
 ## 2026-12-09 — README del proyecto con el video del cotizador (DEC-088)
 - Nuevo `README.md` en la raíz: descripción, video insertado (`motor-video-voz/salida/cotizador.mp4`, 386 s, con enlace de respaldo), stack, cómo levantar y probar, estructura, mapa de `.sdd/` y metodología. Sin cambios de código ni de SPEC.
 - Video incrustado: se usó una copia comprimida (720p, 7,7 MB) subida como adjunto de GitHub (`user-attachments`) desde el editor de "New issue" (sin crear el issue); el README lo enlaza en su propia línea y apunta al original 1080p del repositorio.

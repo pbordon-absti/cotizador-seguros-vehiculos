@@ -93,6 +93,15 @@ CREATE INDEX ix_cotizacion_productor ON cotizacion (productor_id, creada_en DESC
 - **[D-06]** La póliza **no copia** cliente, vehículo, plan ni importes: los lee de su cotización inmutable. Así se cumple E6 sin riesgo de divergencia.
 - `anio_fabricacion` ≤ año actual lo valida la aplicación (el año cambia solo; no va en un `CHECK`).
 
+### Sesiones revocadas (UX8, DEC-091)
+
+```sql
+CREATE TABLE sesion_revocada (
+  jti   VARCHAR(36) PRIMARY KEY,   -- identificador único del token
+  vence TIMESTAMPTZ NOT NULL       -- cuándo vence el token; después la fila ya no hace falta
+);
+```
+
 ## 3. Carga inicial **[D-08]**
 
 Las migraciones Flyway (`V1__esquema.sql`, `V2__catalogo.sql`, `V3__datos_demo.sql`, `V4__coberturas.sql`) cargan **exactamente** el contenido de `datos-iniciales.md`. Las contraseñas de demo se guardan con hash **BCrypt**, nunca en claro. Los valores de las versiones Full se escriben ya multiplicados.
